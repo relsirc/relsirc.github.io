@@ -1,0 +1,79 @@
+:root{
+  --indigo-500:#5b4bd6;--indigo-700:#3f2f9e;--indigo-100:#ece9fb;
+  --ink-900:#141413;--ink-700:#3d3d3a;--ink-500:#6c6a64;
+  --cream-50:#faf9f5;--cream-200:#efe9de;--cream-line:#e6dfd8;
+  --night-900:#181715;--night-ink-soft:#a09d96;
+  --white:#ffffff;
+
+  --color-primary:var(--indigo-500);
+  --surface-canvas:var(--cream-50);--surface-card:var(--cream-200);--surface-dark:var(--night-900);
+  --text-heading:var(--ink-900);--text-body:var(--ink-700);--text-muted:var(--ink-500);
+  --text-link:var(--indigo-500);--border-hairline:var(--cream-line);
+
+  --font-display:"Newsreader",Georgia,serif;
+  --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  --radius-md:8px;--radius-lg:12px;--radius-pill:9999px;
+  --content-max:720px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --surface-canvas:#181715;--surface-card:#252320;
+    --text-heading:#faf9f5;--text-body:#d6d2ca;--text-muted:#a09d96;
+    --text-link:#a99ff0;--border-hairline:#2f2c28;--indigo-100:#2a2550;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-canvas);font-family:var(--font-sans);color:var(--text-body);line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--text-link);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--content-max);margin:0 auto;padding:0 20px}
+
+.site-header{padding:20px 0;border-bottom:1px solid var(--border-hairline)}
+.site-header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.app-brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:20px;color:var(--text-heading)}
+.app-brand:hover{text-decoration:none}
+.app-brand img{width:32px;height:32px;border-radius:8px}
+.site-nav{margin-left:auto;display:flex;gap:18px;font-size:14px}
+.site-nav a{color:var(--text-muted)}
+.site-nav a[aria-current="page"]{color:var(--text-heading);font-weight:500}
+
+main{padding:48px 0 64px}
+h1,h2,h3{font-family:var(--font-display);color:var(--text-heading);font-weight:400;letter-spacing:-0.4px}
+h1{font-size:40px;line-height:1.15;margin:0 0 12px}
+h2{font-size:26px;line-height:1.25;margin:40px 0 12px}
+h3{font-family:var(--font-sans);font-size:16px;font-weight:600;letter-spacing:0;margin:24px 0 6px}
+p,li{font-size:16px}
+ul{padding-left:22px}
+li{margin:4px 0}
+.meta{font-size:14px;color:var(--text-muted);margin:0 0 24px}
+.lead{font-size:19px;color:var(--text-body);margin:0 0 24px}
+.card{background:var(--surface-card);border-radius:var(--radius-lg);padding:20px 24px;margin:24px 0}
+.card p{margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border-hairline);vertical-align:top}
+th{color:var(--text-heading);font-weight:600}
+.table-scroll{overflow-x:auto}
+
+/* marketing */
+.hero{text-align:center;padding:24px 0 8px}
+.hero img{width:128px;height:128px;border-radius:28px;box-shadow:0 12px 32px rgba(63,47,158,0.3)}
+.hero h1{font-size:48px;margin-top:24px}
+.hero .lead{max-width:34ch;margin:0 auto 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 24px;border-radius:var(--radius-md);background:var(--color-primary);color:var(--white);font-weight:500;font-size:15px}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.badge{display:inline-block;font-size:12px;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;border-radius:var(--radius-pill);padding:4px 12px;background:var(--indigo-100);color:var(--text-link)}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+.feature{background:var(--surface-card);border-radius:var(--radius-lg);padding:20px}
+.feature h3{margin:0 0 6px}
+.feature p{margin:0;font-size:15px}
+
+.site-footer{border-top:1px solid var(--border-hairline);padding:28px 0;font-size:13px;color:var(--text-muted)}
+.site-footer .wrap{display:flex;gap:16px;flex-wrap:wrap}
+.site-footer nav{margin-left:auto;display:flex;gap:16px}
+
+@media (max-width:600px){
+  h1{font-size:32px}
+  .hero h1{font-size:38px}
+  .features{grid-template-columns:1fr}
+  .site-nav{margin-left:0;width:100%}
+}
