@@ -1,0 +1,63 @@
+.fest-main{padding:clamp(96px,12vw,132px) 0 72px}
+.fest-shell{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted);margin:0 0 22px;padding:0;list-style:none}
+.crumbs li+li::before{content:"›";margin-right:8px;opacity:.6}
+.crumbs a{color:var(--muted)}.crumbs a:hover{color:var(--ink)}
+.fest-head h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.02em;margin:0;color:var(--ink)}
+:lang(ja) .fest-head h1,:lang(ko) .fest-head h1,:lang(zh-Hans) .fest-head h1,:lang(zh-Hant) .fest-head h1,
+:lang(ja) .hub-head h1,:lang(ko) .hub-head h1,:lang(zh-Hans) .hub-head h1,:lang(zh-Hant) .hub-head h1,
+:lang(ja) .fest-section h2,:lang(ko) .fest-section h2,:lang(zh-Hans) .fest-section h2,:lang(zh-Hant) .fest-section h2{font-family:var(--sans);font-weight:700;letter-spacing:-.01em}
+.fest-sub{margin:12px 0 0;color:var(--muted);font-size:18px}
+.fest-summary{max-width:760px;margin:28px 0 0;font-size:clamp(17px,1.6vw,19px);line-height:1.7;color:var(--ink)}
+.notice{display:flex;gap:12px;align-items:flex-start;margin:24px 0 0;padding:14px 18px;border-radius:14px;border:1px solid color-mix(in srgb,#f5b74a 45%,transparent);background:color-mix(in srgb,#f5b74a 12%,transparent);color:var(--ink);font-size:15px;line-height:1.55;max-width:760px}
+.notice::before{content:"!";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f5b74a;color:#1a1300;font-weight:800;font-size:13px}
+.fest-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;margin-top:40px;align-items:start}
+.facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.facts div{background:var(--paper);padding:16px 18px}
+.facts dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+:lang(ja) .facts dt,:lang(ko) .facts dt,:lang(zh-Hans) .facts dt,:lang(zh-Hant) .facts dt{letter-spacing:.02em;text-transform:none}
+.facts dd{margin:0;font-size:16px;line-height:1.45;color:var(--ink);font-weight:600}
+.facts dd small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:2px}
+.facts .wide{grid-column:1/-1}
+.facts a{color:var(--accent)}
+.side-card{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--panel)}
+.side-card h2{font-size:18px;margin:0 0 12px;color:var(--ink);font-family:var(--sans);font-weight:700}
+.side-card p{margin:0 0 16px;color:var(--muted);font-size:15px;line-height:1.6}
+.dates{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:340px;overflow:auto}
+.dates li{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:var(--ink);padding:6px 0;border-bottom:1px solid var(--line)}
+.dates li.past{color:var(--muted)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#f5b74a 18%,transparent);color:#f5b74a;white-space:nowrap}
+.fest-section{margin-top:56px;max-width:860px}
+.fest-section h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0 0 20px;color:var(--ink)}
+.spots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.spot{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--panel)}
+.spot h3{margin:0 0 6px;font-size:17px;color:var(--ink)}
+.spot p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.spot .meta{margin-top:10px;font-size:13px;color:var(--accent)}
+.premium{margin:14px 0 0;font-size:14.5px;color:var(--muted)}
+.prose p{color:var(--muted);font-size:16.5px;line-height:1.7;margin:0 0 14px}
+.faq-list{display:grid;gap:10px}
+.faq-item{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:0 20px}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:18px 0;font-size:17px;font-weight:600;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";flex:none;font-size:22px;font-weight:400;color:var(--accent);transition:transform .25s}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.faq-item p{margin:0 0 18px;color:var(--muted);font-size:16px;line-height:1.65}
+.cta-band{margin-top:64px;border-radius:24px;padding:clamp(24px,4vw,40px);border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),var(--panel);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta-band h2{margin:0 0 8px;font-size:24px;color:var(--ink);font-family:var(--sans);font-weight:700}
+.cta-band p{margin:0;max-width:620px;color:var(--muted);line-height:1.6}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fest-link{display:block;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--panel);color:var(--ink);transition:border-color .2s,transform .2s}
+.fest-link:hover{border-color:var(--accent);transform:translateY(-2px);color:var(--ink)}
+.fest-link strong{display:block;font-size:15.5px;line-height:1.35}
+.fest-link span{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+.fine{margin-top:40px;font-size:13.5px;color:var(--muted);line-height:1.6;max-width:760px}
+.lang-switch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px}
+.lang-switch a{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.lang-switch a[aria-current]{border-color:var(--accent);color:var(--ink)}
+.hub-head h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,7vw,86px);line-height:.98;letter-spacing:-.02em;margin:0;color:var(--ink)}
+.hub-intro{max-width:780px;margin:24px 0 0;font-size:18px;line-height:1.7;color:var(--muted)}
+.month h3,.region h3{margin:34px 0 14px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+:lang(ja) .month h3,:lang(ko) .month h3,:lang(zh-Hans) .month h3,:lang(zh-Hant) .month h3,:lang(ja) .region h3,:lang(ko) .region h3,:lang(zh-Hans) .region h3,:lang(zh-Hant) .region h3{letter-spacing:.02em;text-transform:none}
+@media (max-width:860px){.fest-grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}

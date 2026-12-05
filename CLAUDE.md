@@ -8,13 +8,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-There are no build, lint, or test commands — this repo has no `package.json`, `Gemfile`, or CI config. Changes go live by committing to `main`; GitHub Pages rebuilds via Jekyll automatically. To preview HTML/Markdown changes, open the file directly in a browser or use a static file server (e.g. `python3 -m http.server`).
+No package manager, lint, test suite or CI. The one build step is `python3 scripts/build_hanabi_pages.py` (stdlib only), which regenerates the Hanabi festival guide pages; run it after the Hanabi data feed changes. Changes go live by committing to `main`; GitHub Pages serves the files as-is (Jekyll is off via `.nojekyll`). To preview HTML/Markdown changes, open the file directly in a browser or use a static file server (e.g. `python3 -m http.server`).
 
 ## Files
 
 - `index.html` — main consulting site ("Glacier" design: light icy palette, Instrument Serif + Geist). Self-contained HTML/CSS/JS; contact form posts to Web3Forms. Its "Sample client site" section (`#showcase`) links to `samples/relay/`.
 - `samples/relay/` — **generated** static export of the private `relsirc/pitch-site` repo (Next.js SaaS landing template, fictional "Relay" brand). Don't hand-edit. To rebuild, in a copy of that repo: add `output: "export"`, `basePath: "/samples/relay"`, `trailingSlash: true`, `images: { unoptimized: true }` to `next.config.ts`; set `cacheComponents: false` and remove `partialPrefetching` (incompatible with export); prefix `/avatars/`, `/logos/`, `/images/` paths in `src/config/site.ts` with `/samples/relay`; set `meta.url` to `https://relsirc.github.io/samples/relay`; run `npx next build`; copy `out/` here.
 - `_config.yml` — leftover Jekyll theme config; ignored because of `.nojekyll`.
+- `hanabi-finder/festivals/`, `hanabi-finder/{ja,ko,zh-hans,zh-hant}/festivals/`, `sitemap-hanabi.xml` — **generated** festival guide pages (one per festival × 5 languages, plus a hub per language) built from the Hanabi Finder event feed. Don't hand-edit; change `scripts/build_hanabi_pages.py` (templates) or `scripts/hanabi_i18n.py` (UI strings) and re-run `python3 scripts/build_hanabi_pages.py` from the repo root. It reads `../hanabifinder-data/events.json` (or the live feed if that's missing), deletes and rewrites those folders, and decides "upcoming vs past" from today's date in JST, so re-run after every data publish and periodically during the season. Premium-only viewing spots are deliberately never published; last-train times are omitted (many feed values are placeholder `24:00`); unverified events get a visible notice and no Event schema.
+- `llms.txt` — plain-text site summary for AI answer engines; keep in sync when adding pages.
+- `assets/hero3d.js` — lazy-loaded three.js (jsDelivr importmap in `index.html`) WebGL hero; decorative, desktop-only.
 - `README.md` — GitHub Pages default boilerplate (editor/Jekyll/theme instructions), not project-specific documentation.
 - `config.json` — standalone settings blob (chat/call flags, work hours); not consumed by any code in this repo.
 - `pets.json` — standalone data file (array of pet entries: image_url, title, content_url, date_added); not referenced by any HTML in this repo.
