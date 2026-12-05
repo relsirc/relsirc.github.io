@@ -1,0 +1,24 @@
+# Crisler Chee
+
+> Crisler Chee is a product engineer and AI consultant in Tokyo, Japan, with 16+ years of mobile and product engineering across Japan, Singapore and the Philippines. He helps Japanese startups adopt AI through consultations, two-week AI engineering readiness audits, and AI website builds, and publishes independent iPhone apps including Hanabi Finder, a guide to fireworks festivals in Japan.
+
+## Consulting (CC Consulting)
+
+- [Services and pricing](https://relsirc.github.io/#services): AI Consultation (60 minutes online, ¥20,000; charter ¥15,000 for the first 3 clients), AI Engineering Readiness Audit (2 weeks, ¥200,000), AI Website Build (Launch ¥100,000, Grow ¥200,000, AI Plus ¥350,000).
+- [How the readiness audit works](https://relsirc.github.io/#audit): scores a team across five areas (People & Skills, Codebase & Architecture, Delivery Process, Product Workflow, Data & Risk) and delivers a ranked AI plan, a "do not automate yet" list, and a 90-day roadmap with one proof-of-concept spec.
+- [Sample client site: Relay](https://relsirc.github.io/samples/relay/): a demo SaaS landing page (fictional brand) showing the kind of site the AI Website Build delivers. Built with Next.js, TypeScript and Tailwind CSS.
+- [Contact](https://relsirc.github.io/#contact): book an AI consultation.
+
+## Apps
+
+- [Hanabi Finder: Japan Fireworks](https://relsirc.github.io/hanabi-finder/): free iPhone app listing 98 fireworks festivals (花火大会, hanabi taikai) across Japan, from the Sumida River in Tokyo to Omagari in Akita, with dates, shell counts, expected crowds, nearest stations, rain policy, a 14-day venue forecast and cancellation-risk estimate, viewing spots, and last-train countdowns. Available in English, Japanese, Korean, Simplified Chinese and Traditional Chinese. [App Store](https://apps.apple.com/us/app/hanabi-finder-japan-fireworks/id6792519666)
+- [Hanabi Finder FAQ](https://relsirc.github.io/hanabi-finder/#faq): when fireworks season is in Japan, what happens if it rains, how to get home after the fireworks.
+- [ORATI](https://relsirc.github.io/orati/): rehearsal timer that turns a script into timed blocks, follows each rehearsal live and shows where a talk runs long. Private, on-device, with Apple Watch. [App Store](https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407)
+- [Train Nap](https://relsirc.github.io/train-nap/): location-based transit alarm with Dynamic Island distance, a quiet-first wake-up and a louder AlarmKit backstop. [App Store](https://apps.apple.com/us/app/trainnap-transit-alarm/id6804350906)
+- [Cris Player](https://relsirc.github.io/cris-player/): free iPad and iPhone video player for your own MKV and MP4 files, with a poster library, subtitles and a Study Mode for language learners.
+- [All apps](https://relsirc.github.io/apps/)
+
+## Profiles
+
+- [GitHub](https://github.com/relsirc)
+- [LinkedIn](https://www.linkedin.com/in/crisler-chee-47069a22/)
