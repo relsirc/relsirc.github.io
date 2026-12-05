@@ -1,34 +1,552 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ORATI — Speech Rehearsal Timer for iPhone &amp; Apple Watch</title>
-  <meta name="description" content="Speech and presentation rehearsal timer for iPhone, iPad and Apple Watch. Turn your script into timed blocks and see which sections run long. Private, on-device.">
-  <link rel="canonical" href="https://relsirc.github.io/orati/">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="author" content="Crisler Chee">
-  <meta name="apple-itunes-app" content="app-id=6805661407">
-  <meta property="og:type" content="website"><meta property="og:site_name" content="ORATI"><meta property="og:locale" content="en_US">
-  <meta property="og:url" content="https://relsirc.github.io/orati/"><meta property="og:title" content="ORATI — Rehearse on time, privately"><meta property="og:description" content="The private speech rehearsal timer that turns your script into timed blocks and remembers where your talk runs long.">
-  <meta property="og:image" content="https://relsirc.github.io/apps/assets/orati-rehearsal.png"><meta property="og:image:width" content="416"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="ORATI circular rehearsal timeline showing timed blocks of a talk">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ORATI — Rehearse on time, privately"><meta name="twitter:description" content="The private speech rehearsal timer that turns your script into timed blocks and remembers where your talk runs long."><meta name="twitter:image" content="https://relsirc.github.io/apps/assets/orati-rehearsal.png"><meta name="twitter:image:alt" content="ORATI circular rehearsal timeline showing timed blocks of a talk">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://relsirc.github.io/orati/#app","name":"ORATI","alternateName":["ORATI Rehearsal Timer","ORATI: Rehearsal Timer"],"description":"Speech and presentation rehearsal timer. Turns a script into timed blocks, follows each rehearsal live on a circular timeline, compares target and actual timing across practices, and flags sections that run long or get rushed. Script following, transcription and AI features run on-device; Apple Watch companion for cues and controls.","url":"https://relsirc.github.io/orati/","downloadUrl":"https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407","installUrl":"https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407","sameAs":["https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407"],"image":"https://relsirc.github.io/apps/assets/orati-icon.png","screenshot":["https://relsirc.github.io/apps/assets/orati-rehearsal.png","https://relsirc.github.io/apps/assets/orati-report.png","https://relsirc.github.io/apps/assets/orati-watch.png"],"operatingSystem":"iOS, iPadOS, watchOS","applicationCategory":"BusinessApplication","availableOnDevice":["iPhone","iPad","Apple Watch"],"featureList":["Script to timed blocks","Live circular rehearsal timeline","Target vs actual timing reports","Patterns across practice sessions","On-device speech recognition script following","Apple Watch start, pause, advance and haptic block cues","No account; optional private iCloud sync with Pro"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free download; one complete project free. Pro is an in-app purchase."},"author":{"@type":"Person","@id":"https://relsirc.github.io/#person","name":"Crisler Chee","url":"https://relsirc.github.io/"},"publisher":{"@id":"https://relsirc.github.io/#person"},"keywords":"speech timer, presentation timer, rehearsal timer, speech practice app, talk timer, public speaking practice, conference talk rehearsal, Apple Watch presentation timer, スピーチ タイマー, プレゼン 練習"},{"@type":"WebPage","@id":"https://relsirc.github.io/orati/#webpage","url":"https://relsirc.github.io/orati/","name":"ORATI — Speech Rehearsal Timer for iPhone & Apple Watch","description":"Speech and presentation rehearsal timer for iPhone, iPad and Apple Watch. Turn your script into timed blocks and see which sections run long. Private, on-device.","inLanguage":"en","about":{"@id":"https://relsirc.github.io/orati/#app"},"mainEntity":{"@id":"https://relsirc.github.io/orati/#app"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://relsirc.github.io/apps/assets/orati-rehearsal.png"},"breadcrumb":{"@id":"https://relsirc.github.io/orati/#breadcrumb"},"isPartOf":{"@type":"WebSite","@id":"https://relsirc.github.io/#website","url":"https://relsirc.github.io/","name":"Crisler Chee"}},{"@type":"BreadcrumbList","@id":"https://relsirc.github.io/orati/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Apps","item":"https://relsirc.github.io/apps/"},{"@type":"ListItem","position":2,"name":"ORATI","item":"https://relsirc.github.io/orati/"}]},{"@type":"FAQPage","@id":"https://relsirc.github.io/orati/#faq","mainEntity":[{"@type":"Question","name":"What is ORATI?","acceptedAnswer":{"@type":"Answer","text":"ORATI is a speech and presentation rehearsal timer for iPhone, iPad and Apple Watch. It turns your script into timed blocks, times every section live as you rehearse, and remembers which sections run long or get rushed across practices."}},{"@type":"Question","name":"How do I time a speech or presentation with ORATI?","acceptedAnswer":{"@type":"Answer","text":"Create a project, paste or import your script, then split it into blocks such as opening, context, main points and close. Give each block a target duration; ORATI can help fit the blocks to your total time limit. As you rehearse, the circular timeline shows your current block and whether you are ahead or behind."}},{"@type":"Question","name":"How is ORATI different from a stopwatch?","acceptedAnswer":{"@type":"Answer","text":"A stopwatch gives you one total. ORATI compares target and actual time for every section, keeps a report for each rehearsal, and shows the sections that repeatedly run long, so you know exactly what to cut or speed up. Past reports stay accurate after you edit the script."}},{"@type":"Question","name":"Does ORATI upload my script or voice?","acceptedAnswer":{"@type":"Answer","text":"No. Script following, transcription, delivery suggestions and other AI-assisted features use Apple frameworks on your device. Recording is optional, stays on-device and is not uploaded. Scripts and titles are excluded from analytics."}},{"@type":"Question","name":"Do I need an account to use ORATI?","acceptedAnswer":{"@type":"Answer","text":"No. There is no ORATI account. With Pro, sync uses a private iCloud database tied to your Apple ID; the developer does not run an account server or read your synced records."}},{"@type":"Question","name":"Can I use ORATI on Apple Watch?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Apple Watch app lets you start, pause and advance blocks and feel haptic cues at each block transition, so you can keep time from your wrist instead of a podium clock. The paired iPhone remains the source of truth for the rehearsal."}},{"@type":"Question","name":"Is ORATI free?","acceptedAnswer":{"@type":"Answer","text":"ORATI is free to download and one complete project is free. Pro is an in-app purchase that adds private iCloud sync; the App Store shows the current packages and prices."}}]}]}</script>
-  <meta name="theme-color" content="#181413">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/apps/assets/site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ORATI — Speech Rehearsal Timer for iPhone &amp; Apple Watch</title>
+<meta name="description" content="Speech and presentation rehearsal timer for iPhone, iPad and Apple Watch. Turn your script into timed blocks and see which sections run long. Private, on-device.">
+<link rel="canonical" href="https://relsirc.github.io/orati/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Crisler Chee">
+<meta name="apple-itunes-app" content="app-id=6805661407">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ORATI"><meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://relsirc.github.io/orati/"><meta property="og:title" content="ORATI — Rehearse on time, privately"><meta property="og:description" content="The private speech rehearsal timer that turns your script into timed blocks and remembers where your talk runs long.">
+<meta property="og:image" content="https://relsirc.github.io/apps/assets/orati-rehearsal.png"><meta property="og:image:width" content="416"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="ORATI circular rehearsal timeline showing timed blocks of a talk">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ORATI — Rehearse on time, privately"><meta name="twitter:description" content="The private speech rehearsal timer that turns your script into timed blocks and remembers where your talk runs long."><meta name="twitter:image" content="https://relsirc.github.io/apps/assets/orati-rehearsal.png"><meta name="twitter:image:alt" content="ORATI circular rehearsal timeline showing timed blocks of a talk">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://relsirc.github.io/orati/#app","name":"ORATI","alternateName":["ORATI Rehearsal Timer","ORATI: Rehearsal Timer"],"description":"Speech and presentation rehearsal timer. Turns a script into timed blocks, follows each rehearsal live on a circular timeline, compares target and actual timing across practices, and flags sections that run long or get rushed. Script following, transcription and AI features run on-device; Apple Watch companion for cues and controls.","url":"https://relsirc.github.io/orati/","downloadUrl":"https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407","installUrl":"https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407","sameAs":["https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407"],"image":"https://relsirc.github.io/apps/assets/orati-icon.png","screenshot":["https://relsirc.github.io/apps/assets/orati-rehearsal.png","https://relsirc.github.io/apps/assets/orati-report.png","https://relsirc.github.io/apps/assets/orati-watch.png"],"operatingSystem":"iOS, iPadOS, watchOS","applicationCategory":"BusinessApplication","availableOnDevice":["iPhone","iPad","Apple Watch"],"featureList":["Script to timed blocks","Live circular rehearsal timeline","Target vs actual timing reports","Patterns across practice sessions","On-device speech recognition script following","Apple Watch start, pause, advance and haptic block cues","No account; optional private iCloud sync with Pro"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free download; one complete project free. Pro is an in-app purchase."},"author":{"@type":"Person","@id":"https://relsirc.github.io/#person","name":"Crisler Chee","url":"https://relsirc.github.io/"},"publisher":{"@id":"https://relsirc.github.io/#person"},"keywords":"speech timer, presentation timer, rehearsal timer, speech practice app, talk timer, public speaking practice, conference talk rehearsal, Apple Watch presentation timer, スピーチ タイマー, プレゼン 練習"},{"@type":"WebPage","@id":"https://relsirc.github.io/orati/#webpage","url":"https://relsirc.github.io/orati/","name":"ORATI — Speech Rehearsal Timer for iPhone & Apple Watch","description":"Speech and presentation rehearsal timer for iPhone, iPad and Apple Watch. Turn your script into timed blocks and see which sections run long. Private, on-device.","inLanguage":"en","about":{"@id":"https://relsirc.github.io/orati/#app"},"mainEntity":{"@id":"https://relsirc.github.io/orati/#app"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://relsirc.github.io/apps/assets/orati-rehearsal.png"},"breadcrumb":{"@id":"https://relsirc.github.io/orati/#breadcrumb"},"isPartOf":{"@type":"WebSite","@id":"https://relsirc.github.io/#website","url":"https://relsirc.github.io/","name":"Crisler Chee"}},{"@type":"BreadcrumbList","@id":"https://relsirc.github.io/orati/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Apps","item":"https://relsirc.github.io/apps/"},{"@type":"ListItem","position":2,"name":"ORATI","item":"https://relsirc.github.io/orati/"}]},{"@type":"FAQPage","@id":"https://relsirc.github.io/orati/#faq","mainEntity":[{"@type":"Question","name":"What is ORATI?","acceptedAnswer":{"@type":"Answer","text":"ORATI is a speech and presentation rehearsal timer for iPhone, iPad and Apple Watch. It turns your script into timed blocks, times every section live as you rehearse, and remembers which sections run long or get rushed across practices."}},{"@type":"Question","name":"How do I time a speech or presentation with ORATI?","acceptedAnswer":{"@type":"Answer","text":"Create a project, paste or import your script, then split it into blocks such as opening, context, main points and close. Give each block a target duration; ORATI can help fit the blocks to your total time limit. As you rehearse, the circular timeline shows your current block and whether you are ahead or behind."}},{"@type":"Question","name":"How is ORATI different from a stopwatch?","acceptedAnswer":{"@type":"Answer","text":"A stopwatch gives you one total. ORATI compares target and actual time for every section, keeps a report for each rehearsal, and shows the sections that repeatedly run long, so you know exactly what to cut or speed up. Past reports stay accurate after you edit the script."}},{"@type":"Question","name":"Does ORATI upload my script or voice?","acceptedAnswer":{"@type":"Answer","text":"No. Script following, transcription, delivery suggestions and other AI-assisted features use Apple frameworks on your device. Recording is optional, stays on-device and is not uploaded. Scripts and titles are excluded from analytics."}},{"@type":"Question","name":"Do I need an account to use ORATI?","acceptedAnswer":{"@type":"Answer","text":"No. There is no ORATI account. With Pro, sync uses a private iCloud database tied to your Apple ID; the developer does not run an account server or read your synced records."}},{"@type":"Question","name":"Can I use ORATI on Apple Watch?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Apple Watch app lets you start, pause and advance blocks and feel haptic cues at each block transition, so you can keep time from your wrist instead of a podium clock. The paired iPhone remains the source of truth for the rehearsal."}},{"@type":"Question","name":"Is ORATI free?","acceptedAnswer":{"@type":"Answer","text":"ORATI is free to download and one complete project is free. Pro is an in-app purchase that adds private iCloud sync; the App Store shows the current packages and prices."}}]}]}</script>
+<meta name="theme-color" content="#0a0807">
+<script>
+(function(){
+  var d=document.documentElement,rm=false,gl=false;
+  try{rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  try{var c=document.createElement('canvas');gl=!!c.getContext('webgl2');}catch(e){}
+  d.className='js'+(gl?' gl':' no-gl')+(rm?' rm':'')+(gl&&!rm?' immersive':'');
+  window.__oFail=function(){d.classList.remove('gl','immersive','gl-ready');d.classList.add('no-gl');};
+  window.__arm=function(ms){setTimeout(function(){if(!window.__oReady&&d.classList.contains('gl'))window.__oFail();},ms);};
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{
+  --bg:#0a0807;--bg2:#120d0b;--ink:#f8f0e7;--muted:#bdb0a4;--dim:#958a80;
+  --tungsten:#ffcf94;--amber:#ffb168;--coral:#ff684a;--coral-ink:#1d0904;
+  --line:rgba(255,226,196,.12);--line2:rgba(255,226,196,.22);
+  --panel:rgba(16,11,9,.8);--panel2:rgba(12,9,8,.92);
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --wrap:min(1220px,calc(100vw - 48px));
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.rm{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--coral);color:var(--coral-ink)}
+.wrap{width:var(--wrap);margin:0 auto}
+.skip{position:absolute;left:-999px;top:12px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;text-decoration:none}
+.skip:focus{left:12px}
+:focus-visible{outline:2px solid var(--tungsten);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- stage canvas + CSS fallback stage ---------- */
+#stage{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+html.gl-ready #stage{opacity:1}
+html.no-gl #stage{display:none}
+html.rm #stage{position:absolute;height:100vh;transition:none}
+main,footer{position:relative;z-index:1}
+html:not(.immersive) body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(46% 16% at 50% 96%,rgba(255,196,130,.16),transparent 70%),
+  conic-gradient(from 0deg at 50% -6%,transparent 0deg 168deg,rgba(255,205,150,.07) 173deg,rgba(255,214,164,.13) 180deg,rgba(255,205,150,.07) 187deg,transparent 192deg 360deg),
+  radial-gradient(80% 60% at 50% 110%,#1d120d,transparent 70%)}
+html.rm.gl body::before{display:none}
+html.rm.gl body{background:linear-gradient(#0a0807 0,#0a0807 100vh,#0c0908 100vh)}
+
+/* ---------- header ---------- */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:20;border-bottom:1px solid transparent;transition:background .35s,border-color .35s}
+.site-header.scrolled{background:rgba(10,8,7,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-color:var(--line)}
+.nav{width:var(--wrap);margin:0 auto;height:68px;display:flex;align-items:center;gap:22px}
+.wordmark{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 15px var(--sans);letter-spacing:.2em}
+.wordmark img{width:32px;height:32px;border-radius:9px;box-shadow:0 0 0 1px var(--line2),0 6px 22px rgba(255,104,74,.25)}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--ink);background:rgba(255,226,196,.07)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px var(--sans);text-decoration:none;border-radius:999px;padding:13px 22px;transition:transform .25s var(--ease),box-shadow .25s,background .25s;border:0;cursor:pointer}
+.btn.primary{background:var(--coral);color:var(--coral-ink);box-shadow:0 10px 34px -8px rgba(255,104,74,.65)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 44px -8px rgba(255,104,74,.8)}
+.btn.ghost{color:var(--ink);background:rgba(255,226,196,.06);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ghost:hover{background:rgba(255,226,196,.12)}
+.btn.small{padding:9px 16px;font-size:13.5px}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;font-size:14px;padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line2)}
+.menu summary::-webkit-details-marker{display:none}
+.menu-panel{position:absolute;right:0;top:calc(100% + 10px);display:grid;min-width:200px;padding:8px;background:var(--panel2);border:1px solid var(--line2);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.menu-panel a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.menu-panel a:hover{background:rgba(255,226,196,.08)}
+
+/* ---------- type ---------- */
+.kicker{font:600 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--tungsten);margin:0 0 18px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:'';width:22px;height:1px;background:currentColor;opacity:.7}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(58px,8.6vw,132px);line-height:.9}
+h1 em,h2 em{font-style:italic;color:var(--tungsten)}
+h2{font-size:clamp(42px,5.6vw,80px);line-height:.98}
+h3{font-size:31px;line-height:1.05}
+.lede{font-size:clamp(17px,1.4vw,19.5px);color:var(--muted);max-width:52ch;margin:26px 0 0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 64px}
+.hero-inner{width:var(--wrap);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:48px;align-items:end}
+.hero-copy{position:relative;max-width:640px;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.hero-copy::before{content:'';position:absolute;inset:-90px -140px -70px -200px;z-index:-1;background:radial-gradient(closest-side,rgba(8,6,5,.86),rgba(8,6,5,.5) 60%,transparent);pointer-events:none}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-side{display:grid;gap:22px;justify-items:end}
+.ring-fallback{display:none;width:min(380px,100%);aspect-ratio:1;position:relative}
+html:not(.gl) .ring-fallback{display:block}
+.ring-fallback svg{width:100%;height:100%;overflow:visible}
+.ring-fallback .track{fill:none;stroke:rgba(255,226,196,.08);stroke-width:2}
+.ring-fallback .seg{fill:none;stroke-width:16;stroke:rgba(255,207,148,.22);transition:stroke .4s,stroke-width .4s,filter .4s}
+.ring-fallback .seg.on{stroke:var(--tungsten);filter:drop-shadow(0 0 6px rgba(255,190,120,.6))}
+.ring-fallback .seg.over{stroke:var(--coral);stroke-width:20;filter:drop-shadow(0 0 10px rgba(255,104,74,.8))}
+.ring-fallback .ph{stroke:#fff6ea;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 4px #ffd8a8)}
+.ring-fallback .ph-dot{fill:#fff6ea}
+.ring-fallback img{position:absolute;left:50%;top:50%;width:22%;transform:translate(-50%,-50%);border-radius:22%;box-shadow:0 10px 40px rgba(255,104,74,.3)}
+
+/* rehearsal console */
+.console{width:min(390px,100%);background:var(--panel);border:1px solid var(--line2);border-radius:24px;padding:18px 18px 16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.console-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.console h2{font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--tungsten)}
+.console .note{font-size:11.5px;color:var(--dim)}
+.readout{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:14px 0 12px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px var(--line)}
+.rr-block{font:400 26px/1.1 var(--serif)}
+.rr-time{font:500 15px var(--sans);font-variant-numeric:tabular-nums;color:var(--muted);align-self:center}
+.rr-status{grid-column:1/-1;font:600 13px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.rr-status.over{color:var(--coral)}
+.rr-status.over::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);margin-right:8px;box-shadow:0 0 10px var(--coral);vertical-align:1px}
+.controls{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center}
+html.no-js .controls{display:none}
+.scrub{width:100%;-webkit-appearance:none;appearance:none;height:28px;background:transparent;cursor:pointer;margin:0}
+.scrub::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--tungsten) var(--p,0%),rgba(255,226,196,.16) var(--p,0%))}
+.scrub::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,226,196,.16)}
+.scrub::-moz-range-progress{height:4px;border-radius:4px;background:var(--tungsten)}
+.scrub::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff3e4;margin-top:-7px;box-shadow:0 0 0 4px rgba(255,207,148,.25),0 0 14px rgba(255,207,148,.7)}
+.scrub::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff3e4;box-shadow:0 0 0 4px rgba(255,207,148,.25)}
+.hold{font:600 13px var(--sans);color:var(--coral-ink);background:var(--tungsten);border:0;border-radius:999px;padding:9px 14px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .15s,background .2s}
+.hold[aria-pressed="true"]{background:var(--coral);transform:scale(.96)}
+.reset{font:500 13px var(--sans);color:var(--muted);background:transparent;border:0;box-shadow:inset 0 0 0 1px var(--line2);border-radius:999px;padding:9px 12px;cursor:pointer}
+.reset:hover{color:var(--ink)}
+.legend{display:grid;grid-template-columns:1fr auto auto auto;gap:4px 14px;margin:14px 0 0;padding:0;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.legend>*{margin:0}
+.legend .lh{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.legend .cur{color:var(--ink);font-weight:600}
+.legend .neg{color:var(--coral);font-weight:600}
+
+/* marquee bulbs */
+.bulbs{position:relative;z-index:1;border-block:1px solid var(--line);background:rgba(10,8,7,.82);overflow:hidden}
+.bulbs ul{list-style:none;margin:0 auto;padding:16px 0;width:var(--wrap);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px}
+.bulbs li{font:400 22px var(--serif);font-style:italic;color:var(--ink);display:flex;align-items:center;gap:30px}
+.bulbs li:not(:last-child)::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--tungsten);box-shadow:0 0 10px 2px rgba(255,190,120,.7)}
+html.immersive .bulbs li:not(:last-child)::after{animation:bulb 2.4s infinite}
+.bulbs li:nth-child(2)::after{animation-delay:.4s!important}.bulbs li:nth-child(3)::after{animation-delay:.8s!important}.bulbs li:nth-child(4)::after{animation-delay:1.2s!important}
+@keyframes bulb{50%{opacity:.35;box-shadow:none}}
+
+/* ---------- sections ---------- */
+.act{position:relative;padding:120px 0 40px}
+.act-head{width:var(--wrap);margin:0 auto 40px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:end}
+.act-head .lede{margin-top:0}
+.act-label{font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:16px}
+.panel-bg{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:30px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+.steps{width:var(--wrap);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px 26px 26px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 30px 70px -40px rgba(0,0,0,.9)}
+.card .scene{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:26px}
+.card .scene b{font-weight:600;color:var(--coral)}
+.card .glyph{font-size:22px;color:var(--tungsten);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line2)}
+.card h3{margin-bottom:12px}
+.card p{margin:0;color:var(--muted)}
+.card .watch-img{width:120px;margin:20px 0 0;border-radius:26px;box-shadow:0 0 0 6px #17110e,0 0 0 7px var(--line2)}
+html.immersive .card .watch-img{display:none}
+
+/* immersive scroll story: one card per stage cue */
+html.immersive .steps{display:block}
+html.immersive .step{min-height:96vh;display:flex;align-items:center}
+html.immersive .step .card{width:min(430px,100%)}
+html.immersive .act{padding-bottom:0}
+
+.proof{position:relative;padding:120px 0}
+.proof-inner{width:var(--wrap);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.proof blockquote{margin:0;font:400 clamp(38px,4.6vw,66px)/1.02 var(--serif);letter-spacing:-.015em}
+.proof blockquote em{color:var(--coral)}
+.proof-list{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.proof-list li{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.proof-list li::before{content:'';width:9px;height:9px;flex:none;border-radius:50%;background:var(--tungsten);box-shadow:0 0 10px rgba(255,190,120,.7)}
+.shots{display:flex;gap:18px;justify-content:center}
+.shots img{width:min(46%,230px);border-radius:30px;box-shadow:0 0 0 7px #16100d,0 0 0 8px var(--line2),0 40px 80px -30px rgba(0,0,0,.9)}
+.shots img:last-child{margin-top:60px}
+html.immersive .proof{min-height:170vh;padding:0}
+html.immersive .proof-inner{position:sticky;top:0;min-height:100vh;align-content:center}
+html.immersive .proof .shots{visibility:hidden}
+html.immersive .proof-copy{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:34px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+
+.house{position:relative;padding:110px 0 120px}
+.house::before{content:'';position:absolute;inset:0;background:linear-gradient(transparent,rgba(9,7,6,.88) 120px,rgba(9,7,6,.88) calc(100% - 120px),transparent);pointer-events:none}
+.trust{position:relative;width:var(--wrap);margin:0 auto 90px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line2);border-radius:24px;overflow:hidden;background:rgba(16,11,9,.7)}
+.trust div{padding:24px 24px 22px;display:grid;gap:4px}
+.trust div+div{border-left:1px solid var(--line)}
+.trust strong{font:400 26px/1.1 var(--serif)}
+.trust span{font-size:14px;color:var(--muted)}
+.faq{position:relative;width:var(--wrap);margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+.faq-list{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:400 25px/1.2 var(--serif);color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'';flex:none;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--muted);transition:background .3s,box-shadow .3s}
+.faq details[open] summary::after{background:var(--coral);box-shadow:0 0 12px var(--coral)}
+.faq summary:hover{color:#fff}
+.faq .answer{margin:0 0 24px;color:var(--muted);max-width:66ch;font-size:16.5px;line-height:1.7}
+
+.cta{position:relative;padding:140px 0 150px;text-align:center}
+html.immersive .cta{min-height:92vh;display:grid;align-content:center;padding:110px 0 120px}
+html.immersive .cta::after{content:'';position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,#070505);pointer-events:none}
+.cta-inner{width:min(760px,calc(100vw - 48px));margin:0 auto;position:relative}
+.cta .kicker{justify-content:center}
+.cta .kicker::before{display:none}
+.cta p{color:var(--muted);max-width:52ch;margin:22px auto 0}
+.cta .actions{justify-content:center;margin-top:40px;position:relative}
+.cta .actions::before{content:'';position:absolute;left:50%;top:50%;width:min(520px,90vw);height:200px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,206,150,.22),transparent);pointer-events:none;z-index:-1}
+.cta h2,.cta p{text-shadow:0 2px 30px rgba(0,0,0,.85)}
+
+.site-footer{position:relative;z-index:1;background:#070505;border-top:1px solid var(--line);padding:34px 0 40px}
+.footer-grid{width:var(--wrap);margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.footer-grid .wordmark{font-size:13px}
+.footer-grid small{color:var(--dim);font-size:14px}
+.footer-links{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 20px}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:14px}
+.footer-links a:hover{color:var(--ink)}
+
+/* tooltip for hovering ring segments */
+.tip{position:fixed;left:0;top:0;z-index:30;pointer-events:none;opacity:0;transform:translate(-50%,calc(-100% - 18px));background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:10px 13px;display:grid;gap:2px;min-width:180px;transition:opacity .18s;font-size:13px;color:var(--muted)}
+.tip.on{opacity:1}
+.tip b{font:400 21px/1.1 var(--serif);color:var(--ink)}
+.tip em{font-style:normal;font-weight:600;color:var(--tungsten)}
+.tip em.over{color:var(--coral)}
+.tip small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+
+/* reveal */
+html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+html.js .reveal.in{opacity:1;transform:none}
+html.rm .reveal{opacity:1!important;transform:none!important;transition:none}
+
+@media (max-width:1020px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trust{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trust div:nth-child(3){border-left:0}
+  .trust div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .menu{display:block;margin-left:auto}
+  .hero-inner,.act-head,.proof-inner,.faq{grid-template-columns:1fr;gap:28px}
+  .hero-side{justify-items:stretch}
+  .console{width:100%}
+  .ring-fallback{margin:0 auto;width:min(300px,80vw)}
+  html.no-gl .hero-side{order:-1}
+}
+@media (max-width:760px){
+  :root{--wrap:calc(100vw - 32px)}
+  body{font-size:16px}
+  .nav{gap:12px}
+  .nav .btn.small{padding:8px 13px}
+  .hero{padding-top:96px}
+  html.gl .hero{padding-top:48vh;padding-top:48svh}
+  html.gl .hero::after{content:'';position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(9,7,6,.78) 26%,rgba(9,7,6,.92));z-index:-1;pointer-events:none}
+  html.gl .hero{isolation:isolate}
+  .hero-copy::before{display:none}
+  .steps{grid-template-columns:1fr}
+  html.immersive .step{align-items:flex-end;min-height:108vh;padding-bottom:7vh}
+  .card{padding:22px 20px}
+  h3{font-size:28px}
+  .trust{grid-template-columns:1fr}
+  .trust div+div{border-left:0;border-top:1px solid var(--line)}
+  .proof blockquote{font-size:38px}
+  html.immersive .proof-inner{align-content:end;padding-bottom:6vh}
+  html.immersive .proof-copy{padding:24px}
+  .faq summary{font-size:22px}
+  .footer-links{margin-left:0}
+  .legend{gap:3px 10px}
+}
+</style>
 </head>
-<body class="orati">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><nav class="nav shell" aria-label="Main navigation"><a class="wordmark" href="/orati/"><img src="/apps/assets/orati-icon.png" alt="" width="512" height="512">ORATI</a><button class="nav-menu" aria-expanded="false" aria-controls="nav-links">Menu</button><div class="nav-links" id="nav-links"><a aria-current="page" href="/orati/">Overview</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/orati/support/">Support</a><a href="/orati/privacy/">Privacy</a><a href="/apps/">All apps</a></div></nav></header>
-  <main id="main">
-    <section class="hero"><div class="hero-grid shell"><div class="hero-copy reveal"><p class="kicker">iPhone · iPad · Apple Watch</p><h1>Know before you go over.</h1><p>ORATI turns your script into a visual timeline, times every section as you rehearse, and remembers the patterns that a stopwatch forgets. Your voice and your words stay yours.</p><div class="actions"><a class="button primary" href="https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407">View on the App Store ↗</a><a class="button secondary" href="#features">See how it works ↓</a></div></div><div class="visual-stage reveal" aria-label="ORATI app screens"><img class="app-icon" src="/apps/assets/orati-icon.png" alt="ORATI app icon"><div class="phone main"><img src="/apps/assets/orati-rehearsal.png" alt="A circular rehearsal timeline in ORATI"></div><img class="watch-shot" src="/apps/assets/orati-watch.png" alt="ORATI rehearsal on Apple Watch"></div></div></section>
-    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Timed blocks</span><span>On-device intelligence</span><span>Private by design</span><span>Apple Watch cues</span><span>Practice reports</span><span>Timed blocks</span><span>On-device intelligence</span><span>Private by design</span><span>Apple Watch cues</span><span>Practice reports</span></div></div>
-    <section class="section" id="features"><div class="shell"><div class="section-head reveal"><span class="section-number">01 · The mechanic</span><div><h2>Your speech, made visible.</h2><p class="section-intro">A good rehearsal tells you more than the final time. ORATI shows the structure of your talk and the exact section that needs work.</p></div></div><div class="feature-grid"><article class="feature reveal"><span class="glyph">◷</span><h3>Script → timed blocks</h3><p>Paste or import a script, divide it into sections, and give every idea the time it deserves.</p></article><article class="feature reveal"><span class="glyph">◎</span><h3>Live circular timeline</h3><p>See the full arc of your talk, your current block, and whether the delivery is ahead or behind.</p></article><article class="feature reveal"><span class="glyph">↗</span><h3>Patterns across practice</h3><p>Compare target and actual timing, then spot the sections that repeatedly run long or get rushed.</p></article><article class="feature reveal"><span class="glyph">⌁</span><h3>Follow your words</h3><p>On-device speech recognition can follow the script as you speak, without sending your voice away for analysis.</p></article><article class="feature reveal"><span class="glyph">⌚</span><h3>Your wrist, not a podium clock</h3><p>Start, pause, advance, and feel block transitions from Apple Watch while your iPhone remains the source of truth.</p></article><article class="feature reveal"><span class="glyph">◇</span><h3>Private from the first word</h3><p>No ORATI account. Scripts, transcription, recordings, and AI processing stay on your device; Pro sync uses private iCloud.</p></article></div></div></section>
-    <section class="section dark"><div class="proof-grid shell"><div class="proof-copy reveal"><p class="kicker">What makes it different</p><blockquote>Not a score for your voice. A memory for your timing.</blockquote><ul class="proof-list"><li>One complete project is free</li><li>Recording is optional and stays on-device</li><li>Scripts and titles are excluded from analytics</li><li>Past reports remain accurate after edits</li></ul></div><div class="screenshot-pair reveal"><img src="/apps/assets/orati-rehearsal.png" alt="ORATI rehearsal view" loading="lazy"><img src="/apps/assets/orati-report.png" alt="ORATI post-rehearsal report" loading="lazy"></div></div></section>
-    <div class="trust-strip shell"><div class="trust-item"><strong>No account</strong><span>Start without signing up</span></div><div class="trust-item"><strong>On-device</strong><span>Voice, script, transcription & AI</span></div><div class="trust-item"><strong>Private iCloud</strong><span>Optional with Pro</span></div><div class="trust-item"><strong>Anonymous analytics</strong><span>Never scripts or titles</span></div></div>
-    <section class="section" id="faq"><div class="shell"><div class="section-head reveal"><span class="section-number">02 · Questions</span><div><h2>Rehearsal timing, answered.</h2><p class="section-intro">Quick answers about timing a speech, presentation or talk with ORATI.</p></div></div><div class="faq reveal" style="max-width:860px"><details open><summary>What is ORATI?</summary><div class="answer">ORATI is a speech and presentation rehearsal timer for iPhone, iPad and Apple Watch. It turns your script into timed blocks, times every section live as you rehearse, and remembers which sections run long or get rushed across practices.</div></details><details><summary>How do I time a speech or presentation with ORATI?</summary><div class="answer">Create a project, paste or import your script, then split it into blocks such as opening, context, main points and close. Give each block a target duration; ORATI can help fit the blocks to your total time limit. As you rehearse, the circular timeline shows your current block and whether you are ahead or behind.</div></details><details><summary>How is ORATI different from a stopwatch?</summary><div class="answer">A stopwatch gives you one total. ORATI compares target and actual time for every section, keeps a report for each rehearsal, and shows the sections that repeatedly run long, so you know exactly what to cut or speed up. Past reports stay accurate after you edit the script.</div></details><details><summary>Does ORATI upload my script or voice?</summary><div class="answer">No. Script following, transcription, delivery suggestions and other AI-assisted features use Apple frameworks on your device. Recording is optional, stays on-device and is not uploaded. Scripts and titles are excluded from analytics.</div></details><details><summary>Do I need an account to use ORATI?</summary><div class="answer">No. There is no ORATI account. With Pro, sync uses a private iCloud database tied to your Apple ID; the developer does not run an account server or read your synced records.</div></details><details><summary>Can I use ORATI on Apple Watch?</summary><div class="answer">Yes. The Apple Watch app lets you start, pause and advance blocks and feel haptic cues at each block transition, so you can keep time from your wrist instead of a podium clock. The paired iPhone remains the source of truth for the rehearsal.</div></details><details><summary>Is ORATI free?</summary><div class="answer">ORATI is free to download and one complete project is free. Pro is an in-app purchase that adds private iCloud sync; the App Store shows the current packages and prices.</div></details></div></div></section>
-    <section class="section"><div class="cta-panel shell reveal"><div><p class="kicker">Take the room</p><h2>Finish on time. Keep the words yours.</h2><p>Download ORATI from the App Store, then use the detailed support and privacy pages whenever you need them.</p></div><div class="actions"><a class="button primary" href="https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407">Open App Store ↗</a><a class="button secondary" href="/orati/support/">Get support</a></div></div></section>
-  </main>
-  <footer class="site-footer"><div class="footer-grid shell"><span>ORATI</span><small>Rehearse on time, privately.</small><div class="footer-links"><a href="/orati/support/">Support</a><a href="/orati/privacy/">Privacy</a><a href="mailto:jyuynimml@mozmail.com">Contact</a><a href="/apps/">All apps</a></div></div></footer>
-  <script src="/apps/assets/site.js"></script>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="tip" id="tip" aria-hidden="true"></div>
+
+<header class="site-header" id="hdr">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="wordmark" href="/orati/"><img src="/apps/assets/orati-icon.png" alt="" width="512" height="512">ORATI</a>
+    <div class="nav-links">
+      <a href="#features">Features</a><a href="#faq">FAQ</a><a href="/orati/support/">Support</a><a href="/orati/privacy/">Privacy</a><a href="/apps/">All apps</a>
+    </div>
+    <details class="menu">
+      <summary>Menu</summary>
+      <div class="menu-panel"><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/orati/support/">Support</a><a href="/orati/privacy/">Privacy</a><a href="/apps/">All apps</a></div>
+    </details>
+    <a class="btn primary small" href="https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407">App Store ↗</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 0 · House view -->
+  <section class="hero" data-step="0" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="hero-copy reveal">
+        <p class="kicker">iPhone · iPad · Apple Watch</p>
+        <h1 id="hero-title">Know before you <em>go over.</em></h1>
+        <p class="lede">ORATI turns your script into a visual timeline, times every section as you rehearse, and remembers the patterns that a stopwatch forgets. Your voice and your words stay yours.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407">View on the App Store ↗</a>
+          <a class="btn ghost" href="#features">See how it works ↓</a>
+        </div>
+      </div>
+      <div class="hero-side reveal">
+        <div class="ring-fallback" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <circle class="track" cx="100" cy="100" r="80"/>
+            <g transform="rotate(-90 100 100)">
+              <circle class="seg on" data-seg="0" cx="100" cy="100" r="80" pathLength="390" stroke-dasharray="56 334" stroke-dashoffset="-2"/>
+              <circle class="seg on" data-seg="1" cx="100" cy="100" r="80" pathLength="390" stroke-dasharray="86 304" stroke-dashoffset="-62"/>
+              <circle class="seg on over" data-seg="2" cx="100" cy="100" r="80" pathLength="390" stroke-dasharray="176 214" stroke-dashoffset="-152"/>
+              <circle class="seg" data-seg="3" cx="100" cy="100" r="80" pathLength="390" stroke-dasharray="56 334" stroke-dashoffset="-332"/>
+            </g>
+            <g class="ph-g" transform="rotate(304.6 100 100)"><line class="ph" x1="100" y1="100" x2="100" y2="8"/><circle class="ph-dot" cx="100" cy="8" r="4"/></g>
+          </svg>
+          <img src="/apps/assets/orati-icon.png" alt="" width="512" height="512">
+        </div>
+        <div class="console" id="console" role="group" aria-labelledby="console-title">
+          <div class="console-head"><h2 id="console-title">Run a rehearsal</h2><span class="note">Illustrative values</span></div>
+          <div class="readout" aria-live="polite">
+            <span class="rr-block" id="rr-block">Main point</span>
+            <span class="rr-time" id="rr-time">5:42 / 6:30</span>
+            <span class="rr-status over" id="rr-status">+0:18 over</span>
+          </div>
+          <div class="controls">
+            <label class="sr" for="scrub">Rehearsal time</label>
+            <input class="scrub" id="scrub" type="range" min="0" max="394" step="1" value="342">
+            <button class="hold" id="hold" type="button" aria-pressed="false">Hold to run ▸▸</button>
+            <button class="reset" id="reset" type="button" aria-label="Restart the rehearsal">↺</button>
+          </div>
+          <dl class="legend" id="legend">
+            <dt class="lh">Block</dt><dd class="lh">Target</dd><dd class="lh">This run</dd><dd class="lh">Diff</dd>
+            <dt>Opening</dt><dd>1:00</dd><dd>0:56</dd><dd>−0:04</dd>
+            <dt>Context</dt><dd>1:30</dd><dd>1:28</dd><dd>−0:02</dd>
+            <dt class="cur">Main point</dt><dd>3:00</dd><dd>3:18</dd><dd class="neg">+0:18</dd>
+            <dt>Close</dt><dd>1:00</dd><dd>—</dd><dd>—</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bulbs" aria-hidden="true"><ul><li>Timed blocks</li><li>On-device intelligence</li><li>Private by design</li><li>Apple Watch cues</li><li>Practice reports</li></ul></div>
+
+  <!-- Act I · features -->
+  <section class="act" id="features" aria-labelledby="features-title">
+    <div class="act-head reveal">
+      <div><span class="act-label">Act I · The mechanic</span><h2 id="features-title">Your speech, <em>made visible.</em></h2></div>
+      <p class="lede">A good rehearsal tells you more than the final time. ORATI shows the structure of your talk and the exact section that needs work.</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="1"><article class="card reveal"><div class="scene"><span><b>Scene 1</b> · Opening</span><span class="glyph" aria-hidden="true">◷</span></div><h3>Script → timed blocks</h3><p>Paste or import a script, divide it into sections, and give every idea the time it deserves.</p></article></div>
+      <div class="step" data-step="2"><article class="card reveal"><div class="scene"><span><b>Scene 2</b> · Context</span><span class="glyph" aria-hidden="true">◎</span></div><h3>Live circular timeline</h3><p>See the full arc of your talk, your current block, and whether the delivery is ahead or behind.</p></article></div>
+      <div class="step" data-step="3"><article class="card reveal"><div class="scene"><span><b>Scene 3</b> · Main point</span><span class="glyph" aria-hidden="true">↗</span></div><h3>Patterns across practice</h3><p>Compare target and actual timing, then spot the sections that repeatedly run long or get rushed.</p></article></div>
+      <div class="step" data-step="4"><article class="card reveal"><div class="scene"><span><b>Scene 4</b> · Close</span><span class="glyph" aria-hidden="true">⌁</span></div><h3>Follow your words</h3><p>On-device speech recognition can follow the script as you speak, without sending your voice away for analysis.</p></article></div>
+      <div class="step" data-step="5"><article class="card reveal"><div class="scene"><span><b>Scene 5</b> · Cue</span><span class="glyph" aria-hidden="true">⌚</span></div><h3>Your wrist, not a podium clock</h3><p>Start, pause, advance, and feel block transitions from Apple Watch while your iPhone remains the source of truth.</p><img class="watch-img" src="/apps/assets/orati-watch.png" alt="ORATI rehearsal on Apple Watch" width="302" height="360" loading="lazy"></article></div>
+      <div class="step" data-step="6"><article class="card reveal"><div class="scene"><span><b>Scene 6</b> · Curtain</span><span class="glyph" aria-hidden="true">◇</span></div><h3>Private from the first word</h3><p>No ORATI account. Scripts, transcription, recordings, and AI processing stay on your device; Pro sync uses private iCloud.</p></article></div>
+    </div>
+  </section>
+
+  <!-- Act II · at the lectern -->
+  <section class="proof" data-step="7" aria-labelledby="proof-title">
+    <div class="proof-inner">
+      <div class="proof-copy reveal">
+        <p class="kicker" id="proof-title">What makes it different</p>
+        <blockquote>Not a score for your voice. <em>A memory for your timing.</em></blockquote>
+        <ul class="proof-list">
+          <li>One complete project is free</li>
+          <li>Recording is optional and stays on-device</li>
+          <li>Scripts and titles are excluded from analytics</li>
+          <li>Past reports remain accurate after edits</li>
+        </ul>
+      </div>
+      <div class="shots reveal">
+        <img src="/apps/assets/orati-rehearsal.png" alt="ORATI rehearsal view" width="416" height="900" loading="lazy">
+        <img src="/apps/assets/orati-report.png" alt="ORATI post-rehearsal report" width="416" height="900" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Intermission · trust + FAQ -->
+  <section class="house" id="faq" data-step="8" aria-labelledby="faq-title">
+    <div class="trust reveal">
+      <div><strong>No account</strong><span>Start without signing up</span></div>
+      <div><strong>On-device</strong><span>Voice, script, transcription &amp; AI</span></div>
+      <div><strong>Private iCloud</strong><span>Optional with Pro</span></div>
+      <div><strong>Anonymous analytics</strong><span>Never scripts or titles</span></div>
+    </div>
+    <div class="faq">
+      <div class="reveal"><span class="act-label">Intermission · Questions</span><h2 id="faq-title">Rehearsal timing, <em>answered.</em></h2><p class="lede">Quick answers about timing a speech, presentation or talk with ORATI.</p></div>
+      <div class="faq-list reveal">
+        <details open><summary>What is ORATI?</summary><div class="answer">ORATI is a speech and presentation rehearsal timer for iPhone, iPad and Apple Watch. It turns your script into timed blocks, times every section live as you rehearse, and remembers which sections run long or get rushed across practices.</div></details>
+        <details><summary>How do I time a speech or presentation with ORATI?</summary><div class="answer">Create a project, paste or import your script, then split it into blocks such as opening, context, main points and close. Give each block a target duration; ORATI can help fit the blocks to your total time limit. As you rehearse, the circular timeline shows your current block and whether you are ahead or behind.</div></details>
+        <details><summary>How is ORATI different from a stopwatch?</summary><div class="answer">A stopwatch gives you one total. ORATI compares target and actual time for every section, keeps a report for each rehearsal, and shows the sections that repeatedly run long, so you know exactly what to cut or speed up. Past reports stay accurate after you edit the script.</div></details>
+        <details><summary>Does ORATI upload my script or voice?</summary><div class="answer">No. Script following, transcription, delivery suggestions and other AI-assisted features use Apple frameworks on your device. Recording is optional, stays on-device and is not uploaded. Scripts and titles are excluded from analytics.</div></details>
+        <details><summary>Do I need an account to use ORATI?</summary><div class="answer">No. There is no ORATI account. With Pro, sync uses a private iCloud database tied to your Apple ID; the developer does not run an account server or read your synced records.</div></details>
+        <details><summary>Can I use ORATI on Apple Watch?</summary><div class="answer">Yes. The Apple Watch app lets you start, pause and advance blocks and feel haptic cues at each block transition, so you can keep time from your wrist instead of a podium clock. The paired iPhone remains the source of truth for the rehearsal.</div></details>
+        <details><summary>Is ORATI free?</summary><div class="answer">ORATI is free to download and one complete project is free. Pro is an in-app purchase that adds private iCloud sync; the App Store shows the current packages and prices.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Finale · house lights down -->
+  <section class="cta" data-step="9" aria-labelledby="cta-title">
+    <div class="cta-inner reveal">
+      <p class="kicker">Take the room</p>
+      <h2 id="cta-title">Finish on time. <em>Keep the words yours.</em></h2>
+      <p>Download ORATI from the App Store, then use the detailed support and privacy pages whenever you need them.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407">Open App Store ↗</a>
+        <a class="btn ghost" href="/orati/support/">Get support</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <a class="wordmark" href="/orati/"><img src="/apps/assets/orati-icon.png" alt="" width="512" height="512">ORATI</a>
+    <small>Rehearse on time, privately.</small>
+    <div class="footer-links"><a href="/orati/support/">Support</a><a href="/orati/privacy/">Privacy</a><a href="mailto:jyuynimml@mozmail.com">Contact</a><a href="/apps/">All apps</a></div>
+  </div>
+</footer>
+
+<script>
+/* Page chrome + the rehearsal model. Runs with or without WebGL; the 3D stage reads window.__reh. */
+(function(){
+  var root=document.documentElement, RM=root.classList.contains('rm');
+  var hdr=document.getElementById('hdr');
+  function onS(){hdr.classList.toggle('scrolled',window.scrollY>30);}
+  addEventListener('scroll',onS,{passive:true});onS();
+  document.querySelectorAll('.menu-panel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false;});});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px',threshold:.06});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+
+  /* Illustrative talk: four blocks, target vs this run (seconds). Main point deliberately runs long. */
+  var B=[{n:'Opening',t:60,a:56},{n:'Context',t:90,a:88},{n:'Main point',t:180,a:198},{n:'Close',t:60,a:52}];
+  var cumT=[0],cumA=[0];
+  B.forEach(function(b,i){cumT.push(cumT[i]+b.t);cumA.push(cumA[i]+b.a);});
+  var TT=cumT[4],TA=cumA[4];
+  function fmt(s){s=Math.max(0,Math.floor(s+1e-6));return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+  function at(rt){
+    var i=0;while(i<3&&rt>cumA[i+1])i++;
+    var e=rt-cumA[i],b=B[i],frac=Math.min(e/b.t,1);
+    var overs=B.map(function(bb,j){return Math.max(0,Math.min(rt,cumA[j+1])-cumA[j]-bb.t);});
+    var reached=B.map(function(bb,j){return rt>cumA[j]||j===0;});
+    return {i:i,e:e,over:Math.max(0,e-b.t),angle:(cumT[i]+frac*b.t)/TT,ended:rt>=TA,overs:overs,reached:reached};
+  }
+  var subs=[];
+  var R=window.__reh={B:B,TT:TT,TA:TA,cumT:cumT,cumA:cumA,at:at,fmt:fmt,rt:RM?342:0,auto:!RM,holding:false,moving:false,
+    subscribe:function(f){subs.push(f);}};
+
+  var scrub=document.getElementById('scrub'),hold=document.getElementById('hold'),reset=document.getElementById('reset');
+  var elB=document.getElementById('rr-block'),elT=document.getElementById('rr-time'),elS=document.getElementById('rr-status');
+  var legend=document.getElementById('legend');
+  var rows=[];for(var r=0;r<4;r++){var base=4+r*4;rows.push([legend.children[base],legend.children[base+1],legend.children[base+2],legend.children[base+3]]);}
+  var segs=[].slice.call(document.querySelectorAll('.ring-fallback .seg')),ph=document.querySelector('.ring-fallback .ph-g');
+  var lastKey='';
+  function paint(){
+    var st=at(R.rt),b=B[st.i];
+    var key=Math.floor(R.rt)+'|'+st.i;
+    scrub.value=Math.round(R.rt);scrub.style.setProperty('--p',(R.rt/TA*100).toFixed(2)+'%');
+    if(key===lastKey)return;lastKey=key;
+    elB.textContent=st.ended?'Finished':b.n;
+    elT.textContent=fmt(R.rt)+' / '+fmt(TT);
+    var over=st.over>0&&!st.ended;
+    elS.classList.toggle('over',over);
+    elS.textContent=st.ended?('Main point ran +'+fmt(st.overs[2])+' over'):(over?('+'+fmt(st.over)+' over'):(fmt(b.t-st.e)+' left in this block'));
+    scrub.setAttribute('aria-valuetext',fmt(R.rt)+' into the rehearsal, '+(st.ended?'finished':b.n)+(over?', '+fmt(st.over)+' over':''));
+    rows.forEach(function(rw,j){
+      var cur=j===st.i&&!st.ended,done=R.rt>=cumA[j+1]||(st.ended);
+      rw[0].className=cur?'cur':'';
+      var actual=done?B[j].a:(cur?st.e:null);
+      rw[2].textContent=actual==null?'—':fmt(actual);
+      var d=actual==null?null:(done?B[j].a-B[j].t:Math.max(0,st.e-B[j].t));
+      rw[3].textContent=d==null||(!done&&d===0)?'—':(d>0?'+'+fmt(d):'−'+fmt(-d));
+      rw[3].className=d>0?'neg':'';
+    });
+    segs.forEach(function(sg,j){sg.classList.toggle('on',st.reached[j]);sg.classList.toggle('over',st.overs[j]>0);});
+    if(ph)ph.setAttribute('transform','rotate('+(st.angle*360).toFixed(1)+' 100 100)');
+  }
+  function emit(){paint();for(var k=0;k<subs.length;k++)subs[k](R);}
+  R.emit=emit;
+
+  var heroVisible=true,raf=0,lastT=0,endHold=0;
+  function loop(now){
+    raf=0;
+    var dt=Math.min((now-(lastT||now))/1000,.1);lastT=now;
+    if(document.hidden)return;
+    var speed=R.holding?32:(R.auto&&heroVisible?7:0);
+    if(speed){
+      if(R.rt>=TA){ if(R.auto&&!R.holding){endHold+=dt;if(endHold>2.6){R.rt=0;endHold=0;}} }
+      else R.rt=Math.min(TA,R.rt+dt*speed);
+      emit();
+    }
+    R.moving=!!speed&&R.rt<TA;
+    if(speed)raf=requestAnimationFrame(loop);else{lastT=0;R.moving=false;}
+  }
+  function kick(){if(!raf&&!document.hidden){lastT=0;raf=requestAnimationFrame(loop);}}
+  R.kick=kick;
+  function stopAuto(){R.auto=false;}
+  scrub.addEventListener('input',function(){stopAuto();R.rt=+scrub.value;emit();});
+  function hDown(e){if(e)e.preventDefault();stopAuto();if(R.rt>=TA)R.rt=0;R.holding=true;hold.setAttribute('aria-pressed','true');kick();}
+  function hUp(){if(!R.holding)return;R.holding=false;hold.setAttribute('aria-pressed','false');emit();}
+  hold.addEventListener('pointerdown',function(e){hold.setPointerCapture&&hold.setPointerCapture(e.pointerId);hDown(e);});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){hold.addEventListener(ev,hUp);});
+  hold.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')){e.preventDefault();if(!R.holding)hDown();}});
+  hold.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter')hUp();});
+  hold.addEventListener('blur',hUp);
+  hold.addEventListener('contextmenu',function(e){e.preventDefault();});
+  reset.addEventListener('click',function(){R.rt=0;endHold=0;R.auto=!RM;emit();kick();});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;if(heroVisible)kick();},{threshold:.05}).observe(document.querySelector('.hero'));
+  }
+  emit();
+  if(R.auto)setTimeout(kick,1200);
+})();
+</script>
+
+<script>
+/* Load the 3D scene after first paint so it never competes with the page itself. */
+(function(){
+  var d=document.documentElement;
+  if(!d.classList.contains('gl'))return;
+  function go(){
+    window.__arm&&window.__arm(15000);
+    var s=document.createElement('script');s.type='module';s.src='/orati/stage.js';
+    s.onerror=function(){window.__oFail&&window.__oFail();};
+    document.body.appendChild(s);
+  }
+  function idle(){if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1500});else setTimeout(go,200);}
+  if(document.readyState==='complete')idle();else addEventListener('load',idle);
+})();
+</script>
 </body>
 </html>
