@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="440" viewBox="0 0 640 440" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <!-- Placeholder dark-mode step visual. Replace with a real screenshot. -->
+  <rect width="640" height="440" fill="#0B1020"/>
+  <rect x="32" y="32" width="576" height="64" rx="12" fill="#0F1629" stroke="#1F2A44"/>
+  <rect x="48" y="48" width="56" height="32" rx="8" fill="#052E16"/><text x="76" y="69" font-size="12" font-weight="700" fill="#4ADE80" text-anchor="middle">Done</text>
+  <text x="120" y="61" font-size="14" font-weight="600" fill="#E2E8F0">PROD-482 · SAML single sign-on</text>
+  <text x="120" y="80" font-size="12" fill="#94A3B8">Shipped in v4.12 · linked to 88 customer requests</text>
+  <rect x="452" y="48" width="140" height="32" rx="8" fill="#6366F1"/><text x="522" y="69" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Notify 88 customers</text>
+
+  <rect x="72" y="124" width="496" height="284" rx="14" fill="#0F1629" stroke="#1F2A44"/>
+  <line x1="72" y1="172" x2="568" y2="172" stroke="#1F2A44"/>
+  <text x="96" y="154" font-size="12" fill="#94A3B8">To: <tspan fill="#E2E8F0">dana@northbeam.io</tspan></text>
+  <text x="544" y="154" font-size="12" fill="#64748B" text-anchor="end">Sent just now</text>
+  <text x="96" y="208" font-size="17" font-weight="700" fill="#E2E8F0">You asked, we shipped: SAML SSO 🎉</text>
+  <text x="96" y="242" font-size="13" fill="#CBD5E1">Hi Dana,</text>
+  <text x="96" y="268" font-size="13" fill="#CBD5E1">Back in March you told us SSO was blocking your security</text>
+  <text x="96" y="288" font-size="13" fill="#CBD5E1">review. It's live today for every workspace on your plan.</text>
+  <rect x="96" y="312" width="148" height="36" rx="8" fill="#6366F1"/><text x="170" y="335" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Turn on SSO →</text>
+  <text x="96" y="384" font-size="12" fill="#94A3B8">Thanks for helping shape the roadmap. — The product team</text>
+</svg>

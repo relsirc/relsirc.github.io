@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <!-- Placeholder dark-mode screenshot. Replace with a real screenshot of your app. -->
+  <rect width="1280" height="800" fill="#0F1629"/>
+
+  <!-- Top bar -->
+  <rect width="1280" height="56" fill="#0F1629"/>
+  <line x1="0" y1="56" x2="1280" y2="56" stroke="#1F2A44"/>
+  <circle cx="28" cy="28" r="6" fill="#F87171"/><circle cx="48" cy="28" r="6" fill="#FBBF24"/><circle cx="68" cy="28" r="6" fill="#34D399"/>
+  <rect x="440" y="16" width="400" height="24" rx="12" fill="#1A2337"/>
+  <text x="640" y="32" font-size="12" fill="#64748B" text-anchor="middle">Search feedback, customers, themes…</text>
+  <circle cx="1236" cy="28" r="14" fill="#312E81"/><text x="1236" y="32.5" font-size="11" font-weight="700" fill="#A5B4FC" text-anchor="middle">MK</text>
+
+  <!-- Sidebar -->
+  <rect x="0" y="57" width="232" height="743" fill="#0B1020"/>
+  <line x1="232" y1="57" x2="232" y2="800" stroke="#1F2A44"/>
+  <rect x="20" y="80" width="28" height="28" rx="7" fill="#6366F1"/><text x="34" y="99" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">R</text>
+  <text x="58" y="99" font-size="15" font-weight="700" fill="#E2E8F0">Acme Workspace</text>
+  <g font-size="13" fill="#CBD5E1">
+    <rect x="12" y="132" width="208" height="34" rx="8" fill="#1E1B4B"/>
+    <text x="40" y="154" fill="#A5B4FC" font-weight="600">Feedback board</text>
+    <text x="40" y="192">Inbox</text><text x="196" y="192" fill="#64748B" text-anchor="end">128</text>
+    <text x="40" y="226">Themes</text>
+    <text x="40" y="260">Roadmap</text>
+    <text x="40" y="294">Customers</text>
+    <text x="40" y="328">Reports</text>
+  </g>
+  <g fill="#475569"><rect x="20" y="144" width="12" height="12" rx="3" fill="#A5B4FC"/><rect x="20" y="182" width="12" height="12" rx="3"/><rect x="20" y="216" width="12" height="12" rx="3"/><rect x="20" y="250" width="12" height="12" rx="3"/><rect x="20" y="284" width="12" height="12" rx="3"/><rect x="20" y="318" width="12" height="12" rx="3"/></g>
+  <text x="20" y="384" font-size="11" font-weight="700" fill="#64748B" letter-spacing="1">SOURCES</text>
+  <g font-size="13" fill="#CBD5E1">
+    <circle cx="26" cy="410" r="4" fill="#22C55E"/><text x="40" y="414">Zendesk</text>
+    <circle cx="26" cy="440" r="4" fill="#22C55E"/><text x="40" y="444">Gong calls</text>
+    <circle cx="26" cy="470" r="4" fill="#22C55E"/><text x="40" y="474">In-app surveys</text>
+    <circle cx="26" cy="500" r="4" fill="#F59E0B"/><text x="40" y="504">Slack #feedback</text>
+  </g>
+
+  <!-- Header -->
+  <text x="264" y="102" font-size="22" font-weight="700" fill="#E2E8F0">Feedback board</text>
+  <text x="264" y="126" font-size="13" fill="#94A3B8">1,284 requests from 312 customers · auto-grouped into 24 themes</text>
+  <rect x="1028" y="82" width="104" height="34" rx="8" fill="#0F1629" stroke="#1F2A44"/><text x="1080" y="104" font-size="13" fill="#CBD5E1" text-anchor="middle">This quarter</text>
+  <rect x="1144" y="82" width="112" height="34" rx="8" fill="#6366F1"/><text x="1200" y="104" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Share report</text>
+
+  <!-- Stat cards -->
+  <g>
+    <rect x="264" y="148" width="236" height="88" rx="12" fill="#0F1629" stroke="#1F2A44"/>
+    <text x="284" y="176" font-size="12" fill="#94A3B8">New this week</text>
+    <text x="284" y="212" font-size="26" font-weight="700" fill="#E2E8F0">186</text><text x="344" y="212" font-size="12" font-weight="600" fill="#4ADE80">▲ 12%</text>
+    <rect x="516" y="148" width="236" height="88" rx="12" fill="#0F1629" stroke="#1F2A44"/>
+    <text x="536" y="176" font-size="12" fill="#94A3B8">Revenue impacted</text>
+    <text x="536" y="212" font-size="26" font-weight="700" fill="#E2E8F0">$482k</text><text x="622" y="212" font-size="12" font-weight="600" fill="#94A3B8">ARR</text>
+    <rect x="768" y="148" width="236" height="88" rx="12" fill="#0F1629" stroke="#1F2A44"/>
+    <text x="788" y="176" font-size="12" fill="#94A3B8">Shipped &amp; closed loop</text>
+    <text x="788" y="212" font-size="26" font-weight="700" fill="#E2E8F0">41</text><text x="826" y="212" font-size="12" font-weight="600" fill="#4ADE80">▲ 8</text>
+    <rect x="1020" y="148" width="236" height="88" rx="12" fill="#0F1629" stroke="#1F2A44"/>
+    <text x="1040" y="176" font-size="12" fill="#94A3B8">Median time to triage</text>
+    <text x="1040" y="212" font-size="26" font-weight="700" fill="#E2E8F0">3.2h</text><text x="1104" y="212" font-size="12" font-weight="600" fill="#4ADE80">▼ 61%</text>
+  </g>
+
+  <!-- Columns -->
+  <g font-size="13">
+    <!-- Column 1 -->
+    <text x="264" y="276" font-weight="700" fill="#E2E8F0">Under review</text><text x="370" y="276" fill="#64748B">9</text>
+    <rect x="264" y="290" width="314" height="118" rx="12" fill="#0F1629" stroke="#1F2A44"/>
+    <rect x="282" y="306" width="78" height="20" rx="10" fill="#1E1B4B"/><text x="321" y="320" font-size="11" font-weight="600" fill="#A5B4FC" text-anchor="middle">Integrations</text>
+    <text x="282" y="350" font-weight="600" fill="#E2E8F0">Two-way sync with Jira</text>
+    <text x="282" y="372" font-size="12" fill="#94A3B8">"We copy every request by hand today…"</text>
+    <text x="282" y="396" font-size="12" fill="#CBD5E1">▲ 64 votes · $96k ARR</text>
+    <rect x="264" y="420" width="314" height="118" rx="12" fill="#0F1629" stroke="#1F2A44"/>
+    <rect x="282" y="436" width="64" height="20" rx="10" fill="#083344"/><text x="314" y="450" font-size="11" font-weight="600" fill="#67E8F9" text-anchor="middle">Reporting</text>
+    <text x="282" y="480" font-weight="600" fill="#E2E8F0">Export themes to CSV</text>
+    <text x="282" y="502" font-size="12" fill="#94A3B8">"Finance wants this in our QBR deck."</text>
+    <text x="282" y="526" font-size="12" fill="#CBD5E1">▲ 31 votes · $42k ARR</text>
+    <rect x="264" y="550" width="314" height="118" rx="12" fill="#0F1629" stroke="#1F2A44"/>
+    <rect x="282" y="566" width="54" height="20" rx="10" fill="#422006"/><text x="309" y="580" font-size="11" font-weight="600" fill="#FCD34D" text-anchor="middle">Mobile</text>
+    <text x="282" y="610" font-weight="600" fill="#E2E8F0">Offline mode for field reps</text>
+    <text x="282" y="632" font-size="12" fill="#94A3B8">"Signal drops on every site visit."</text>
+    <text x="282" y="656" font-size="12" fill="#CBD5E1">▲ 22 votes · $18k ARR</text>
+
+    <!-- Column 2 -->
+    <text x="602" y="276" font-weight="700" fill="#E2E8F0">Planned</text><text x="672" y="276" fill="#64748B">6</text>
+    <rect x="602" y="290" width="314" height="118" rx="12" fill="#0F1629" stroke="#4338CA" stroke-width="1.5"/>
+    <rect x="620" y="306" width="54" height="20" rx="10" fill="#052E16"/><text x="647" y="320" font-size="11" font-weight="600" fill="#4ADE80" text-anchor="middle">Admin</text>
+    <text x="620" y="350" font-weight="600" fill="#E2E8F0">SAML single sign-on</text>
+    <text x="620" y="372" font-size="12" fill="#94A3B8">"Blocking our security review."</text>
+    <text x="620" y="396" font-size="12" fill="#CBD5E1">▲ 88 votes · $210k ARR</text>
+    <rect x="602" y="420" width="314" height="118" rx="12" fill="#0F1629" stroke="#1F2A44"/>
+    <rect x="620" y="436" width="78" height="20" rx="10" fill="#1E1B4B"/><text x="659" y="450" font-size="11" font-weight="600" fill="#A5B4FC" text-anchor="middle">Integrations</text>
+    <text x="620" y="480" font-weight="600" fill="#E2E8F0">Salesforce account sync</text>
+    <text x="620" y="502" font-size="12" fill="#94A3B8">"Need to see ARR next to each request."</text>
+    <text x="620" y="526" font-size="12" fill="#CBD5E1">▲ 47 votes · $74k ARR</text>
+
+    <!-- Column 3 -->
+    <text x="940" y="276" font-weight="700" fill="#E2E8F0">Shipped</text><text x="1006" y="276" fill="#64748B">41</text>
+    <rect x="940" y="290" width="316" height="118" rx="12" fill="#0F1629" stroke="#1F2A44"/>
+    <rect x="958" y="306" width="64" height="20" rx="10" fill="#083344"/><text x="990" y="320" font-size="11" font-weight="600" fill="#67E8F9" text-anchor="middle">Reporting</text>
+    <text x="958" y="350" font-weight="600" fill="#E2E8F0">Weekly digest emails</text>
+    <text x="958" y="372" font-size="12" fill="#94A3B8">Notified 58 customers automatically</text>
+    <text x="958" y="396" font-size="12" fill="#4ADE80" font-weight="600">✓ Loop closed</text>
+    <rect x="940" y="420" width="316" height="118" rx="12" fill="#0F1629" stroke="#1F2A44"/>
+    <rect x="958" y="436" width="54" height="20" rx="10" fill="#052E16"/><text x="985" y="450" font-size="11" font-weight="600" fill="#4ADE80" text-anchor="middle">Admin</text>
+    <text x="958" y="480" font-weight="600" fill="#E2E8F0">Granular role permissions</text>
+    <text x="958" y="502" font-size="12" fill="#94A3B8">Notified 34 customers automatically</text>
+    <text x="958" y="526" font-size="12" fill="#4ADE80" font-weight="600">✓ Loop closed</text>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="440" viewBox="0 0 640 440" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <!-- Placeholder step visual. Replace with a real screenshot. -->
+  <rect width="640" height="440" fill="#F8FAFC"/>
+  <rect x="32" y="32" width="576" height="64" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="48" y="48" width="56" height="32" rx="8" fill="#F0FDF4"/><text x="76" y="69" font-size="12" font-weight="700" fill="#15803D" text-anchor="middle">Done</text>
+  <text x="120" y="61" font-size="14" font-weight="600" fill="#0F172A">PROD-482 · SAML single sign-on</text>
+  <text x="120" y="80" font-size="12" fill="#64748B">Shipped in v4.12 · linked to 88 customer requests</text>
+  <rect x="452" y="48" width="140" height="32" rx="8" fill="#4F46E5"/><text x="522" y="69" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Notify 88 customers</text>
+
+  <rect x="72" y="124" width="496" height="284" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <line x1="72" y1="172" x2="568" y2="172" stroke="#E2E8F0"/>
+  <text x="96" y="154" font-size="12" fill="#64748B">To: <tspan fill="#0F172A">dana@northbeam.io</tspan></text>
+  <text x="544" y="154" font-size="12" fill="#94A3B8" text-anchor="end">Sent just now</text>
+  <text x="96" y="208" font-size="17" font-weight="700" fill="#0F172A">You asked, we shipped: SAML SSO 🎉</text>
+  <text x="96" y="242" font-size="13" fill="#334155">Hi Dana,</text>
+  <text x="96" y="268" font-size="13" fill="#334155">Back in March you told us SSO was blocking your security</text>
+  <text x="96" y="288" font-size="13" fill="#334155">review. It's live today for every workspace on your plan.</text>
+  <rect x="96" y="312" width="148" height="36" rx="8" fill="#4F46E5"/><text x="170" y="335" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Turn on SSO →</text>
+  <text x="96" y="384" font-size="12" fill="#64748B">Thanks for helping shape the roadmap. — The product team</text>
+</svg>

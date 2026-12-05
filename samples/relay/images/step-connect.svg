@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="440" viewBox="0 0 640 440" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <!-- Placeholder step visual. Replace with a real screenshot. -->
+  <rect width="640" height="440" fill="#FFFFFF"/>
+  <text x="32" y="48" font-size="18" font-weight="700" fill="#0F172A">Feedback sources</text>
+  <text x="32" y="70" font-size="12" fill="#64748B">3 connected · importing 12 months of history</text>
+  <g font-size="14">
+    <rect x="32" y="92" width="576" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="48" y="108" width="40" height="40" rx="10" fill="#DCFCE7"/><text x="68" y="134" font-size="16" font-weight="800" fill="#15803D" text-anchor="middle">Z</text>
+    <text x="104" y="124" font-weight="600" fill="#0F172A">Zendesk</text><text x="104" y="144" font-size="12" fill="#64748B">8,412 tickets imported</text>
+    <rect x="500" y="114" width="92" height="28" rx="14" fill="#F0FDF4"/><text x="546" y="133" font-size="12" font-weight="600" fill="#15803D" text-anchor="middle">● Connected</text>
+
+    <rect x="32" y="176" width="576" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="48" y="192" width="40" height="40" rx="10" fill="#EDE9FE"/><text x="68" y="218" font-size="16" font-weight="800" fill="#6D28D9" text-anchor="middle">G</text>
+    <text x="104" y="208" font-weight="600" fill="#0F172A">Gong</text><text x="104" y="228" font-size="12" fill="#64748B">1,236 call transcripts imported</text>
+    <rect x="500" y="198" width="92" height="28" rx="14" fill="#F0FDF4"/><text x="546" y="217" font-size="12" font-weight="600" fill="#15803D" text-anchor="middle">● Connected</text>
+
+    <rect x="32" y="260" width="576" height="72" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <rect x="48" y="276" width="40" height="40" rx="10" fill="#DBEAFE"/><text x="68" y="302" font-size="16" font-weight="800" fill="#1D4ED8" text-anchor="middle">I</text>
+    <text x="104" y="292" font-weight="600" fill="#0F172A">Intercom</text><text x="104" y="312" font-size="12" fill="#64748B">Importing conversations… 64%</text>
+    <rect x="104" y="320" width="220" height="4" rx="2" fill="#E2E8F0"/><rect x="104" y="320" width="141" height="4" rx="2" fill="#4F46E5"/>
+    <rect x="500" y="282" width="92" height="28" rx="14" fill="#EEF2FF"/><text x="546" y="301" font-size="12" font-weight="600" fill="#4F46E5" text-anchor="middle">Syncing</text>
+
+    <rect x="32" y="344" width="576" height="72" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="5 5"/>
+    <rect x="48" y="360" width="40" height="40" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/><text x="68" y="387" font-size="20" fill="#94A3B8" text-anchor="middle">+</text>
+    <text x="104" y="376" font-weight="600" fill="#334155">Add a source</text><text x="104" y="396" font-size="12" fill="#64748B">Slack, HubSpot, Typeform, CSV and 30+ more</text>
+  </g>
+</svg>
