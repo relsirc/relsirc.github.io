@@ -8,6 +8,7 @@
 - [How the readiness audit works](https://relsirc.github.io/#audit): scores a team across five areas (People & Skills, Codebase & Architecture, Delivery Process, Product Workflow, Data & Risk) and delivers a ranked AI plan, a "do not automate yet" list, and a 90-day roadmap with one proof-of-concept spec.
 - [Sample client site: Relay](https://relsirc.github.io/samples/relay/): a demo SaaS landing page (fictional brand) showing the kind of site the AI Website Build delivers. Built with Next.js, TypeScript and Tailwind CSS.
 - [Contact](https://relsirc.github.io/#contact): book an AI consultation.
+- [日本語版 (Japanese)](https://relsirc.github.io/ja/): the consulting homepage in Japanese — AI導入相談, AIエンジニアリング診断 and AIホームページ制作, with the same prices.
 
 ## Apps
 

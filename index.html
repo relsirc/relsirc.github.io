@@ -8,6 +8,9 @@
 <meta name="robots" content="max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Crisler Chee">
 <link rel="canonical" href="https://relsirc.github.io/">
+<link rel="alternate" hreflang="en" href="https://relsirc.github.io/">
+<link rel="alternate" hreflang="ja" href="https://relsirc.github.io/ja/">
+<link rel="alternate" hreflang="x-default" href="https://relsirc.github.io/">
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -25,6 +28,7 @@
 <meta property="og:image:alt" content="Crisler Chee, AI consultant in Tokyo: Adopt AI without turning your codebase into a liability.">
 <meta property="og:site_name" content="Crisler Chee">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Crisler Chee · AI Consultant in Tokyo for Startups">
@@ -44,7 +48,10 @@
    "publisher": {
     "@id": "https://relsirc.github.io/#person"
    },
-   "inLanguage": "en"
+   "inLanguage": "en",
+   "workTranslation": {
+    "@id": "https://relsirc.github.io/ja/#website"
+   }
   },
   {
    "@type": "Person",
@@ -828,6 +835,16 @@ html:not(.has-js) .demo-controls{display:none}
   .hv-stage{transform:rotateX(9deg) rotateY(-15deg) rotateZ(.6deg)}
 }
 </style>
+<style>
+/* EN / 日本語 language switch */
+.lang-switch{display:inline-flex;align-items:center;flex:none;gap:2px;padding:3px;border-radius:var(--pill);border:1px solid var(--line);background:rgba(255,255,255,.72)}
+.lang-switch a{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:var(--pill);font:500 12.5px/1 var(--sans);color:var(--muted);white-space:nowrap}
+.lang-switch a:hover{color:var(--ink)}
+.lang-switch a[aria-current]{background:var(--ink);color:#fff}
+@media (min-width:1080px) and (max-width:1239px){.header-inner{gap:14px}.nav-links a{padding:0 8px}}
+@media (max-width:1079px){.lang-switch{margin-left:auto}.header-cta{margin-left:0}}
+@media (max-width:479px){.has-js .menu-btn{margin-left:0}.lang-switch a{padding:0 8px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -848,6 +865,10 @@ html:not(.has-js) .demo-controls{display:none}
         <li class="nav-cta-item"><a href="#contact" class="btn btn-primary">Book AI Consultation</a></li>
       </ul>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <a href="/" hreflang="en" aria-current="page">EN</a>
+      <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+    </div>
     <a href="#contact" class="btn btn-primary btn-sm header-cta">Book AI Consultation</a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
   </div>
