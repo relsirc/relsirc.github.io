@@ -255,6 +255,7 @@ def head(lang, title, desc, canonical, alternates, jsonld, og_image):
         '<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">'
         '<link rel="stylesheet" href="/apps/assets/site.css"><link rel="stylesheet" href="/hanabi-finder/festivals/festival.css">'
         f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False, separators=(",", ":"))}</script>'
+        f'<script src="/assets/appstore-ct.js" data-page="guide-{lang.lower()}" defer></script>'
         "</head>"
     )
 
