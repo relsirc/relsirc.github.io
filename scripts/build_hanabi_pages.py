@@ -126,6 +126,12 @@ def summary_sentences(s, lang, today):
 def when_sentence(s, lang, today):
     t = T[lang]
     e, d = s["primary"], s["primary_date"]
+    if s["estimated"]:
+        text = t["sum_est"].format(year=d.year, date=fmt_date(d, lang), start=e["startTime"], end=e["endTime"])
+        if s["last_held"]:
+            sep = "" if lang in ("ja", "zh-Hans", "zh-Hant") else " "
+            text += sep + t["sum_last"].format(date=fmt_date(s["last_held"], lang))
+        return text
     if d >= today:
         return t["sum_next"].format(date=fmt_date(d, lang), start=e["startTime"], end=e["endTime"])
     return t["sum_past"].format(year=d.year, date=fmt_date(d, lang), start=e["startTime"], end=e["endTime"])
@@ -293,7 +299,12 @@ def fest_card(s, lang, today):
     extra = ""
     if s["next_date"] and len(s["upcoming"]) > 1:
         extra = " · " + T[lang]["more_dates"].format(n=len(s["upcoming"]) - 1)
-    tag = f' <span class="tag">{esc(T[lang]["unconfirmed"])}</span>' if not s["verified"] else ""
+    if s["estimated"]:
+        tag = f' <span class="tag">{esc(T[lang]["estimated"])}</span>'
+    elif not s["verified"]:
+        tag = f' <span class="tag">{esc(T[lang]["unconfirmed"])}</span>'
+    else:
+        tag = ""
     where = f"{city}, {pref}" if lang == "en" else (f"{pref} {city}" if lang == "ko" else f"{pref}{city}")
     return (
         f'<a class="fest-link" href="{url_for(lang, s["slug"])}"><strong>{esc(name)}{tag}</strong>'
@@ -357,15 +368,16 @@ def festival_page(s, lang, today, by_region, updated):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
     ]
     if s["verified"]:
-        dates = [x for x in s["events"] if x[1] >= today] or [(e, d)]
+        # Event markup only for confirmed, verified dates: upcoming ones, else the last held edition.
+        firm = [x for x in s["events"] if x[0].get("dataVerified") and x[0].get("dateStatus") != "estimated"]
+        dates = [x for x in firm if x[1] >= today] or firm[-1:]
         for ev_e, ev_d in dates[:30]:
-            if ev_e.get("dataVerified"):
-                graph.append(event_jsonld(ev_e, ev_d, lang, page_url))
+            graph.append(event_jsonld(ev_e, ev_d, lang, page_url))
     jsonld = {"@context": "https://schema.org", "@graph": graph}
 
     # facts
     facts = []
-    facts.append((t["date"], fmt_date(d, lang), None, ""))
+    facts.append((t["date"], fmt_date(d, lang), t["estimated"] if s["estimated"] else None, ""))
     facts.append((t["time"], f"{e['startTime']}–{e['endTime']} JST", None, ""))
     if e.get("fireworksCount"):
         facts.append((t["shells"], t["shells_fmt"].format(n=num(e["fireworksCount"])), None, ""))
@@ -409,7 +421,10 @@ def festival_page(s, lang, today, by_region, updated):
         lis = ""
         for ev_e, ev_d in s["events"]:
             cls = ' class="past"' if ev_d < today else ""
-            tag = "" if ev_e.get("dataVerified") else f' <span class="tag">{esc(t["unconfirmed"])}</span>'
+            if ev_e.get("dateStatus") == "estimated":
+                tag = f' <span class="tag">{esc(t["estimated"])}</span>'
+            else:
+                tag = "" if ev_e.get("dataVerified") else f' <span class="tag">{esc(t["unconfirmed"])}</span>'
             lis += f"<li{cls}><span>{esc(fmt_date(ev_d, lang))}{tag}</span><span>{esc(ev_e['startTime'])}</span></li>"
         side += f'<div class="side-card"><h2>{esc(t["dates_h"])}</h2><ul class="dates">{lis}</ul></div>'
     gap = ' style="margin-top:16px"' if side else ""
@@ -454,7 +469,11 @@ def festival_page(s, lang, today, by_region, updated):
     sub = ""
     if lang != "ja":
         sub = f'<p class="fest-sub" lang="ja">{esc(e["name"])}</p>'
-    notice = f'<p class="notice">{esc(t["unverified"])}</p>' if not s["verified"] else ""
+    notice = ""
+    if s["estimated"]:
+        notice += f'<p class="notice">{esc(t["notice_est"].format(year=d.year))}</p>'
+    if not s["verified"]:
+        notice += f'<p class="notice">{esc(t["unverified"])}</p>'
 
     body = (
         header(lang)
@@ -542,6 +561,7 @@ def build_series(events, today):
         evs.sort(key=lambda x: x[1])
         upcoming = [x for x in evs if x[1] >= today]
         primary, pdate = upcoming[0] if upcoming else evs[-1]
+        confirmed = [x for x in evs if x[0].get("dateStatus") != "estimated"]
         series.append({
             "slug": key.replace("_", "-"),
             "events": evs,
@@ -549,7 +569,11 @@ def build_series(events, today):
             "primary": primary,
             "primary_date": pdate,
             "next_date": upcoming[0][1] if upcoming else None,
-            "verified": bool(primary.get("dataVerified")),
+            # Confirmed facts come from the latest non-estimated edition; an estimated
+            # next-year clone doesn't make a verified festival "unverified".
+            "verified": bool((confirmed[-1][0] if confirmed else primary).get("dataVerified")),
+            "estimated": primary.get("dateStatus") == "estimated",
+            "last_held": max((x[1] for x in confirmed if x[1] < today), default=None),
         })
     slugs = [s["slug"] for s in series]
     assert len(slugs) == len(set(slugs)), "duplicate slugs"
