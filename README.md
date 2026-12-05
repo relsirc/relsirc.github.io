@@ -1,37 +1,23 @@
-## Welcome to GitHub Pages
+# relsirc.github.io
 
-You can use the [editor on GitHub](https://github.com/relsirc/relsirc.github.io/edit/main/README.md) to maintain and preview the content for your website in Markdown files.
+Personal site and public pages for Crisler Chee's iOS apps. GitHub Pages publishes the repository from `main`; there is no local build step.
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+## iOS app URL map
 
-### Markdown
+| App | Marketing URL | Support URL | Privacy URL |
+|---|---|---|---|
+| ORATI | `https://relsirc.github.io/orati/` | `https://relsirc.github.io/orati/support/` | `https://relsirc.github.io/orati/privacy/` |
+| Train Nap | `https://relsirc.github.io/train-nap/` | `https://relsirc.github.io/train-nap/support/` | `https://relsirc.github.io/train-nap/privacy/` |
+| Hanabi Finder | `https://relsirc.github.io/hanabi-finder/` | `https://relsirc.github.io/hanabi-finder/support/` | `https://relsirc.github.io/hanabi-finder/privacy/` |
 
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
+The portfolio index is at `https://relsirc.github.io/apps/`.
 
-```markdown
-Syntax highlighted code block
+These paths are deliberately independent of the hostname, so a future custom domain can keep `/orati/`, `/train-nap/`, and `/hanabi-finder/` unchanged. When a custom domain is adopted, update canonical and Open Graph URLs in the HTML files plus `sitemap.xml`.
 
-# Header 1
-## Header 2
-### Header 3
+## Local preview
 
-- Bulleted
-- List
-
-1. Numbered
-2. List
-
-**Bold** and _Italic_ and `Code` text
-
-[Link](url) and ![Image](src)
+```sh
+python3 -m http.server 8765
 ```
 
-For more details see [Basic writing and formatting syntax](https://docs.github.com/en/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax).
-
-### Jekyll Themes
-
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/relsirc/relsirc.github.io/settings/pages). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
-
-### Support or Contact
-
-Having trouble with Pages? Check out our [documentation](https://docs.github.com/categories/github-pages-basics/) or [contact support](https://support.github.com/contact) and we’ll help you sort it out.
+Then open `http://localhost:8765/apps/`.
