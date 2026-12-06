@@ -916,6 +916,15 @@ html:not(.has-js) .demo-controls{display:none}
 .faq-item summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
 .faq-item p{padding:0 24px 22px;line-height:1.7;color:var(--body);max-width:70ch}
 @media (max-width:600px){.faq-item summary{padding:18px;font-size:16px}.faq-item p{padding:0 18px 20px}}
+
+/* Sticky mobile CTA */
+.sticky-cta{display:none}
+@media (max-width:860px){
+  body{padding-bottom:76px}
+  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(244,248,252,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(0);transition:transform .25s ease}
+  .sticky-cta.is-hidden{transform:translateY(110%)}
+  .sticky-cta a{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--cobalt);color:#fff;font-weight:600;font-size:15px;line-height:1;padding:15px 18px;border-radius:12px;text-decoration:none;box-shadow:0 8px 20px -8px rgba(36,87,255,.7)}
+}
 </style>
 <script src="/assets/appstore-ct.js" data-page="home" defer></script>
 </head>
@@ -961,8 +970,8 @@ html:not(.has-js) .demo-controls{display:none}
       <p class="hero-role"><span class="avatar" aria-hidden="true">CC</span>Crisler Chee · Product Engineer &amp; AI Consultant</p>
       <p class="hero-desc">I help Japanese startups ship AI that actually works — a two-week readiness audit first, then the website or build that sells it. You get a ranked plan, including what not to automate yet, from an engineer who still ships production code himself: 16+ years of mobile and product engineering across Japan, Singapore, and the Philippines.</p>
       <div class="hero-actions">
-        <a href="#services" class="btn btn-primary">See CC Consulting services <span class="arrow" aria-hidden="true">→</span></a>
-        <a href="#contact" class="btn btn-ghost">Book an AI Consultation</a>
+        <a href="#contact" class="btn btn-primary">Book a consultation — ¥15,000 charter <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="#services" class="btn btn-ghost">See CC Consulting services</a>
       </div>
     </div>
 
@@ -1728,6 +1737,17 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
     card.addEventListener('pointerleave', () => card.classList.remove('tilting'));
   });
 }
+</script>
+
+<div class="sticky-cta"><a href="#contact">Book a consultation — ¥15,000 charter <span aria-hidden="true">→</span></a></div>
+
+<script>
+/* Hide sticky CTA while the contact section is on screen */
+(function(){
+  var bar=document.querySelector('.sticky-cta'), contact=document.getElementById('contact');
+  if(!bar||!contact||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(es){es.forEach(function(e){bar.classList.toggle('is-hidden',e.isIntersecting);});},{threshold:0.12}).observe(contact);
+})();
 </script>
 </body>
 </html>

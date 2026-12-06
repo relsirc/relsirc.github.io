@@ -25,7 +25,7 @@
 <meta property="og:image" content="https://relsirc.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="東京のAIコンサルタント Crisler Chee：コードベースを負債にしないAI導入を。">
+<meta property="og:image:alt" content="東京のAIコンサルタント Crisler Chee：動くAIを、ちゃんと届ける。">
 <meta property="og:site_name" content="Crisler Chee">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
@@ -34,7 +34,7 @@
 <meta name="twitter:title" content="東京のAIコンサルタント｜AI導入支援・AIエンジニアリング診断 | Crisler Chee">
 <meta name="twitter:description" content="日本のスタートアップ向けに、AI導入相談、AIエンジニアリング診断、AIホームページ制作を提供しています。">
 <meta name="twitter:image" content="https://relsirc.github.io/assets/og-image.png">
-<meta name="twitter:image:alt" content="東京のAIコンサルタント Crisler Chee：コードベースを負債にしないAI導入を。">
+<meta name="twitter:image:alt" content="東京のAIコンサルタント Crisler Chee：動くAIを、ちゃんと届ける。">
 
 <script type="application/ld+json">
 {
@@ -925,6 +925,15 @@ body{line-break:strict;word-break:auto-phrase}
 .faq-item summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
 .faq-item p{padding:0 24px 22px;line-height:1.7;color:var(--body);max-width:70ch}
 @media (max-width:600px){.faq-item summary{padding:18px;font-size:16px}.faq-item p{padding:0 18px 20px}}
+
+/* Sticky mobile CTA */
+.sticky-cta{display:none}
+@media (max-width:860px){
+  body{padding-bottom:76px}
+  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(244,248,252,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(0);transition:transform .25s ease}
+  .sticky-cta.is-hidden{transform:translateY(110%)}
+  .sticky-cta a{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--cobalt);color:#fff;font-weight:600;font-size:15px;line-height:1;padding:15px 18px;border-radius:12px;text-decoration:none;box-shadow:0 8px 20px -8px rgba(36,87,255,.7)}
+}
 </style>
 <script src="/assets/appstore-ct.js" data-page="home-ja" defer></script>
 </head>
@@ -966,12 +975,12 @@ body{line-break:strict;word-break:auto-phrase}
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="hero-badge"><span class="pulse" aria-hidden="true"></span>受付中：AI導入相談・AIエンジニアリング診断</span>
-      <h1><em class="grad-text">AI導入</em>で、コードベースを負債にしない。</h1>
+      <h1><em class="grad-text">動くAI</em>を、ちゃんと届ける。</h1>
       <p class="hero-role"><span class="avatar" aria-hidden="true">CC</span>Crisler Chee · プロダクトエンジニア／AIコンサルタント</p>
       <p class="hero-desc">日本のスタートアップが「本当に機能するAI」を届けられるよう支援しています。まず2週間の準備度診断を行い、そのうえで価値を伝えるWebサイトや開発へ進みます。「まだ自動化すべきでないこと」まで含めた優先順位つきの計画を、今もプロダクションコードを書き続けるエンジニアが直接お渡しします。日本・シンガポール・フィリピンで16年以上のモバイル／プロダクト開発経験があります。</p>
       <div class="hero-actions">
-        <a href="#services" class="btn btn-primary">サービス内容を見る <span class="arrow" aria-hidden="true">→</span></a>
-        <a href="#contact" class="btn btn-ghost">AI導入相談を予約する</a>
+        <a href="#contact" class="btn btn-primary">相談を申し込む（先着¥15,000） <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="#services" class="btn btn-ghost">サービス内容を見る</a>
       </div>
     </div>
 
@@ -1737,6 +1746,17 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
     card.addEventListener('pointerleave', () => card.classList.remove('tilting'));
   });
 }
+</script>
+
+<div class="sticky-cta"><a href="#contact">相談を申し込む — 先着¥15,000 <span aria-hidden="true">→</span></a></div>
+
+<script>
+/* Hide sticky CTA while the contact section is on screen */
+(function(){
+  var bar=document.querySelector('.sticky-cta'), contact=document.getElementById('contact');
+  if(!bar||!contact||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(es){es.forEach(function(e){bar.classList.toggle('is-hidden',e.isIntersecting);});},{threshold:0.12}).observe(contact);
+})();
 </script>
 </body>
 </html>
