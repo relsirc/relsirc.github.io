@@ -263,3 +263,26 @@ body.apps-index {
   .app-card-copy h2 { font-size: 50px; }
   .footer-links { width: 100%; margin-left: 0; }
 }
+
+/* First Voice support + privacy: the night-sky palette from /first-voice/. */
+body.fv {
+  --paper: #0c1222; --ink: #f4ede4; --muted: #b0b6c8;
+  --line: rgba(226,214,240,.13); --accent: #e8939e;
+  --accent-soft: rgba(232,147,158,.1); --night: #18203a;
+  --panel: rgba(226,214,240,.045);
+  background:
+    radial-gradient(circle at 82% 6%, rgba(234,209,160,.13), transparent 28%),
+    radial-gradient(circle at 10% 38%, rgba(166,154,216,.08), transparent 24%),
+    var(--paper);
+}
+body.fv .site-header { background: color-mix(in srgb, var(--paper) 82%, transparent); }
+body.fv .nav-links.open { background: var(--paper); }
+.fv .page-hero h1 em { font-style: italic; color: var(--accent); }
+.fv .kicker { color: #ead1a0; }
+.fv .button.primary { color: #2a0f17; background: var(--accent); }
+.fv .site-footer .footer-grid > span { color: var(--ink); }
+.fv .pill { background: rgba(255,255,255,.035); }
+.fv .pill a { color: var(--ink); }
+.fv .callout { border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.fv .content-layout { color: var(--ink); }
+.fv .contact-card { border: 1px solid var(--line); }
