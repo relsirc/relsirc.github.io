@@ -45,7 +45,7 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html.rm{scroll-behavior:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 ::selection{background:var(--coral);color:var(--coral-ink)}
 .wrap{width:var(--wrap);margin:0 auto}
@@ -185,7 +185,7 @@ html.immersive .act{padding-bottom:0}
 .proof-list{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
 .proof-list li{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
 .proof-list li::before{content:'';width:9px;height:9px;flex:none;border-radius:50%;background:var(--tungsten);box-shadow:0 0 10px rgba(255,190,120,.7)}
-.shots{display:flex;gap:18px;justify-content:center}
+.shots{display:flex;gap:18px;justify-content:center;align-items:flex-start}
 .shots img{width:min(46%,230px);border-radius:30px;box-shadow:0 0 0 7px #16100d,0 0 0 8px var(--line2),0 40px 80px -30px rgba(0,0,0,.9)}
 .shots img:last-child{margin-top:60px}
 html.immersive .proof{min-height:170vh;padding:0}
