@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apps by Crisler Chee: Hanabi Finder, Train Nap, ORATI</title>
-<meta name="description" content="Independent iPhone apps from Tokyo: Hanabi Finder maps Japan's fireworks festivals, Train Nap wakes you before your stop, ORATI times your talks.">
+<meta name="description" content="iPhone apps from Tokyo: Hanabi Finder maps Japan's fireworks, Train Nap wakes you at your stop, ORATI times talks, First Voice keeps family voices.">
 <link rel="canonical" href="https://relsirc.github.io/apps/">
-<meta property="og:title" content="Every fireworks night in Japan, mapped — plus two more small apps">
-<meta property="og:description" content="Hanabi Finder, Train Nap and ORATI: independent iPhone apps made in Tokyo.">
+<meta property="og:title" content="Every fireworks night in Japan, mapped — plus three more small apps">
+<meta property="og:description" content="Hanabi Finder, Train Nap, ORATI and First Voice: independent iPhone apps made in Tokyo.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://relsirc.github.io/apps/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Every fireworks night in Japan, mapped — plus two more small apps">
-<meta name="twitter:description" content="Hanabi Finder, Train Nap and ORATI: independent iPhone apps made in Tokyo.">
+<meta name="twitter:title" content="Every fireworks night in Japan, mapped — plus three more small apps">
+<meta name="twitter:description" content="Hanabi Finder, Train Nap, ORATI and First Voice: independent iPhone apps made in Tokyo.">
 <meta name="apple-itunes-app" content="app-id=6792519666">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -20,7 +20,8 @@
 {"@context":"https://schema.org","@type":"ItemList","name":"Apps by Crisler Chee","itemListElement":[
 {"@type":"ListItem","position":1,"item":{"@type":"MobileApplication","name":"Hanabi Finder: Japan Fireworks","url":"https://relsirc.github.io/hanabi-finder/","operatingSystem":"iOS","applicationCategory":"TravelApplication","downloadUrl":"https://apps.apple.com/us/app/hanabi-finder-japan-fireworks/id6792519666","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}},
 {"@type":"ListItem","position":2,"item":{"@type":"MobileApplication","name":"Train Nap","url":"https://relsirc.github.io/train-nap/","operatingSystem":"iOS","applicationCategory":"TravelApplication","downloadUrl":"https://apps.apple.com/us/app/trainnap-transit-alarm/id6804350906"}},
-{"@type":"ListItem","position":3,"item":{"@type":"MobileApplication","name":"ORATI","url":"https://relsirc.github.io/orati/","operatingSystem":"iOS","applicationCategory":"ProductivityApplication","downloadUrl":"https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407"}}
+{"@type":"ListItem","position":3,"item":{"@type":"MobileApplication","name":"ORATI","url":"https://relsirc.github.io/orati/","operatingSystem":"iOS","applicationCategory":"ProductivityApplication","downloadUrl":"https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407"}},
+{"@type":"ListItem","position":4,"item":{"@type":"MobileApplication","name":"First Voice","url":"https://relsirc.github.io/first-voice/","operatingSystem":"iOS","applicationCategory":"UtilitiesApplication","downloadUrl":"https://apps.apple.com/us/app/first-voice-voice-keepsake/id6760965389","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}}
 ]}
 </script>
 <meta name="theme-color" content="#07050e">
@@ -138,6 +139,22 @@ h2 em{color:var(--gold)}
 .card{position:relative;border-radius:32px;min-height:580px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;padding:36px;border:1px solid rgba(255,255,255,.1);transform-style:preserve-3d;transition:transform .3s ease,box-shadow .3s;will-change:transform}
 .card:hover{box-shadow:0 40px 90px rgba(0,0,0,.45)}
 .card.orati{background:radial-gradient(circle at 80% 20%,rgba(255,104,74,.28),transparent 50%),linear-gradient(160deg,#1a1210,#0c0908)}
+.card.fv{background:radial-gradient(circle at 70% 16%,rgba(234,209,160,.22),transparent 42%),radial-gradient(circle at 14% 92%,rgba(232,147,158,.2),transparent 48%),linear-gradient(160deg,#18203f,#0a0f1e)}
+.card.wide{grid-column:1/-1;min-height:470px}
+.card.wide h3{max-width:11ch}
+.card.wide .shot{top:52px;right:64px;transform:rotate(6deg) translateZ(40px)}
+.card.wide:hover .shot{transform:rotate(3deg) translateY(-14px) translateZ(40px)}
+/* First Voice turntable demo */
+.fvdeck{position:absolute;left:50%;top:50%;width:270px;height:270px;margin:-150px 0 0 -110px;transform:translateZ(50px)}
+.fvdeck .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#2a1720 0 3%,#e8939e 3.5% 19%,#c57682 19.5% 20.5%,#141828 21%),repeating-radial-gradient(circle,#1a1f33 0 2px,#10141f 2px 4px);box-shadow:0 0 0 2px rgba(234,209,160,.75),0 0 0 9px rgba(234,209,160,.07),0 0 70px 8px rgba(232,147,158,.28);animation:fvspin 5s linear infinite}
+.fvdeck .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 40deg,rgba(255,255,255,.13) 55deg,transparent 70deg 200deg,rgba(255,255,255,.07) 220deg,transparent 240deg)}
+.fvdeck .arm{position:absolute;right:-26px;top:-6px;width:6px;height:62%;border-radius:3px;background:linear-gradient(#efe6da,#a39a8f);transform-origin:50% 4%;transform:rotate(24deg)}
+.fvdeck .arm::before{content:"";position:absolute;left:-11px;top:-12px;width:28px;height:28px;border-radius:50%;background:#d8d0c5;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+@keyframes fvspin{to{transform:rotate(360deg)}}
+.fvwave{position:absolute;left:36px;bottom:100px;display:flex;align-items:center;gap:4px;height:44px;transform:translateZ(30px)}
+.fvwave i{width:4px;height:100%;border-radius:3px;background:linear-gradient(#f0aab3,#a69ad8);transform-origin:50% 50%;animation:fvw 1.3s ease-in-out infinite alternate}
+@keyframes fvw{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
+@media (min-width:961px){.card.wide .fvwave{left:calc(50% - 63px);bottom:40px}}
 .card.train{background:radial-gradient(circle at 80% 20%,rgba(113,136,255,.35),transparent 50%),linear-gradient(160deg,#0f1638,#060a1c)}
 .card .top{display:flex;align-items:center;gap:14px}
 .card .top img{width:56px;height:56px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
@@ -186,6 +203,9 @@ footer a{text-decoration:none;margin-left:18px}
   .ticket{left:0}
   .feats{grid-template-columns:1fr 1fr}
   .studio{grid-template-columns:1fr}
+  .card.wide{min-height:580px}
+  .card.wide .shot{top:150px;right:-46px}
+  .fvdeck{left:auto;right:96px;top:auto;bottom:150px;width:150px;height:150px;margin:0}
   .links a:not(.cta){display:none}
 }
 @media (max-width:560px){
@@ -195,10 +215,13 @@ footer a{text-decoration:none;margin-left:18px}
   .feats{grid-template-columns:1fr}
   .card{min-height:560px;padding:28px}
   .card .shot{width:170px;top:auto;bottom:-140px}
+  .card.wide .shot{display:none}
+  .fvdeck{right:34px;bottom:88px;width:104px;height:104px}
+  .fvdeck .arm{right:-16px}
+  .fvwave{left:28px;bottom:112px;max-width:calc(100% - 190px);overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
-<script src="/assets/appstore-ct.js" data-page="apps" defer></script>
 <script src="/assets/appstore-ct.js" data-page="apps" defer></script>
 </head>
 <body>
@@ -210,6 +233,7 @@ footer a{text-decoration:none;margin-left:18px}
       <a href="/hanabi-finder/">Hanabi Finder</a>
       <a href="/train-nap/">Train Nap</a>
       <a href="/orati/">ORATI</a>
+      <a href="/first-voice/">First Voice</a>
       <a class="cta" href="#apps">All apps</a>
     </div>
   </nav>
@@ -263,7 +287,7 @@ footer a{text-decoration:none;margin-left:18px}
 
   <section class="band" id="apps" aria-labelledby="studio" style="padding-top:40px">
     <div class="shell">
-      <div class="rv"><p class="kick">Also from the studio</p><h2 id="studio">Two more apps for the <em>everyday.</em></h2><p class="sub">Same obsession with one job done well — for the commute home and the talk you're about to give.</p></div>
+      <div class="rv"><p class="kick">Also from the studio</p><h2 id="studio">Three more apps for the <em>everyday.</em></h2><p class="sub">Same obsession with one job done well — for the commute home, the talk you're about to give, and the voices you never want to lose.</p></div>
       <div class="studio">
         <a class="card train rv" href="/train-nap/" data-tilt>
           <div class="top"><img src="/apps/assets/train-nap-icon.png" alt="" width="56" height="56"><span>Train Nap · Transit alarm</span></div>
@@ -286,6 +310,15 @@ footer a{text-decoration:none;margin-left:18px}
           <img class="shot" src="/apps/assets/orati-report.png" alt="ORATI practice report" loading="lazy" width="416" height="900">
           <div class="go"><span>Explore ORATI →</span></div>
         </a>
+        <a class="card fv wide rv" href="/first-voice/" data-tilt>
+          <div class="top"><img src="/apps/assets/first-voice-icon.webp" alt="" width="56" height="56"><span>First Voice · Voice keepsake</span></div>
+          <h3>Every first word deserves a record.</h3>
+          <p>Tap the turntable to keep a baby's first words or a grandparent's story. Albums, gentle enhancement and private iCloud sync, on iPhone and iPad.</p>
+          <div class="fvdeck" aria-hidden="true"><div class="disc"></div><div class="arm"></div></div>
+          <div class="fvwave" aria-hidden="true"><i style="animation-delay:-0.00s;height:30%"></i><i style="animation-delay:-0.11s;height:72%"></i><i style="animation-delay:-0.22s;height:98%"></i><i style="animation-delay:-0.33s;height:89%"></i><i style="animation-delay:-0.44s;height:52%"></i><i style="animation-delay:-0.55s;height:50%"></i><i style="animation-delay:-0.66s;height:72%"></i><i style="animation-delay:-0.77s;height:64%"></i><i style="animation-delay:-0.88s;height:43%"></i><i style="animation-delay:-0.99s;height:30%"></i><i style="animation-delay:-1.10s;height:37%"></i><i style="animation-delay:-1.21s;height:56%"></i><i style="animation-delay:-0.02s;height:64%"></i><i style="animation-delay:-0.13s;height:46%"></i><i style="animation-delay:-0.24s;height:52%"></i><i style="animation-delay:-0.35s;height:89%"></i><i style="animation-delay:-0.46s;height:98%"></i><i style="animation-delay:-0.57s;height:72%"></i><i style="animation-delay:-0.68s;height:32%"></i><i style="animation-delay:-0.79s;height:67%"></i><i style="animation-delay:-0.90s;height:73%"></i><i style="animation-delay:-1.01s;height:55%"></i></div>
+          <img class="shot" src="/apps/assets/first-voice-record.webp" alt="First Voice recording screen with a vinyl turntable" loading="lazy" width="400" height="827">
+          <div class="go"><span>Explore First Voice →</span></div>
+        </a>
       </div>
     </div>
   </section>
@@ -298,6 +331,7 @@ footer a{text-decoration:none;margin-left:18px}
         <a href="/hanabi-finder/"><img src="/apps/assets/hanabi-finder-icon.png" alt="" width="104" height="104">Hanabi Finder</a>
         <a href="/train-nap/"><img src="/apps/assets/train-nap-icon.png" alt="" width="84" height="84">Train Nap</a>
         <a href="/orati/"><img src="/apps/assets/orati-icon.png" alt="" width="84" height="84">ORATI</a>
+        <a href="/first-voice/"><img src="/apps/assets/first-voice-icon.webp" alt="" width="84" height="84">First Voice</a>
       </div>
     </div>
   </section>
