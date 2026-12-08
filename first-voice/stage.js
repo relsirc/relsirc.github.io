@@ -293,7 +293,7 @@ function bootLife(){
     [.30,-1,"Luna's Firsts",'#c95f70'],[.315,0,"Grandpa's Stories",'#c99846'],[.33,1,'Bedtime Songs','#7d72bf'],
     [.445,0,'Before · noisy party','#8a8aa0'],[.495,0,'After · <i>Clarity</i> preset','#c99846'],
     [.585,0,'<i>“Again! Again!”</i>','#7d72bf'],[.625,0,'<i lang="ja">「おやすみなさい」</i>','#7d72bf'],
-    [.74,0,'Locked · Face ID','#7d72bf'],[.9,-1,'Sent to Grandma ♡','#c95f70'],[.93,1,'AirDropped to Dad','#c99846']];
+    [.74,0,'Locked · Face ID','#7d72bf'],[.9,-1,'Shared with Grandma ♡','#c95f70'],[.93,1,'Grandma added a lullaby','#c99846']];
   const tmp=new THREE.Vector3();
   const mk=(t,lane,html,c,cls)=>{const el=document.createElement('div');el.className='lb'+(cls?' '+cls:'');el.style.setProperty('--c',c);el.innerHTML=html;LBL.appendChild(el);
     const p=path(t).clone();const split=THREE.MathUtils.smoothstep(t,.255,.31)*(1-THREE.MathUtils.smoothstep(t,.375,.425));p.x+=lane*1.2*split;p.y=1.15;
