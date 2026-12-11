@@ -21,12 +21,13 @@
 {"@type":"ListItem","position":1,"item":{"@type":"MobileApplication","name":"Hanabi Finder: Japan Fireworks","url":"https://relsirc.github.io/hanabi-finder/","operatingSystem":"iOS","applicationCategory":"TravelApplication","downloadUrl":"https://apps.apple.com/us/app/hanabi-finder-japan-fireworks/id6792519666","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}},
 {"@type":"ListItem","position":2,"item":{"@type":"MobileApplication","name":"Train Nap","url":"https://relsirc.github.io/train-nap/","operatingSystem":"iOS","applicationCategory":"TravelApplication","downloadUrl":"https://apps.apple.com/us/app/trainnap-transit-alarm/id6804350906"}},
 {"@type":"ListItem","position":3,"item":{"@type":"MobileApplication","name":"ORATI","url":"https://relsirc.github.io/orati/","operatingSystem":"iOS","applicationCategory":"ProductivityApplication","downloadUrl":"https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407"}},
-{"@type":"ListItem","position":4,"item":{"@type":"MobileApplication","name":"First Voice","url":"https://relsirc.github.io/first-voice/","operatingSystem":"iOS","applicationCategory":"UtilitiesApplication","downloadUrl":"https://apps.apple.com/us/app/first-voice-voice-keepsake/id6760965389","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}}
+{"@type":"ListItem","position":4,"item":{"@type":"MobileApplication","name":"First Voice","url":"https://relsirc.github.io/first-voice/","operatingSystem":"iOS","applicationCategory":"UtilitiesApplication","downloadUrl":"https://apps.apple.com/us/app/first-voice-voice-keepsake/id6760965389","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}},
+{"@type":"ListItem","position":5,"item":{"@type":"MobileApplication","name":"DeadAir","url":"https://relsirc.github.io/deadair/","operatingSystem":"iOS, iPadOS, macOS","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}}
 ]}
 </script>
 <meta name="theme-color" content="#07050e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07050e; --ink:#fff7fb; --muted:#b9adc4; --line:rgba(255,214,232,.14);
@@ -155,6 +156,16 @@ h2 em{color:var(--gold)}
 .fvwave i{width:4px;height:100%;border-radius:3px;background:linear-gradient(#f0aab3,#a69ad8);transform-origin:50% 50%;animation:fvw 1.3s ease-in-out infinite alternate}
 @keyframes fvw{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
 @media (min-width:961px){.card.wide .fvwave{left:calc(50% - 63px);bottom:40px}}
+.card.da{background:radial-gradient(circle at 78% 14%,rgba(255,90,54,.24),transparent 44%),linear-gradient(160deg,#151416,#0a0a0b)}
+.card.da.wide{min-height:540px}
+.card.da h3{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.045em}
+.card.da h3 em{font-style:normal;color:#ff5a36}
+/* DeadAir: the sample's real waveform with its five cuts hatched; on hover the gaps close, as the app closes them. */
+.dawave{position:absolute;left:36px;bottom:104px;display:flex;align-items:center;gap:3px;height:96px;width:min(520px,calc(100% - 72px));z-index:2}
+.dawave i{flex:1 1 0;min-width:2px;border-radius:3px;background:#e8e6e1}
+.dawave b{flex:0 0 calc(var(--w)*7px);align-self:stretch;border-radius:6px;border:1.5px solid #ff5a36;background:repeating-linear-gradient(135deg,rgba(255,90,54,.85) 0 3px,transparent 3px 9px),rgba(255,90,54,.12);transition:flex-basis .7s cubic-bezier(.2,.7,.2,1),opacity .5s,border-width .7s}
+.card.da:hover .dawave b,.card.da:focus-visible .dawave b{flex-basis:0;opacity:0;border-width:0}
+.dameta{position:absolute;left:36px;bottom:76px;margin:0;font:700 12px "JetBrains Mono",ui-monospace,monospace;color:#ff5a36!important;letter-spacing:.06em}
 .card.train{background:radial-gradient(circle at 80% 20%,rgba(113,136,255,.35),transparent 50%),linear-gradient(160deg,#0f1638,#060a1c)}
 .card .top{display:flex;align-items:center;gap:14px}
 .card .top img{width:56px;height:56px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
@@ -219,6 +230,10 @@ footer a{text-decoration:none;margin-left:18px}
   .fvdeck{right:34px;bottom:88px;width:104px;height:104px}
   .fvdeck .arm{right:-16px}
   .fvwave{left:28px;bottom:112px;max-width:calc(100% - 190px);overflow:hidden}
+  .dawave{left:28px;width:calc(100% - 56px);bottom:110px;height:80px;gap:2px}
+  .dawave b{flex-basis:calc(var(--w)*4px)}
+  .dameta{left:28px;bottom:84px}
+  .icons{flex-wrap:wrap}
   .icons{gap:14px}
   .icons a{font-size:12px;text-align:center}
   .icons img{width:60px;height:60px;border-radius:15px}
@@ -238,6 +253,7 @@ footer a{text-decoration:none;margin-left:18px}
       <a href="/train-nap/">Train Nap</a>
       <a href="/orati/">ORATI</a>
       <a href="/first-voice/">First Voice</a>
+      <a href="/deadair/">DeadAir</a>
       <a class="cta" href="#apps">All apps</a>
     </div>
   </nav>
@@ -291,7 +307,7 @@ footer a{text-decoration:none;margin-left:18px}
 
   <section class="band" id="apps" aria-labelledby="studio" style="padding-top:40px">
     <div class="shell">
-      <div class="rv"><p class="kick">Also from the studio</p><h2 id="studio">Three more apps for the <em>everyday.</em></h2><p class="sub">Same obsession with one job done well — for the commute home, the talk you're about to give, and the voices you never want to lose.</p></div>
+      <div class="rv"><p class="kick">Also from the studio</p><h2 id="studio">Four more apps for the <em>everyday.</em></h2><p class="sub">Same obsession with one job done well — for the commute home, the talk you're about to give, the voices you never want to lose, and the dead air in your videos.</p></div>
       <div class="studio">
         <a class="card train rv" href="/train-nap/" data-tilt>
           <div class="top"><img src="/apps/assets/train-nap-icon.png" alt="" width="56" height="56"><span>Train Nap · Transit alarm</span></div>
@@ -323,6 +339,15 @@ footer a{text-decoration:none;margin-left:18px}
           <img class="shot" src="/apps/assets/first-voice-record.webp" alt="First Voice recording screen with a vinyl turntable" loading="lazy" width="400" height="827">
           <div class="go"><span>Explore First Voice →</span></div>
         </a>
+        <a class="card da wide rv" href="/deadair/" data-tilt>
+          <div class="top"><img src="/apps/assets/deadair-icon.webp" alt="" width="56" height="56"><span>DeadAir · Silence remover · Coming soon</span></div>
+          <h3>Cut the dead air<em>.</em></h3>
+          <p>Every pause, breath and “um” in a talking video, found and cut on your iPhone, iPad or Mac. Check each cut, then export. Nothing is uploaded.</p>
+          <div class="dawave" aria-hidden="true"><i style="height:93%"></i><i style="height:90%"></i><i style="height:88%"></i><i style="height:93%"></i><i style="height:90%"></i><i style="height:95%"></i><i style="height:89%"></i><b style="--w:5.50"></b><i style="height:88%"></i><i style="height:89%"></i><i style="height:94%"></i><i style="height:95%"></i><i style="height:90%"></i><i style="height:95%"></i><i style="height:84%"></i><b style="--w:4.30"></b><i style="height:94%"></i><i style="height:90%"></i><i style="height:93%"></i><i style="height:91%"></i><i style="height:91%"></i><b style="--w:2.82"></b><i style="height:91%"></i><i style="height:94%"></i><i style="height:91%"></i><i style="height:92%"></i><i style="height:93%"></i><i style="height:93%"></i><i style="height:82%"></i><b style="--w:4.34"></b><i style="height:95%"></i><i style="height:95%"></i><i style="height:93%"></i><i style="height:95%"></i><i style="height:94%"></i><i style="height:87%"></i><i style="height:44%"></i><b style="--w:2.58"></b><i style="height:92%"></i><i style="height:89%"></i><i style="height:92%"></i><i style="height:95%"></i><i style="height:91%"></i><i style="height:84%"></i></div>
+          <p class="dameta" aria-hidden="true">0:28 → 0:18 · 5 cuts</p>
+          <img class="shot" src="/apps/assets/deadair-editor.webp" alt="DeadAir editor with cuts marked on the timeline" loading="lazy" width="600" height="1305">
+          <div class="go"><span>Explore DeadAir →</span></div>
+        </a>
       </div>
     </div>
   </section>
@@ -336,6 +361,7 @@ footer a{text-decoration:none;margin-left:18px}
         <a href="/train-nap/"><img src="/apps/assets/train-nap-icon.png" alt="" width="84" height="84">Train Nap</a>
         <a href="/orati/"><img src="/apps/assets/orati-icon.png" alt="" width="84" height="84">ORATI</a>
         <a href="/first-voice/"><img src="/apps/assets/first-voice-icon.webp" alt="" width="84" height="84">First Voice</a>
+        <a href="/deadair/"><img src="/apps/assets/deadair-icon.webp" alt="" width="84" height="84">DeadAir</a>
       </div>
     </div>
   </section>
