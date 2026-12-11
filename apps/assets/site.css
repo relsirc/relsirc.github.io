@@ -286,3 +286,22 @@ body.fv .nav-links.open { background: var(--paper); }
 .fv .callout { border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
 .fv .content-layout { color: var(--ink); }
 .fv .contact-card { border: 1px solid var(--line); }
+
+/* DeadAir support + privacy: the app's "studio dark" palette (videoeditor/Views/Studio/Theme.swift). */
+body.deadair {
+  --paper: #0a0a0b; --ink: #f4f3ef; --muted: #a1a1a6;
+  --line: rgba(244,243,239,.11); --accent: #ff5a36;
+  --accent-soft: rgba(255,90,54,.12); --night: #141416;
+  --panel: rgba(244,243,239,.04);
+  background: radial-gradient(circle at 84% 4%, rgba(255,90,54,.12), transparent 30%), var(--paper);
+}
+body.deadair .site-header { background: color-mix(in srgb, var(--paper) 84%, transparent); }
+body.deadair .nav-links.open { background: var(--paper); }
+.deadair .page-hero h1 { font-family: var(--sans); font-weight: 800; letter-spacing: -.045em; }
+.deadair .page-hero h1 em { font-style: normal; color: var(--accent); }
+.deadair .kicker { color: var(--accent); font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: .14em; }
+.deadair .button.primary { color: #0a0a0b; background: var(--accent); }
+.deadair .site-footer .footer-grid > span { color: var(--ink); }
+.deadair .pill { background: rgba(255,255,255,.035); }
+.deadair .pill a { color: var(--ink); }
+.deadair .prose code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .92em; color: var(--ink); }

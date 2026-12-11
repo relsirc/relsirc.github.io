@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remove Silence from Video on iPhone | DeadAir</title>
+<meta name="description" content="DeadAir cuts silent gaps, breaths and “um”s from talking videos on iPhone, iPad and Mac. Review every cut, add captions, export. Nothing is uploaded.">
+<link rel="canonical" href="https://relsirc.github.io/deadair/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Crisler Chee">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DeadAir"><meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://relsirc.github.io/deadair/"><meta property="og:title" content="DeadAir — Cut the dead air."><meta property="og:description" content="An on-device silence remover for iPhone, iPad and Mac. Every pause, breath and “um” found and cut on the device. Nothing is uploaded.">
+<meta property="og:image" content="https://relsirc.github.io/apps/assets/deadair-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="DeadAir: “Cut the dead air.” beside the editor, its timeline striped where pauses were cut">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="DeadAir — Cut the dead air."><meta name="twitter:description" content="An on-device silence remover for iPhone, iPad and Mac. Every pause, breath and “um” found and cut on the device. Nothing is uploaded."><meta name="twitter:image" content="https://relsirc.github.io/apps/assets/deadair-share.png">
+<link rel="icon" href="/apps/assets/deadair-icon.png">
+<link rel="apple-touch-icon" href="/apps/assets/deadair-icon.png">
+<meta name="theme-color" content="#0A0A0B">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://relsirc.github.io/deadair/#app","name":"DeadAir","description":"On-device silence remover for iPhone, iPad and Mac. Pick a talking video; every silent gap, breath and filler word is found on the device and cut, and a tighter version plays in seconds. Nothing is uploaded.","url":"https://relsirc.github.io/deadair/","image":"https://relsirc.github.io/apps/assets/deadair-icon.png","screenshot":["https://relsirc.github.io/apps/assets/deadair-editor.webp","https://relsirc.github.io/apps/assets/deadair-fillers.webp","https://relsirc.github.io/apps/assets/deadair-tightness.webp","https://relsirc.github.io/apps/assets/deadair-captions.webp","https://relsirc.github.io/apps/assets/deadair-export.webp","https://relsirc.github.io/apps/assets/deadair-library.webp"],"operatingSystem":"iOS, iPadOS, macOS","applicationCategory":"MultimediaApplication","availableOnDevice":["iPhone","iPad","Mac"],"featureList":["Silence detection tuned to each clip's own room noise","Protect speech voice detection","One Tightness dial with Podcast, Vlog, Lecture and Tight Cut presets","Review timeline with waveform and filmstrip; tap a cut to keep it, drag its edge to retime","Result and Original A/B comparison","Filler-word removal from the transcript, including Japanese","Captions transcribed on device, burned in or saved as SRT or VTT","Video export at 1080p or 720p, 4K when the source is 4K","Reframe to 9:16, 1:1, 4:3 or 16:9","Audio export as M4A or WAV","Loudness to −16 or −14 LUFS"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","@id":"https://relsirc.github.io/#person","name":"Crisler Chee","url":"https://relsirc.github.io/"}},{"@type":"WebPage","@id":"https://relsirc.github.io/deadair/#webpage","url":"https://relsirc.github.io/deadair/","name":"Remove Silence from Video on iPhone | DeadAir","inLanguage":"en","about":{"@id":"https://relsirc.github.io/deadair/#app"},"breadcrumb":{"@id":"https://relsirc.github.io/deadair/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://relsirc.github.io/deadair/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Apps","item":"https://relsirc.github.io/apps/"},{"@type":"ListItem","position":2,"name":"DeadAir","item":"https://relsirc.github.io/deadair/"}]},{"@type":"FAQPage","@id":"https://relsirc.github.io/deadair/#faq","mainEntity":[{"@type":"Question","name":"What is DeadAir?","acceptedAnswer":{"@type":"Answer","text":"DeadAir is an on-device silence remover for iPhone, iPad and Mac. Pick a talking video and it finds every silent gap, breath and “um”, cuts them, and plays a tighter version in seconds."}},{"@type":"Question","name":"Does DeadAir upload my video?","acceptedAnswer":{"@type":"Answer","text":"No. Silence detection, filler-word removal and captions all run on your device. Nothing is uploaded."}},{"@type":"Question","name":"Can I check the cuts before I export?","acceptedAnswer":{"@type":"Answer","text":"Yes. The review timeline marks every cut on the waveform and filmstrip. Tap a cut to keep it, drag its edge to retime it, and switch between Result and Original to compare."}},{"@type":"Question","name":"Is DeadAir free, and when can I get it?","acceptedAnswer":{"@type":"Answer","text":"DeadAir is free. It is not on the App Store yet; it is coming soon for iPhone, iPad and Mac."}}]}]}</script>
+<script>
+(function(){
+  var d=document.documentElement,rm=false,gl=false;
+  try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  try{gl=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
+  d.className='js'+(gl?' gl':' no-gl')+(rm?' rm':'')+(gl&&!rm?' immersive':'');
+  window.__fail=function(){d.classList.remove('gl','immersive','gl-ready');d.classList.add('no-gl')};
+  window.__arm=function(ms){setTimeout(function(){if(!window.__ready&&d.classList.contains('gl'))window.__fail()},ms)};
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{
+  --g:#0A0A0B;--raised:#141416;--ctl:#1C1C1F;--hl:#2A2A2F;
+  --ink:#F4F3EF;--ink2:#A1A1A6;--ink3:#86868C;--or:#FF5A36;--kept:#E8E6E1;--rem:#4A4A50;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --wrap:min(1200px,calc(100vw - 48px));
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --pad:40px;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;background:var(--g);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--g);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:6px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{width:var(--wrap);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:10px;z-index:50;background:var(--ink);color:var(--g);padding:10px 16px;border-radius:999px;font-weight:600;text-decoration:none}
+.skip:focus{left:12px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(10,10,11,.86);border-color:var(--hl)}
+@media (min-width:760px){.nav.scrolled{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(10,10,11,.7)}}
+.nav-in{width:var(--wrap);margin:0 auto;height:64px;display:flex;align-items:center;gap:18px}
+.wm{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 15px var(--mono);letter-spacing:.22em}
+.wm i{width:9px;height:9px;border-radius:50%;background:var(--or);box-shadow:0 0 0 3px rgba(255,90,54,.18),0 0 14px 2px rgba(255,90,54,.55)}
+.nav nav{margin-left:auto;display:flex;gap:2px}
+.nav nav a{font-size:14px;color:var(--ink2);text-decoration:none;padding:10px 12px;border-radius:999px}
+.nav nav a:hover{color:var(--ink)}
+.pill{font:500 12px var(--mono);letter-spacing:.08em;color:var(--ink2);border:1px solid var(--hl);border-radius:999px;padding:6px 12px}
+@media (max-width:759px){.pill{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:96px 0 48px}
+.eyebrow{font:500 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--or)}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:.98}
+h1{font-size:clamp(50px,8.6vw,136px);word-spacing:.22em;transition:word-spacing 1s var(--ease)}
+html.is-cut h1{word-spacing:-.02em}
+h1 .w{display:inline-block}
+h1 .nw{white-space:nowrap}
+.stop{color:var(--or)}
+@media (prefers-reduced-motion:no-preference){
+  html.js h1 .w{animation:rise .9s var(--ease) both}
+}
+html.rm h1{transition:none}
+@keyframes rise{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
+
+.slot{position:relative;width:100%;height:clamp(220px,36vh,380px);margin:var(--pad) 0}
+#river3d{position:absolute;left:0;top:calc(-1*var(--pad));width:100%;height:calc(100% + 2*var(--pad));display:block;opacity:0;transition:opacity 1.2s;pointer-events:none}
+html.gl-ready #river3d{opacity:1}
+
+/* fallback river: the real envelope, pre-rendered from deadair-sample.json */
+.fb-river{position:absolute;inset:0;width:var(--wrap);margin:0 auto;display:flex;align-items:stretch;transition:opacity .9s}
+html.gl-ready .fb-river{opacity:0;visibility:hidden}
+.seg{flex:0 0 auto;position:relative;min-width:0;overflow:hidden;transition:flex-basis 1s var(--ease),opacity .7s}
+.seg svg{position:absolute;inset:0;width:100%;height:100%}
+.seg path{fill:none;stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.bk{stroke:var(--kept)}.br{stroke:var(--rem)}.bf{stroke:var(--or)}
+.hatch{position:absolute;inset:9% 0;border-block:1px solid rgba(255,90,54,.55);background:repeating-linear-gradient(135deg,rgba(255,90,54,.7) 0 1.5px,transparent 1.5px 9px)}
+.fw{position:absolute;top:9%;bottom:9%;background:rgba(255,90,54,.22)}
+html.is-cut .seg.cut{flex-basis:0!important;opacity:0}
+.fb-end{position:absolute;top:-24px;left:100%;transform:translateX(-100%);font:500 12px var(--mono);color:var(--ink3);transition:left 1s var(--ease)}
+html.is-cut .fb-end{left:65.11%}
+html.rm .fb-end{transition:none}
+.fb-ph{position:absolute;top:2%;bottom:2%;left:var(--ph,0%);width:2px;margin-left:-1px;background:var(--ink);box-shadow:0 0 10px rgba(244,243,239,.6);opacity:0;transition:opacity .3s}
+html.is-playing .fb-ph{opacity:1}
+html.rm .seg,html.rm .fb-ph{transition:none}
+.now{position:absolute;left:50%;top:-6px;bottom:-6px;width:1px;background:linear-gradient(transparent,rgba(244,243,239,.5) 20%,rgba(244,243,239,.5) 80%,transparent);opacity:0;transition:opacity .6s;pointer-events:none}
+.now span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font:500 11.5px var(--mono);color:var(--ink3);white-space:nowrap}
+html.gl-ready .now{opacity:1}
+.legend{position:absolute;right:max(24px,calc((100vw - 1200px)/2));bottom:-30px;display:flex;gap:16px;font:500 11.5px var(--mono);color:var(--ink3);letter-spacing:.04em}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:16px;height:10px;display:inline-block}
+.lg-k{background:var(--kept);height:2px!important}
+.lg-h{border:1px solid rgba(255,90,54,.6);background:repeating-linear-gradient(135deg,var(--or) 0 1.2px,transparent 1.2px 5px)}
+.lg-f{background:var(--or)}
+
+.hero-bot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 56px;align-items:end;margin-top:12px}
+.lede{font-size:clamp(17px,1.3vw,19.5px);color:var(--ink2);max-width:46ch;margin:0}
+.lede strong{color:var(--ink);font-weight:600}
+.ab{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.play{width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;background:var(--ink);color:var(--g);display:grid;place-items:center;flex:0 0 auto;transition:transform .2s var(--ease)}
+.play:hover{transform:scale(1.05)}
+.play svg{width:22px;height:22px}
+.play .i-pause{display:none}
+html.is-playing .play .i-play{display:none}
+html.is-playing .play .i-pause{display:block}
+.toggle{position:relative;display:grid;grid-template-columns:1fr 1fr;width:280px;height:64px;padding:5px;border-radius:999px;border:1px solid var(--hl);background:var(--ctl);cursor:pointer;font:600 15px var(--sans);color:var(--ink2)}
+.toggle::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:#2C2C31;box-shadow:inset 0 0 0 1px #3A3A40;transition:transform .45s var(--ease),background .45s}
+.toggle[aria-pressed="true"]::before{transform:translateX(100%);background:var(--or);box-shadow:0 0 24px -4px rgba(255,90,54,.7)}
+.toggle span{position:relative;display:grid;place-items:center;transition:color .3s}
+.toggle[aria-pressed="false"] .t-o,.toggle[aria-pressed="true"] .t-c{color:var(--ink)}
+.toggle[aria-pressed="true"] .t-c{color:#1a0905}
+.readout{display:grid;min-width:132px}
+.len{font:700 46px/1 var(--mono);letter-spacing:-.02em}
+html.is-cut .len{color:var(--or)}
+.lab{font-size:13px;color:var(--ink3)}
+.ab-note{grid-column:2;margin:0;font-size:13px;color:var(--ink3);max-width:46ch}
+.ab-note .mono{color:var(--ink2)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;grid-column:1;grid-row:2}
+.badge{display:inline-flex;align-items:center;gap:12px;margin:0;padding:10px 20px 10px 12px;border-radius:14px;background:var(--ink);color:var(--g)}
+.badge img{width:34px;height:34px;border-radius:8px}
+.badge span{display:grid;line-height:1.15;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.badge small{font-weight:600;font-size:11.5px;letter-spacing:.02em;color:#55555b}
+.links{display:flex;gap:16px;font-size:14px}
+.links a{color:var(--ink2);text-underline-offset:3px}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.label{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--or);display:block;margin-bottom:14px}
+h2{font-size:clamp(38px,5.4vw,76px)}
+.how{padding:120px 0 40px}
+.how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.card{background:var(--raised);border:1px solid var(--hl);border-radius:20px;padding:26px}
+.card h3{font-size:22px;letter-spacing:-.02em;line-height:1.15;margin-bottom:8px}
+.card p{margin:0;color:var(--ink2);font-size:15.5px}
+.card .mono{color:var(--ink);font-size:13px}
+.intro{color:var(--ink2);max-width:58ch;margin:20px 0 0;font-size:18px}
+
+.beat{padding:110px 0}
+.beat-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.beat:nth-of-type(even) .beat-art{order:-1}
+.beat p{color:var(--ink2);max-width:46ch}
+.beat ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.beat li{display:flex;gap:12px;align-items:baseline;color:var(--ink2);font-size:15.5px}
+.beat li::before{content:"";flex:0 0 14px;height:2px;background:var(--or);transform:translateY(-4px)}
+.beat-art{display:grid;place-items:center}
+.phone{width:min(290px,70vw);aspect-ratio:600/1304;padding:9px;border-radius:44px;background:var(--ctl);box-shadow:0 0 0 1px var(--hl),0 50px 90px -40px rgba(0,0,0,.9),0 0 80px -30px rgba(255,90,54,.25)}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:36px}
+.marks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font:500 12.5px var(--mono);color:var(--ink2)}
+.marks span{display:inline-flex;align-items:center;gap:8px}
+.marks i{width:22px;height:12px;display:inline-block;border-radius:2px}
+.m-h{border:1px solid rgba(255,90,54,.6);background:repeating-linear-gradient(135deg,var(--or) 0 1.2px,transparent 1.2px 5px)}
+.m-f{background:var(--or)}
+.m-k{border:1.5px dashed var(--ink2)}
+
+/* filler beat: 2D canvas "um" */
+.um-card{position:relative;width:min(520px,100%);aspect-ratio:4/3;border-radius:24px;background:var(--raised);border:1px solid var(--hl);overflow:hidden}
+#um{position:absolute;inset:0;width:100%;height:100%;display:block}
+.um-static{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(90px,18vw,170px)/1 var(--sans);letter-spacing:-.04em;color:var(--or)}
+.um-static::after{content:"";position:absolute;left:30%;right:30%;top:52%;height:6px;background:var(--ink);transform:rotate(-8deg);border-radius:3px}
+html.um-live .um-static{display:none}
+.um-cap{position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;font:500 11.5px var(--mono);color:var(--ink3)}
+.script{margin:22px 0 0;padding:16px 18px;border-radius:14px;background:var(--raised);border:1px solid var(--hl);font-size:15.5px;color:var(--ink2);max-width:46ch}
+.script s{color:var(--or);text-decoration-thickness:2px}
+.script .mono{font-size:12px;color:var(--ink3);margin-right:6px}
+.fillers{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fillers span{font:500 12.5px var(--mono);padding:5px 10px;border-radius:8px;background:rgba(255,90,54,.12);color:#FF8A6E;border:1px solid rgba(255,90,54,.3)}
+
+/* FAQ + final */
+.faq{padding:110px 0 60px}
+.faq-list{margin-top:34px;border-top:1px solid var(--hl);max-width:820px}
+.faq details{border-bottom:1px solid var(--hl)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;font-weight:600;font-size:19px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:18px;font:500 24px var(--mono);color:var(--or)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 22px;color:var(--ink2);max-width:62ch}
+.final{padding:140px 0 120px;text-align:center}
+.final h2{font-size:clamp(52px,9vw,140px)}
+.final p{color:var(--ink2);margin:22px auto 34px;max-width:44ch}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--hl);padding:34px 0 calc(34px + env(safe-area-inset-bottom))}
+.foot{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;font-size:14px;color:var(--ink3)}
+.foot nav{display:flex;gap:20px;margin-left:auto}
+.foot a{color:var(--ink2);text-decoration:none}
+.foot a:hover{color:var(--ink)}
+
+/* reveals: IntersectionObserver adds .in once */
+@media (prefers-reduced-motion:no-preference){
+  html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  html.js .reveal.in{opacity:1;transform:none}
+}
+
+/* ---------- phones: river in the top 45% of the viewport, copy below ---------- */
+@media (max-width:759px){
+  :root{--wrap:calc(100vw - 32px);--pad:28px}
+  body{font-size:16px}
+  .hero{padding:calc(64px + env(safe-area-inset-top)) 0 40px;min-height:0}
+  .slot{order:-1;height:max(200px,calc(45svh - 64px - var(--pad) - env(safe-area-inset-top)));margin:var(--pad) 0 calc(var(--pad) + 10px)}
+  .legend{display:none}
+  .now span{top:auto;bottom:-20px}
+  h1{font-size:clamp(46px,14vw,68px);word-spacing:.14em}
+  .hero-bot{grid-template-columns:1fr;gap:22px;margin-top:20px}
+  .ab-note,.cta{grid-column:1;grid-row:auto}
+  .ab{gap:12px}
+  .toggle{width:auto;flex:1 1 200px;height:58px}
+  .play{width:58px;height:58px}
+  .readout{min-width:0;flex:1 0 100%;grid-template-columns:auto 1fr;align-items:baseline;gap:12px}
+  .len{font-size:38px}
+  .how{padding-top:80px}
+  .how-grid{grid-template-columns:1fr}
+  .beat{padding:72px 0}
+  .beat-in{grid-template-columns:1fr;gap:36px}
+  .beat:nth-of-type(even) .beat-art{order:0}
+  .final{padding:100px 0 90px}
+  .foot nav{margin-left:0}
+}
+@media (min-width:760px) and (max-width:1023px){
+  .hero-bot{grid-template-columns:1fr}
+  .ab-note,.cta{grid-column:1;grid-row:auto}
+  .how-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="hdr">
+  <div class="nav-in">
+    <a class="wm" href="/deadair/" aria-label="DeadAir home"><i></i>DEADAIR</a>
+    <nav aria-label="Primary"><a href="/deadair/support/">Support</a><a href="/deadair/privacy/">Privacy</a></nav>
+    <span class="pill">Coming soon</span>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <p class="eyebrow">Silence remover · iPhone, iPad, Mac</p>
+    <h1 id="h1"><span class="w">Cut</span> <span class="w" style="animation-delay:.07s">the</span> <span class="nw"><span class="w" style="animation-delay:.14s">dead</span> <span class="w" style="animation-delay:.21s">air<span class="stop">.</span></span></span></h1>
+  </div>
+
+  <div class="slot" id="slot">
+    <canvas id="river3d" aria-hidden="true"></canvas>
+    <div class="fb-river" id="fb" aria-hidden="true"><div class="seg" style="flex-basis:12.393%"><svg viewBox="0 0 347.0 200" preserveAspectRatio="none"><path class="bk" d="M5.0 16.0V184.0M15.0 26.6V173.4M25.0 20.0V180.0M35.0 20.8V179.2M45.0 17.3V182.7M55.0 22.6V177.4M65.0 59.1V140.9M75.0 27.5V172.5M85.0 20.6V179.4M95.0 27.4V172.6M105.0 18.0V182.0M115.0 27.3V172.7M125.0 69.0V131.0M135.0 98.8V101.2M145.0 98.8V101.2M155.0 28.5V171.5M165.0 26.5V173.5M175.0 15.8V184.2M185.0 16.4V183.6M195.0 15.4V184.6M205.0 19.6V180.4M215.0 46.3V153.7M225.0 19.2V180.8M235.0 37.0V163.0M245.0 16.3V183.7M255.0 15.1V184.9M265.0 27.9V172.1M275.0 20.7V179.3M285.0 30.8V169.2M295.0 20.2V179.8M305.0 20.5V179.5M315.0 20.2V179.8M325.0 35.0V165.0M335.0 98.8V101.2M345.0 98.8V101.2"/></svg></div><div class="seg cut filler" style="flex-basis:9.821%"><b class="hatch"></b><i class="fw" style="left:60.9%;width:9.9%"></i><svg viewBox="0 0 275.0 200" preserveAspectRatio="none"><path class="br" d="M5.0 98.8V101.2M15.0 98.8V101.2M25.0 98.8V101.2M35.0 98.8V101.2M45.0 98.8V101.2M55.0 98.8V101.2M65.0 98.8V101.2M75.0 98.8V101.2M85.0 98.8V101.2M95.0 98.8V101.2M105.0 98.8V101.2M115.0 98.8V101.2M125.0 98.8V101.2M135.0 98.8V101.2M145.0 98.8V101.2M155.0 98.8V101.2M205.0 98.8V101.2M215.0 98.8V101.2M225.0 98.8V101.2M235.0 98.8V101.2M245.0 98.8V101.2M255.0 98.8V101.2M265.0 98.8V101.2M275.0 98.8V101.2"/><path class="bf" d="M165.0 41.5V158.5M175.0 19.6V180.4M185.0 25.5V174.5M195.0 75.0V125.0"/></svg></div><div class="seg" style="flex-basis:12.214%"><svg viewBox="0 0 342.0 200" preserveAspectRatio="none"><path class="bk" d="M5.0 95.4V104.6M15.0 19.3V180.7M25.0 24.7V175.3M35.0 21.5V178.5M45.0 18.7V181.3M55.0 60.5V139.5M65.0 53.4V146.6M75.0 17.2V182.8M85.0 19.9V180.1M95.0 28.5V171.5M105.0 14.7V185.3M115.0 13.3V186.7M125.0 16.0V184.0M135.0 39.0V161.0M145.0 18.9V181.1M155.0 22.7V177.3M165.0 12.5V187.5M175.0 16.8V183.2M185.0 60.3V139.7M195.0 23.6V176.4M205.0 22.2V177.8M215.0 18.0V182.0M225.0 17.6V182.4M235.0 25.3V174.7M245.0 37.1V162.9M255.0 27.1V172.9M265.0 12.3V187.7M275.0 34.0V166.0M285.0 39.1V160.9M295.0 20.3V179.7M305.0 29.0V171.0M315.0 80.9V119.1M325.0 70.2V129.8M335.0 98.8V101.2"/></svg></div><div class="seg cut silence" style="flex-basis:7.679%"><b class="hatch"></b><svg viewBox="0 0 215.0 200" preserveAspectRatio="none"><path class="br" d="M5.0 98.8V101.2M15.0 98.8V101.2M25.0 98.8V101.2M35.0 98.8V101.2M45.0 98.8V101.2M55.0 98.8V101.2M65.0 98.8V101.2M75.0 98.8V101.2M85.0 98.8V101.2M95.0 98.8V101.2M105.0 98.8V101.2M115.0 98.8V101.2M125.0 98.8V101.2M135.0 98.8V101.2M145.0 98.8V101.2M155.0 98.8V101.2M165.0 98.8V101.2M175.0 98.8V101.2M185.0 98.8V101.2M195.0 98.8V101.2M205.0 98.8V101.2M215.0 98.8V101.2"/></svg></div><div class="seg" style="flex-basis:7.821%"><svg viewBox="0 0 219.0 200" preserveAspectRatio="none"><path class="bk" d="M5.0 98.8V101.2M15.0 61.2V138.8M25.0 18.5V181.5M35.0 17.7V182.3M45.0 16.0V184.0M55.0 33.3V166.7M65.0 17.8V182.2M75.0 33.4V166.6M85.0 43.3V156.7M95.0 19.2V180.8M105.0 18.9V181.1M115.0 21.3V178.7M125.0 44.0V156.0M135.0 52.6V147.4M145.0 16.9V183.1M155.0 15.9V184.1M165.0 32.2V167.8M175.0 48.6V151.4M185.0 25.6V174.4M195.0 16.2V183.8M205.0 19.5V180.5M215.0 38.5V161.5"/></svg></div><div class="seg cut filler" style="flex-basis:5.036%"><b class="hatch"></b><i class="fw" style="left:1.6%;width:21.0%"></i><svg viewBox="0 0 141.0 200" preserveAspectRatio="none"><path class="br" d="M45.0 98.8V101.2M55.0 98.8V101.2M65.0 98.8V101.2M75.0 98.8V101.2M85.0 98.8V101.2M95.0 98.8V101.2M105.0 98.8V101.2M115.0 98.8V101.2M125.0 98.8V101.2M135.0 98.8V101.2"/><path class="bf" d="M5.0 19.3V180.7M15.0 19.9V180.1M25.0 27.6V172.4M35.0 72.7V127.3"/></svg></div><div class="seg" style="flex-basis:11.857%"><svg viewBox="0 0 332.0 200" preserveAspectRatio="none"><path class="bk" d="M5.0 98.8V101.2M15.0 21.2V178.8M25.0 28.4V171.6M35.0 15.9V184.1M45.0 44.2V155.8M55.0 13.7V186.3M65.0 44.6V155.4M75.0 31.0V169.0M85.0 25.9V174.1M95.0 25.8V174.2M105.0 15.7V184.3M115.0 22.0V178.0M125.0 59.0V141.0M135.0 17.7V182.3M145.0 21.8V178.2M155.0 73.4V126.6M165.0 98.8V101.2M175.0 98.8V101.2M185.0 16.2V183.8M195.0 34.3V165.7M205.0 17.8V182.2M215.0 49.3V150.7M225.0 17.6V182.4M235.0 23.7V176.3M245.0 14.7V185.3M255.0 16.9V183.1M265.0 14.9V185.1M275.0 41.4V158.6M285.0 23.2V176.8M295.0 21.1V178.9M305.0 33.8V166.2M315.0 66.8V133.2M325.0 98.8V101.2"/></svg></div><div class="seg cut filler" style="flex-basis:7.75%"><b class="hatch"></b><i class="fw" style="left:86.5%;width:12.6%"></i><svg viewBox="0 0 217.0 200" preserveAspectRatio="none"><path class="br" d="M5.0 98.8V101.2M15.0 98.8V101.2M25.0 98.8V101.2M35.0 98.8V101.2M45.0 98.8V101.2M55.0 98.8V101.2M65.0 98.8V101.2M75.0 98.8V101.2M85.0 98.8V101.2M95.0 98.8V101.2M105.0 98.8V101.2M115.0 98.8V101.2M125.0 98.8V101.2M135.0 98.8V101.2M145.0 98.8V101.2M155.0 98.8V101.2M165.0 98.8V101.2M175.0 98.8V101.2"/><path class="bf" d="M185.0 26.1V173.9M195.0 20.5V179.5M205.0 26.6V173.4M215.0 24.3V175.7"/></svg></div><div class="seg" style="flex-basis:11.214%"><svg viewBox="0 0 314.0 200" preserveAspectRatio="none"><path class="bk" d="M5.0 12.3V187.7M15.0 38.9V161.1M25.0 15.1V184.9M35.0 14.3V185.7M45.0 27.2V172.8M55.0 11.6V188.4M65.0 13.8V186.2M75.0 21.2V178.8M85.0 39.1V160.9M95.0 36.8V163.2M105.0 19.1V180.9M115.0 16.9V183.1M125.0 14.3V185.7M135.0 39.1V160.9M145.0 21.3V178.7M155.0 15.7V184.3M165.0 13.7V186.3M175.0 17.0V183.0M185.0 13.9V186.1M195.0 21.3V178.7M205.0 57.9V142.1M215.0 17.4V182.6M225.0 15.6V184.4M235.0 12.6V187.4M245.0 18.0V182.0M255.0 50.0V150.0M265.0 66.5V133.5M275.0 17.9V182.1M285.0 22.0V178.0M295.0 40.7V159.3M305.0 98.8V101.2"/></svg></div><div class="seg cut silence" style="flex-basis:4.607%"><b class="hatch"></b><svg viewBox="0 0 129.0 200" preserveAspectRatio="none"><path class="br" d="M5.0 98.8V101.2M15.0 98.8V101.2M25.0 98.8V101.2M35.0 98.8V101.2M45.0 98.8V101.2M55.0 98.8V101.2M65.0 98.8V101.2M75.0 98.8V101.2M85.0 98.8V101.2M95.0 98.8V101.2M105.0 98.8V101.2M115.0 98.8V101.2M125.0 98.8V101.2"/></svg></div><div class="seg" style="flex-basis:9.607%"><svg viewBox="0 0 269.0 200" preserveAspectRatio="none"><path class="bk" d="M5.0 98.8V101.2M15.0 46.6V153.4M25.0 15.2V184.8M35.0 43.3V156.7M45.0 42.0V158.0M55.0 18.9V181.1M65.0 17.2V182.8M75.0 24.8V175.2M85.0 28.8V171.2M95.0 20.1V179.9M105.0 33.5V166.5M115.0 98.8V101.2M125.0 98.8V101.2M135.0 18.5V181.5M145.0 31.4V168.6M155.0 34.9V165.1M165.0 12.4V187.6M175.0 12.6V187.4M185.0 12.2V187.8M195.0 14.9V185.1M205.0 38.5V161.5M215.0 63.9V136.1M225.0 42.5V157.5M235.0 16.1V183.9M245.0 20.2V179.8M255.0 24.7V175.3M265.0 98.8V101.2"/></svg></div><span class="fb-end" id="fbend">0:28</span><i class="fb-ph"></i></div>
+    <div class="now" aria-hidden="true"><span id="nowt">0:00</span></div>
+    <div class="legend" aria-hidden="true"><span><i class="lg-k"></i>speech</span><span><i class="lg-h"></i>pause cut</span><span><i class="lg-f"></i>“um” cut</span></div>
+  </div>
+
+  <div class="wrap hero-bot">
+    <p class="lede"><strong>DeadAir finds every silent gap, breath and “um” in a talking video and cuts it on your iPhone, iPad or Mac.</strong> A tighter version plays in seconds, and nothing is uploaded.</p>
+    <div>
+      <div class="ab" role="group" aria-label="Hear the sample talk before and after DeadAir">
+        <button id="play" class="play" type="button" aria-label="Play the original">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" fill="currentColor"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4" width="4.5" height="16" rx="1.2" fill="currentColor"/><rect x="14" y="4" width="4.5" height="16" rx="1.2" fill="currentColor"/></svg>
+        </button>
+        <button id="ab" class="toggle" type="button" aria-pressed="false" aria-label="DeadAir version"><span class="t-o" aria-hidden="true">Original</span><span class="t-c" aria-hidden="true">DeadAir</span></button>
+        <div class="readout"><span class="len mono" id="len">0:28</span><span class="lab" id="lab" aria-live="polite">Original length</span></div>
+      </div>
+    </div>
+    <div class="cta">
+      <p class="badge"><img src="/apps/assets/deadair-icon.webp" width="34" height="34" alt=""><span><small>Coming soon to the</small>App Store</span></p>
+      <div class="links"><a href="/deadair/support/">Support</a><a href="/deadair/privacy/">Privacy</a></div>
+    </div>
+    <p class="ab-note">Real audio: the app's bundled sample talk, before and after its own 5 cuts. Sound plays only when you press play. <span class="mono" id="clock">0:00 / 0:28</span></p>
+  </div>
+</section>
+
+<section class="how wrap" id="how" aria-labelledby="how-h">
+  <span class="label">How it decides</span>
+  <h2 id="how-h" class="reveal">It listens to your clip,<br>not a preset.</h2>
+  <p class="intro reveal">The <span class="mono">28.0 s</span> sample above became <span class="mono">18.2 s</span>: <span class="mono">9.8 s</span> of pauses and filler words, gone in 5 cuts. The same sample talk is the interactive demo on first launch.</p>
+  <div class="how-grid">
+    <div class="card reveal"><h3>Tuned to the room</h3><p>Silence detection measures your clip's own room noise first, so a steady hum or an air conditioner is not mistaken for talking.</p></div>
+    <div class="card reveal"><h3>Protect speech</h3><p>Voice detection keeps soft words and trailing syllables that a plain volume threshold would clip.</p></div>
+    <div class="card reveal"><h3>One Tightness dial</h3><p>Gentle to tight, with presets: <span class="mono">Podcast</span> · <span class="mono">Vlog</span> · <span class="mono">Lecture</span> · <span class="mono">Tight Cut</span>.</p></div>
+  </div>
+</section>
+
+<div id="features">
+<section class="beat" aria-labelledby="b1">
+  <div class="wrap beat-in">
+    <div class="reveal">
+      <span class="label">01 · Filler words</span>
+      <h2 id="b1">The “um” drops out.</h2>
+      <p>DeadAir transcribes the clip on the device and cuts filler words straight from the transcript: “um” and “uh” in English, えー and あのー in Japanese. The sentence closes up around the gap.</p>
+      <p class="script"><span class="mono">0:13.1</span>…a tool that finds it for you. <s>uh</s> It listens to the whole clip, and cuts every long pause.</p>
+      <div class="fillers" aria-label="Filler words cut from the sample"><span>um 0:05.1</span><span>uh 0:14.0</span><span>um 0:20.6</span></div>
+    </div>
+    <div class="beat-art reveal">
+      <div class="um-card"><canvas id="um" aria-hidden="true"></canvas><div class="um-static" aria-hidden="true">um</div><div class="um-cap" aria-hidden="true"><span>…for you.</span><span>It listens…</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="beat" aria-labelledby="b2">
+  <div class="wrap beat-in">
+    <div class="reveal">
+      <span class="label">02 · Review</span>
+      <h2 id="b2">Every cut, on a timeline.</h2>
+      <p>Nothing is final until you say so. The review timeline lays the waveform over a filmstrip and marks every cut, so you can see exactly what goes.</p>
+      <div class="marks" aria-label="Timeline marks"><span><i class="m-h"></i>removed pause</span><span><i class="m-f"></i>removed filler</span><span><i class="m-k"></i>kept cut</span></div>
+      <ul>
+        <li>Tap a cut to keep it; drag its edge to retime.</li>
+        <li>Flip between Result and Original to hear the difference.</li>
+      </ul>
+    </div>
+    <div class="beat-art reveal"><div class="phone"><img src="/apps/assets/deadair-editor.webp" width="600" height="1304" loading="lazy" decoding="async" alt="DeadAir review timeline: a waveform over a filmstrip with removed pauses hatched in orange"></div></div>
+  </div>
+</section>
+
+<section class="beat" aria-labelledby="b3">
+  <div class="wrap beat-in">
+    <div class="reveal">
+      <span class="label">03 · Captions</span>
+      <h2 id="b3">Captions, made on the device.</h2>
+      <p>The same on-device transcript becomes captions that follow the cut. Burn them into the video, or save them as a file for any editor or platform.</p>
+      <ul>
+        <li>Burned in, or saved as <span class="mono">SRT</span> / <span class="mono">VTT</span>.</li>
+        <li>Timed to the tightened cut, not the original.</li>
+      </ul>
+    </div>
+    <div class="beat-art reveal"><div class="phone"><img src="/apps/assets/deadair-captions.webp" width="600" height="1304" loading="lazy" decoding="async" alt="DeadAir captions screen with transcribed captions over the video"></div></div>
+  </div>
+</section>
+
+<section class="beat" aria-labelledby="b4">
+  <div class="wrap beat-in">
+    <div class="reveal">
+      <span class="label">04 · Export</span>
+      <h2 id="b4">Export the tight cut.</h2>
+      <p>Save the video in the shape your platform wants, or just the audio for a podcast feed.</p>
+      <ul>
+        <li>Video at <span class="mono">1080p</span> or <span class="mono">720p</span>, <span class="mono">4K</span> when the source is 4K.</li>
+        <li>Reframe to <span class="mono">9:16</span> · <span class="mono">1:1</span> · <span class="mono">4:3</span> · <span class="mono">16:9</span>.</li>
+        <li>Audio as <span class="mono">M4A</span> or <span class="mono">WAV</span>, loudness to <span class="mono">−16</span> or <span class="mono">−14 LUFS</span>.</li>
+      </ul>
+    </div>
+    <div class="beat-art reveal"><div class="phone"><img src="/apps/assets/deadair-export.webp" width="600" height="1304" loading="lazy" decoding="async" alt="DeadAir export screen with resolution, aspect ratio and loudness options"></div></div>
+  </div>
+</section>
+</div>
+
+<section class="faq wrap" id="faq" aria-labelledby="faq-h">
+  <span class="label">FAQ</span>
+  <h2 id="faq-h">Questions</h2>
+  <div class="faq-list">
+    <details><summary>What is DeadAir?</summary><p>DeadAir is an on-device silence remover for iPhone, iPad and Mac. Pick a talking video and it finds every silent gap, breath and “um”, cuts them, and plays a tighter version in seconds.</p></details>
+    <details><summary>Does DeadAir upload my video?</summary><p>No. Silence detection, filler-word removal and captions all run on your device. Nothing is uploaded.</p></details>
+    <details><summary>Can I check the cuts before I export?</summary><p>Yes. The review timeline marks every cut on the waveform and filmstrip. Tap a cut to keep it, drag its edge to retime it, and switch between Result and Original to compare.</p></details>
+    <details><summary>Is DeadAir free, and when can I get it?</summary><p>DeadAir is free. It is not on the App Store yet; it is coming soon for iPhone, iPad and Mac.</p></details>
+  </div>
+</section>
+
+<section class="final" id="get" aria-labelledby="final-h">
+  <div class="wrap">
+    <h2 id="final-h" class="reveal">Cut the dead air<span class="stop">.</span></h2>
+    <p class="reveal">Free, on-device, for iPhone, iPad and Mac. Not on the App Store yet.</p>
+    <div class="cta reveal">
+      <p class="badge"><img src="/apps/assets/deadair-icon.webp" width="34" height="34" alt="" loading="lazy"><span><small>Coming soon to the</small>App Store</span></p>
+      <div class="links"><a href="/deadair/support/">Support</a><a href="/deadair/privacy/">Privacy</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="wm" href="/deadair/" aria-label="DeadAir home"><i></i>DEADAIR</a>
+    <span>On-device silence remover. Nothing is uploaded.</span>
+    <nav aria-label="Footer"><a href="/deadair/support/">Support</a><a href="/deadair/privacy/">Privacy</a><a href="/apps/">All apps</a></nav>
+  </div>
+</footer>
+
+<audio id="aud-o" src="/apps/assets/deadair-sample-before.m4a" preload="none"></audio>
+<audio id="aud-c" src="/apps/assets/deadair-sample-after.m4a" preload="none"></audio>
+
+<script>
+/* Page logic that works with or without WebGL: the A/B toy (real before/after audio), readout, fallback playhead,
+   nav state, reveals and the 2D "um" beat. The river scene reads window.__ab. */
+(function(){
+  var d=document.documentElement,RM=d.classList.contains('rm');
+  /* mirrors deadair-sample.json so the toggle still maps time if the fetch fails */
+  var cuts=[{"start": 3.47, "end": 6.22, "reason": "filler"}, {"start": 9.64, "end": 11.79, "reason": "silence"}, {"start": 13.98, "end": 15.39, "reason": "filler"}, {"start": 18.71, "end": 20.88, "reason": "filler"}, {"start": 24.02, "end": 25.31, "reason": "silence"}],T=28;
+  function removed(){var s=0;for(var i=0;i<cuts.length;i++)s+=cuts[i].end-cuts[i].start;return s}
+  function TO(){return T-removed()}
+  function toOut(s){var o=s;for(var i=0;i<cuts.length;i++){var c=cuts[i];if(s>=c.end)o-=c.end-c.start;else if(s>c.start)o-=s-c.start}return o}
+  function toSrc(o){var s=o;for(var i=0;i<cuts.length;i++){var c=cuts[i];if(s>=c.start)s+=c.end-c.start;else break}return s}
+  function fmt(t,tenths){t=Math.max(0,t);var m=Math.floor(t/60),s=t-m*60;return m+':'+(tenths?(s<10?'0':'')+s.toFixed(1):(s<10?'0':'')+Math.floor(s))}
+  var AB=window.__ab={mode:'orig',playing:false,toOut:toOut,toSrc:toSrc,T:function(){return T},TO:TO,cuts:function(){return cuts},fmt:fmt};
+
+  window.__sampleP=fetch('/apps/assets/deadair-sample.json').then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(j&&j.cuts&&j.envelope){cuts=j.cuts.slice().sort(function(a,b){return a.start-b.start});T=j.duration;if(!AB.playing)setReadout(false)}
+    return j}).catch(function(){return null});
+
+  var ao=document.getElementById('aud-o'),ac=document.getElementById('aud-c');
+  var bp=document.getElementById('play'),bt=document.getElementById('ab');
+  var len=document.getElementById('len'),lab=document.getElementById('lab'),clock=document.getElementById('clock');
+  var fb=document.getElementById('fb'),fbend=document.getElementById('fbend');
+  var lastSrc=0;
+  function cur(){return AB.mode==='cut'?ac:ao}
+  function curLen(){return AB.mode==='cut'?TO():T}
+  AB.srcTime=function(){if(!AB.playing)return null;var t=cur().currentTime||0;return AB.mode==='cut'?toSrc(t):t};
+
+  function startAt(el,t){
+    var p;
+    if(el.readyState>=1){try{el.currentTime=t}catch(e){}p=el.play()}
+    else{p=el.play();el.addEventListener('loadedmetadata',function(){try{el.currentTime=t}catch(e){}},{once:true})}
+    if(p&&p.catch)p.catch(function(){if(cur()===el)setPlaying(false)});
+  }
+  function setPlaying(v){
+    AB.playing=v;d.classList.toggle('is-playing',v);
+    bp.setAttribute('aria-label',v?'Pause':(AB.mode==='cut'?'Play the DeadAir version':'Play the original'));
+    if(v)requestAnimationFrame(tick);
+  }
+  function tick(){
+    if(!AB.playing)return;
+    var t=cur().currentTime||0;lastSrc=AB.mode==='cut'?toSrc(t):t;
+    clock.textContent=fmt(t,true)+' / '+fmt(curLen());
+    fb.style.setProperty('--ph',(t/T*100).toFixed(2)+'%');
+    requestAnimationFrame(tick);
+  }
+  bp.addEventListener('click',function(){
+    if(AB.playing){cur().pause();setPlaying(false);return}
+    var t=AB.mode==='cut'?toOut(lastSrc):lastSrc;
+    if(t>=curLen()-.25){t=0;lastSrc=0}
+    startAt(cur(),t);setPlaying(true);
+  });
+  [ao,ac].forEach(function(el){el.addEventListener('ended',function(){if(cur()===el){lastSrc=0;setPlaying(false);clock.textContent=fmt(0)+' / '+fmt(curLen())}})});
+
+  var rollRaf=0;
+  function roll(from,to){
+    cancelAnimationFrame(rollRaf);
+    if(RM){len.textContent=fmt(to);return}
+    var t0=performance.now();
+    (function step(now){var k=Math.min(1,(now-t0)/750),e=1-Math.pow(1-k,3);len.textContent=fmt(from+(to-from)*e);if(k<1)rollRaf=requestAnimationFrame(step)})(t0);
+  }
+  function setReadout(animate){
+    var on=AB.mode==='cut',to=on?TO():T,from=on?T:TO();
+    if(animate)roll(from,to);else len.textContent=fmt(to);
+    lab.textContent=on?'After DeadAir · '+removed().toFixed(1)+' s cut in '+cuts.length+' places':'Original length';
+    fbend.textContent=fmt(to);
+    if(!AB.playing)clock.textContent=fmt(on?toOut(lastSrc):lastSrc)+' / '+fmt(to);
+  }
+  bt.addEventListener('click',function(){
+    var was=AB.playing,from=cur();
+    var src=was?(AB.mode==='cut'?toSrc(from.currentTime||0):(from.currentTime||0)):lastSrc;
+    if(was)from.pause();
+    AB.mode=AB.mode==='cut'?'orig':'cut';
+    bt.setAttribute('aria-pressed',AB.mode==='cut'?'true':'false');
+    d.classList.toggle('is-cut',AB.mode==='cut');
+    lastSrc=src;
+    if(was)startAt(cur(),AB.mode==='cut'?toOut(src):src);
+    setPlaying(was);setReadout(true);
+  });
+
+  /* nav */
+  var hdr=document.getElementById('hdr');
+  function onScroll(){hdr.classList.toggle('scrolled',scrollY>20)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* reveals */
+  var rv=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window&&!RM){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+    rv.forEach(function(el){io.observe(el)});
+  }else rv.forEach(function(el){el.classList.add('in')});
+
+  /* Beat 01: orange particles form "um" between two runs of real speech (the envelope either side of the sample's "uh"),
+     then drop away and the speech closes up. 2D canvas; runs only while on screen; reduced motion gets one still frame. */
+  var cv=document.getElementById('um');
+  if(cv&&cv.getContext){
+    var ctx=cv.getContext('2d'),W=0,H=0,DPR=Math.min(devicePixelRatio||1,innerWidth<760?1.25:1.5),pts=[],sp=[],t0=0,raf=0,on=false,built=false;
+    var envL=null,envR=null;
+    function build(env){
+      var r=cv.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return;
+      cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);
+      var oc=document.createElement('canvas');oc.width=Math.round(W);oc.height=Math.round(H);var g=oc.getContext('2d');
+      g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='800 '+Math.round(H*.5)+'px Inter, system-ui, sans-serif';g.fillText('um',W/2,H*.47);
+      var data=g.getImageData(0,0,oc.width,oc.height).data,step=Math.max(4,Math.round(W/110));pts=[];
+      for(var y=0;y<oc.height;y+=step)for(var x=0;x<oc.width;x+=step){if(data[(y*oc.width+x)*4+3]>140)pts.push({tx:x,ty:y,sx:W*(.36+Math.random()*.28),sy:H*.47+(Math.random()-.5)*H*.08,vx:(Math.random()-.5)*60,d:Math.random()*.35})}
+      /* speech dots from the real envelope: 12.9–13.98 s before the "uh", 15.39–16.5 s after it */
+      sp=[];var hz=20;
+      function run(a,b,x0,x1,side){var n=Math.round((b-a)*hz);for(var i=0;i<n;i++){var e=env?env[Math.round(a*hz)+i]||0:.5+.4*Math.sin(i*.9);var x=x0+(x1-x0)*i/Math.max(1,n-1);var k=Math.max(1,Math.round(e*9));for(var j=0;j<k;j++)sp.push({x:x,y:H*.47+(Math.random()*2-1)*e*H*.2,side:side})}}
+      run(12.9,13.98,W*.06,W*.3,0);run(15.39,16.5,W*.7,W*.94,1);
+      built=true;
+    }
+    var ease=function(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2};
+    function draw(tt){
+      ctx.clearRect(0,0,W,H);
+      var c=tt%6.4,close=c<3.4?0:Math.min(1,(c-3.4)/1),fadeAll=c>5.7?1-(c-5.7)/.7:1,gap=W*.4*ease(close)/2;
+      ctx.globalAlpha=.85*fadeAll;ctx.fillStyle='#E8E6E1';
+      for(var i=0;i<sp.length;i++){var s=sp[i];ctx.fillRect(s.x+(s.side?-gap:gap)-1,s.y-1,2,2)}
+      ctx.fillStyle='#FF5A36';
+      for(var j=0;j<pts.length;j++){var p=pts[j],x,y,a=1;
+        if(c<1.3){var k=ease(Math.min(1,Math.max(0,(c-p.d*.6)/(1.3-p.d*.6))));x=p.sx+(p.tx-p.sx)*k;y=p.sy+(p.ty-p.sy)*k;a=.3+.7*k}
+        else if(c<2.5){x=p.tx;y=p.ty+Math.sin(tt*3+p.tx*.05)*.8}
+        else{var u=Math.max(0,c-2.5-p.d);x=p.tx+p.vx*u;y=p.ty+520*u*u;a=Math.max(0,1-u*1.1)}
+        if(a<=0||y>H+4)continue;ctx.globalAlpha=a*fadeAll;ctx.fillRect(x-1.25,y-1.25,2.5,2.5)}
+      ctx.globalAlpha=1;
+    }
+    function loop(now){raf=0;if(!on)return;draw((now-t0)/1000);raf=requestAnimationFrame(loop)}
+    function ensure(cb){if(built)return cb();Promise.race([document.fonts?document.fonts.ready:0,new Promise(function(r){setTimeout(r,1200)})]).then(function(){return window.__sampleP}).then(function(j){build(j&&j.envelope);if(built){d.classList.add('um-live');cb()}})}
+    var uio=new IntersectionObserver(function(es){var vis=es[0].isIntersecting;
+      if(vis)ensure(function(){if(RM){draw(1.8);return}on=true;if(!raf&&!document.hidden){t0=performance.now();raf=requestAnimationFrame(loop)}});
+      else on=false},{threshold:.15});
+    uio.observe(cv);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden&&on&&!raf){t0=performance.now();raf=requestAnimationFrame(loop)}});
+    addEventListener('resize',function(){if(built){built=false;ensure(function(){if(RM)draw(1.8)})}});
+  }
+})();
+</script>
+
+
+<script>
+/* Load the river after first paint so it never competes with the page. The SVG river shows until the first frame. */
+(function(){
+  var d=document.documentElement;
+  if(!d.classList.contains('immersive'))return; /* no WebGL or reduced motion: the pre-rendered SVG river is the still version */
+  function go(){
+    window.__arm(15000);
+    var s=document.createElement('script');s.type='module';s.src='/deadair/stage.js?v=2';s.onerror=window.__fail;
+    document.body.appendChild(s);
+  }
+  function idle(){if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1500});else setTimeout(go,200)}
+  if(document.readyState==='complete')idle();else addEventListener('load',idle);
+})();
+</script>
+</body>
+</html>
