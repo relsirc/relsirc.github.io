@@ -11,6 +11,15 @@
 <link rel="alternate" hreflang="en" href="https://relsirc.github.io/">
 <link rel="alternate" hreflang="ja" href="https://relsirc.github.io/ja/">
 <link rel="alternate" hreflang="x-default" href="https://relsirc.github.io/">
+<script>/* Language: Japanese-first browsers get the /ja/ page; a click on the EN/日本語 switch (.lang-switch) is remembered in localStorage "lang" and wins over the browser. Same snippet on every EN/JA pair; targets come from the hreflang links. Crawlers are never redirected. */
+(function(){var d=document,K='lang',p=null,here=(d.documentElement.lang||'en').slice(0,2);
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch a[hreflang]');if(a)try{localStorage.setItem(K,a.getAttribute('hreflang').slice(0,2))}catch(_){}});
+try{p=localStorage.getItem(K)}catch(_){}
+if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent))return;
+var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase(),want=p||(b.slice(0,2)==='ja'?'ja':null);
+if(!want||want===here)return;
+var l=d.querySelector('link[rel="alternate"][hreflang="'+want+'"]');if(!l)return;
+var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)})();</script>
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">

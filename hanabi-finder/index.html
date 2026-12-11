@@ -6,6 +6,18 @@
 <title>Japan Fireworks Festivals Map &amp; Calendar — Hanabi Finder</title>
 <meta name="description" content="Find fireworks festivals (hanabi taikai) across Japan: 98 shows with dates, shell counts, crowds, rain policy, weather risk and last-train alerts. Free iPhone app.">
 <link rel="canonical" href="https://relsirc.github.io/hanabi-finder/">
+<link rel="alternate" hreflang="en" href="https://relsirc.github.io/hanabi-finder/">
+<link rel="alternate" hreflang="ja" href="https://relsirc.github.io/hanabi-finder/ja/">
+<link rel="alternate" hreflang="x-default" href="https://relsirc.github.io/hanabi-finder/">
+<script>/* Language: Japanese-first browsers get the /ja/ page; a click on the EN/日本語 switch (.lang-switch) is remembered in localStorage "lang" and wins over the browser. Same snippet on every EN/JA pair; targets come from the hreflang links. Crawlers are never redirected. */
+(function(){var d=document,K='lang',p=null,here=(d.documentElement.lang||'en').slice(0,2);
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch a[hreflang]');if(a)try{localStorage.setItem(K,a.getAttribute('hreflang').slice(0,2))}catch(_){}});
+try{p=localStorage.getItem(K)}catch(_){}
+if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent))return;
+var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase(),want=p||(b.slice(0,2)==='ja'?'ja':null);
+if(!want||want===here)return;
+var l=d.querySelector('link[rel="alternate"][hreflang="'+want+'"]');if(!l)return;
+var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)})();</script>
 <meta property="og:title" content="Japan Fireworks Festivals Map &amp; Calendar — Hanabi Finder">
 <meta property="og:description" content="Find fireworks festivals (hanabi taikai) across Japan: 98 shows with dates, shell counts, crowds, rain policy, weather risk and last-train alerts. Free iPhone app.">
 <meta property="og:type" content="website">
@@ -40,6 +52,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+html{overflow-x:clip}
 :root{
   --bg:#07050e; --night:#0d0919; --ink:#fff7fb; --soft:#dcd0e3; --muted:#b1a4bb; --dim:#7d6f8a;
   --accent:#ff5b91; --gold:#ffc46b; --violet:#9b7bff; --cyan:#7fe6ff;
@@ -128,6 +141,8 @@ body.scrolled .nav{background:rgba(9,6,18,.6);border-bottom-color:var(--line);-w
   .nav-links.open{opacity:1;transform:none;pointer-events:auto}
   .nav-links a{padding:13px 14px;font-size:15px}
 }
+.nav-links .lang-switch.in-menu{display:none}
+@media (max-width:520px){.nav-right>.lang-switch{display:none}.nav-links .lang-switch.in-menu{display:inline-flex;align-self:flex-start;margin:6px 0 2px}}
 @media (max-width:520px){.nav .btn.sm{display:none}}
 
 /* ---------- Map HUD + tooltip ---------- */
@@ -475,6 +490,13 @@ html:not(.immersive) .cta-launch{display:none}
   .b-anatomy dd{font-size:13px}
   .cta-zone{min-height:auto;padding:80px 0}
 }
+.lang-switch{display:inline-flex;align-items:center;flex:none;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.05)}
+.lang-switch a{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:999px;font:600 12.5px/1 var(--sans);color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .2s,background .2s}
+.lang-switch a:hover{color:var(--ink)}
+.lang-switch a[aria-current]{background:rgba(255,255,255,.14);color:var(--ink)}
+@media (min-width:981px) and (max-width:1180px){.nav-links a{padding:8px 8px}}
+@media (max-width:520px){.nav{gap:10px}.nav-right{gap:8px}.nav-menu{padding:0 13px}.lang-switch a{height:28px;padding:0 8px;font-size:12px}}
+@media (max-width:360px){.wordmark{gap:8px;font-size:14px}.wordmark img{width:26px;height:26px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .js .rv{opacity:1;transform:none}
@@ -543,8 +565,16 @@ html:not(.immersive) .cta-launch{display:none}
       <a href="/hanabi-finder/support/">Support</a>
       <a href="/hanabi-finder/privacy/">Privacy</a>
       <a href="/apps/">All apps</a>
+      <div class="lang-switch in-menu" role="group" aria-label="Language">
+      <a href="/hanabi-finder/" hreflang="en" aria-current="page">EN</a>
+      <a href="/hanabi-finder/ja/" hreflang="ja" lang="ja">日本語</a>
+    </div>
     </nav>
     <a class="btn primary sm" href="https://apps.apple.com/us/app/hanabi-finder-japan-fireworks/id6792519666">App Store ↗</a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <a href="/hanabi-finder/" hreflang="en" aria-current="page">EN</a>
+      <a href="/hanabi-finder/ja/" hreflang="ja" lang="ja">日本語</a>
+    </div>
   </div>
 </header>
 

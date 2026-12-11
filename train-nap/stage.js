@@ -28,6 +28,11 @@ async function boot() {
   const lerp = (a, b, t) => a + (b - a) * t;
   const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   const band = (a, b, c, e, x) => smooth(a, b, x) * (1 - smooth(c, e, x));
+  // Words drawn into textures follow the page language (<html lang>); English output is unchanged.
+  const JA = (root.lang || '').slice(0, 2) === 'ja';
+  const TX = JA
+    ? { stop: '降車駅', approaching: 'まもなく', toStop: '降車駅まで', approx: '距離は目安', serif: '"Instrument Serif", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif', sans: 'Inter, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif' }
+    : { stop: 'Your stop', approaching: 'Approaching', toStop: 'To your stop', approx: 'approximate', serif: '"Instrument Serif", Georgia, serif', sans: 'Inter, system-ui, sans-serif' };
   function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   const rnd = mulberry(20261205);
   const R = (a, b) => a + (b - a) * rnd();
@@ -417,7 +422,7 @@ async function boot() {
       const x = sc.getContext('2d');
       x.fillStyle = '#0b1230'; x.fillRect(0, 0, 512, 128);
       x.fillStyle = '#7188ff'; x.fillRect(0, 0, 14, 128);
-      x.fillStyle = '#eef1ff'; x.font = '400 70px "Instrument Serif", Georgia, serif'; x.textBaseline = 'middle'; x.fillText('Your stop', 112, 66);
+      x.fillStyle = '#eef1ff'; x.font = (JA ? '400 62px ' : '400 70px ') + TX.serif; x.textBaseline = 'middle'; x.fillText(TX.stop, 112, 66);
       x.strokeStyle = '#ffa24a'; x.lineWidth = 6; x.beginPath(); x.arc(64, 56, 20, 0, Math.PI * 2); x.stroke();
       x.fillStyle = '#ffa24a'; x.beginPath(); x.moveTo(50, 70); x.lineTo(64, 98); x.lineTo(78, 70); x.fill();
     };
@@ -525,8 +530,8 @@ async function boot() {
     x.fillStyle = '#000'; x.beginPath(); x.roundRect ? x.roundRect(107, 12, 215, 34, 17) : x.rect(107, 12, 215, 34); x.fill();
     x.textAlign = 'center'; x.fillStyle = '#eef1ff';
     if (kind === 'wake') {
-      x.font = '600 26px Inter, sans-serif'; x.fillText('Approaching', 208, 380);
-      x.font = '400 64px Georgia, serif'; x.fillText('Your stop', 208, 450);
+      x.font = JA ? '600 26px ' + TX.sans : '600 26px Inter, sans-serif'; x.fillText(TX.approaching, 208, 380);
+      x.font = JA ? '400 64px ' + TX.serif : '400 64px Georgia, serif'; x.fillText(TX.stop, 208, 450);
       x.fillStyle = '#7188ff'; x.beginPath(); x.roundRect ? x.roundRect(60, 760, 296, 70, 35) : x.rect(60, 760, 296, 70); x.fill();
     } else {
       x.font = '300 96px Inter, sans-serif'; x.fillText('6:42', 208, 250);
@@ -607,8 +612,8 @@ async function boot() {
     g.strokeStyle = '#ffffff'; g.lineWidth = 7; g.lineCap = 'round';
     g.beginPath(); g.moveTo(112, 186); g.lineTo(100, 204); g.moveTo(168, 186); g.lineTo(180, 204); g.stroke();
     g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-    g.fillStyle = '#e8ebff'; g.font = '600 46px Inter, system-ui, sans-serif'; g.fillText('To your stop', 250, 128);
-    g.fillStyle = '#a3abd0'; g.font = '500 34px Inter, system-ui, sans-serif'; g.fillText('approximate', 250, 180);
+    g.fillStyle = '#e8ebff'; g.font = '600 46px ' + TX.sans; g.fillText(TX.toStop, 250, 128);
+    g.fillStyle = '#a3abd0'; g.font = '500 34px ' + TX.sans; g.fillText(TX.approx, 250, 180);
     g.textAlign = 'right'; g.fillStyle = '#ffffff'; g.font = '700 92px Inter, system-ui, sans-serif'; g.fillText(label, 984, 176);
     pillTex.needsUpdate = true;
   }

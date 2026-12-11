@@ -6,6 +6,18 @@
 <title>ORATI — Speech Rehearsal Timer for iPhone &amp; Apple Watch</title>
 <meta name="description" content="Speech and presentation rehearsal timer for iPhone, iPad and Apple Watch. Turn your script into timed blocks and see which sections run long. Private, on-device.">
 <link rel="canonical" href="https://relsirc.github.io/orati/">
+<link rel="alternate" hreflang="en" href="https://relsirc.github.io/orati/">
+<link rel="alternate" hreflang="ja" href="https://relsirc.github.io/orati/ja/">
+<link rel="alternate" hreflang="x-default" href="https://relsirc.github.io/orati/">
+<script>/* Language: Japanese-first browsers get the /ja/ page; a click on the EN/日本語 switch (.lang-switch) is remembered in localStorage "lang" and wins over the browser. Same snippet on every EN/JA pair; targets come from the hreflang links. Crawlers are never redirected. */
+(function(){var d=document,K='lang',p=null,here=(d.documentElement.lang||'en').slice(0,2);
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch a[hreflang]');if(a)try{localStorage.setItem(K,a.getAttribute('hreflang').slice(0,2))}catch(_){}});
+try{p=localStorage.getItem(K)}catch(_){}
+if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent))return;
+var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase(),want=p||(b.slice(0,2)==='ja'?'ja':null);
+if(!want||want===here)return;
+var l=d.querySelector('link[rel="alternate"][hreflang="'+want+'"]');if(!l)return;
+var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)})();</script>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Crisler Chee">
 <meta name="apple-itunes-app" content="app-id=6805661407">
@@ -88,6 +100,13 @@ html.rm.gl body{background:linear-gradient(#0a0807 0,#0a0807 100vh,#0c0908 100vh
 .menu-panel{position:absolute;right:0;top:calc(100% + 10px);display:grid;min-width:200px;padding:8px;background:var(--panel2);border:1px solid var(--line2);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .menu-panel a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
 .menu-panel a:hover{background:rgba(255,226,196,.08)}
+/* EN / 日本語 language switch: in the bar, or inside the menu on phones */
+.lang-switch{display:inline-flex;align-items:center;flex:none;gap:2px;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line2);background:rgba(10,8,7,.35)}
+.lang-switch a{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;font:500 12.5px/1 var(--sans);color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .2s,background .2s}
+.lang-switch a:hover{color:var(--ink);background:rgba(255,226,196,.08)}
+.lang-switch a[aria-current]{background:var(--tungsten);color:var(--coral-ink)}
+.menu-panel .lang-switch{display:none}
+@media (max-width:560px){.nav>.lang-switch{display:none}.menu-panel .lang-switch{display:inline-flex;justify-self:start;margin:2px 2px 8px}}
 
 /* ---------- type ---------- */
 .kicker{font:600 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--tungsten);margin:0 0 18px;display:flex;align-items:center;gap:12px}
@@ -296,8 +315,9 @@ html.rm .reveal{opacity:1!important;transform:none!important;transition:none}
     </div>
     <details class="menu">
       <summary>Menu</summary>
-      <div class="menu-panel"><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/orati/support/">Support</a><a href="/orati/privacy/">Privacy</a><a href="/apps/">All apps</a></div>
+      <div class="menu-panel"><div class="lang-switch" role="group" aria-label="Language"><a href="/orati/" hreflang="en" aria-current="page">EN</a><a href="/orati/ja/" hreflang="ja" lang="ja">日本語</a></div><a href="#features">Features</a><a href="#faq">FAQ</a><a href="/orati/support/">Support</a><a href="/orati/privacy/">Privacy</a><a href="/apps/">All apps</a></div>
     </details>
+    <div class="lang-switch" role="group" aria-label="Language"><a href="/orati/" hreflang="en" aria-current="page">EN</a><a href="/orati/ja/" hreflang="ja" lang="ja">日本語</a></div>
     <a class="btn primary small" href="https://apps.apple.com/us/app/orati-rehearsal-timer/id6805661407">App Store ↗</a>
   </nav>
 </header>
@@ -541,7 +561,7 @@ html.rm .reveal{opacity:1!important;transform:none!important;transition:none}
   if(!d.classList.contains('gl'))return;
   function go(){
     window.__arm&&window.__arm(15000);
-    var s=document.createElement('script');s.type='module';s.src='/orati/stage.js';
+    var s=document.createElement('script');s.type='module';s.src='/orati/stage.js?v=2';
     s.onerror=function(){window.__oFail&&window.__oFail();};
     document.body.appendChild(s);
   }

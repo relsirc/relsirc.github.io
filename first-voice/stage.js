@@ -8,6 +8,12 @@
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 const d=document.documentElement;
+/* Localized scene text. A translated page (e.g. /first-voice/ja/) puts it in <script type="application/json" id="fv-l10n">
+ * ({vinyl, covers:[[title,sub]×3], labels:[13 html strings]}); the English page has none, so the English defaults below stand. */
+const L10N=(()=>{try{const s=document.getElementById('fv-l10n');return s?JSON.parse(s.textContent):{}}catch(e){return {}}})();
+const L10N_SERIF='"Instrument Serif","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif';
+/* shrink a localized string's font until it fits `max` px (only used for translated text) */
+const fitFont=(g,t,px,max,weight)=>{let s=px;do{g.font=`${weight} ${s}px ${L10N_SERIF}`}while(g.measureText(t).width>max&&(s-=2)>12)};
 const idle=f=>('requestIdleCallback' in window)?requestIdleCallback(f,{timeout:1500}):setTimeout(f,250);
 /* index.html loads this module after `load` + idle, only when WebGL is available and reduced motion is off. */
 bootHero().catch(e=>console.error(e));
@@ -39,12 +45,13 @@ async function bootHero(){
     const lg=g.createRadialGradient(c,c,0,c,c,c*.33);lg.addColorStop(0,'#f2a8b1');lg.addColorStop(1,'#d97b89');g.fillStyle=lg;g.beginPath();g.arc(c,c,c*.33,0,7);g.fill();
     g.strokeStyle='rgba(42,15,23,.35)';g.lineWidth=2;g.beginPath();g.arc(c,c,c*.29,0,7);g.stroke();
     g.fillStyle='#2a0f17';g.textAlign='center';g.font='600 34px Inter, sans-serif';g.fillText('FIRST VOICE',c,c-78);
-    g.font='italic 400 58px "Instrument Serif", Georgia, serif';g.fillText("Luna's Firsts",c,c+82);
+    g.font='italic 400 58px "Instrument Serif", Georgia, serif';if(L10N.vinyl)fitFont(g,L10N.vinyl,58,c*.54,400);g.fillText(L10N.vinyl||"Luna's Firsts",c,c+82);
     g.font='500 22px Inter, sans-serif';g.fillText('SIDE A · 33⅓',c,c+124);
     g.fillStyle='#d9d1c6';g.beginPath();g.arc(c,c,9,0,7);g.fill()});
-  const cover=(bg,title,sub,deco)=>tex(512,512,(g,w)=>{bg(g,w);deco&&deco(g,w);g.fillStyle='rgba(255,255,255,.96)';g.textAlign='left';
-    g.font='italic 400 66px "Instrument Serif", Georgia, serif';title.split('\n').forEach((l,i)=>g.fillText(l,38,380+i*62-((title.split('\n').length-1)*62)));
-    g.font='600 18px Inter, sans-serif';g.fillStyle='rgba(255,255,255,.78)';g.fillText(sub,40,462)});
+  let ci=0;
+  const cover=(bg,title,sub,deco)=>{const lc=L10N.covers&&L10N.covers[ci++];if(lc){title=lc[0];sub=lc[1]}return tex(512,512,(g,w)=>{bg(g,w);deco&&deco(g,w);g.fillStyle='rgba(255,255,255,.96)';g.textAlign='left';
+    g.font='italic 400 66px "Instrument Serif", Georgia, serif';if(lc)fitFont(g,title.split('\n').reduce((a,b)=>a.length>b.length?a:b),66,w-76,400);title.split('\n').forEach((l,i)=>g.fillText(l,38,380+i*62-((title.split('\n').length-1)*62)));
+    g.font='600 18px Inter, sans-serif';g.fillStyle='rgba(255,255,255,.78)';g.fillText(sub,40,462)})};
   const covers=[
     cover((g,w)=>{const l=g.createLinearGradient(0,0,w,w);l.addColorStop(0,'#f2a3ad');l.addColorStop(1,'#e9c48a');g.fillStyle=l;g.fillRect(0,0,w,w)},"Luna's\nFirsts",'12 RECORDINGS'),
     cover((g,w)=>{g.fillStyle='#8f84c9';g.fillRect(0,0,w,w)},"Grandpa's\nStories",'8 RECORDINGS',(g)=>{g.fillStyle='rgba(255,255,255,.18)';for(let y=24;y<512;y+=34)for(let x=24+((y/34)%2)*17;x<512;x+=34){g.beginPath();g.arc(x,y,5,0,7);g.fill()}}),
@@ -294,6 +301,7 @@ function bootLife(){
     [.445,0,'Before · noisy party','#8a8aa0'],[.495,0,'After · <i>Clarity</i> preset','#c99846'],
     [.585,0,'<i>“Again! Again!”</i>','#7d72bf'],[.625,0,'<i lang="ja">「おやすみなさい」</i>','#7d72bf'],
     [.74,0,'Locked · Face ID','#7d72bf'],[.9,-1,'Shared with Grandma ♡','#c95f70'],[.93,1,'Grandma added a lullaby','#c99846']];
+  const LT=L10N.labels||[];MS.forEach((m,i)=>{if(LT[i])m[2]=LT[i]});
   const tmp=new THREE.Vector3();
   const mk=(t,lane,html,c,cls)=>{const el=document.createElement('div');el.className='lb'+(cls?' '+cls:'');el.style.setProperty('--c',c);el.innerHTML=html;LBL.appendChild(el);
     const p=path(t).clone();const split=THREE.MathUtils.smoothstep(t,.255,.31)*(1-THREE.MathUtils.smoothstep(t,.375,.425));p.x+=lane*1.2*split;p.y=1.15;
@@ -301,7 +309,7 @@ function bootLife(){
     const b=bead(c,.55);b.position.copy(p).y-=.25;return {el,p,b}};
   const marks=MS.map(m=>mk(...m));
   /* the start of the line is tonight */
-  marks.push(mk(.009,0,'Tonight · <i>your first recording</i>','#c95f70','now'));
+  marks.push(mk(.009,0,LT[MS.length]||'Tonight · <i>your first recording</i>','#c95f70','now'));
 
   let W=0,H=0;
   function resize(){W=innerWidth;H=innerHeight;mob=innerWidth<=860;renderer.setSize(W,H,false);cam.aspect=W/H;cam.fov=mob?60:46;

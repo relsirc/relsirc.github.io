@@ -9,6 +9,17 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const root = document.documentElement;
+/* Text drawn by the scene follows the page language: /orati/ is English, /orati/ja/ is Japanese. */
+const JA = (root.lang || '').toLowerCase().startsWith('ja');
+const T = JA ? {
+  report: 'レポート', tipHead: 'ブロック（例）', target: '目標', run: '今回', over: '超過', under: '目標内',
+  words: ['みなさん', 'こんばんは', '今日は', '三つ', 'アイデア', 'まず', '想像して', 'なぜなら', 'つまり', '物語', '最後に', 'なぜ', '•', '•', '·', '•'],
+  wordFont: '600 26px "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif'
+} : {
+  report: 'Report', tipHead: 'Illustrative block', target: 'Target', run: 'this run', over: 'over', under: 'under',
+  words: ['Good', 'evening', 'today', 'three', 'ideas', 'first', 'imagine', 'because', 'so', 'story', 'finally', 'why', '•', '•', '·', '•'],
+  wordFont: 'italic 34px "Instrument Serif", Georgia, serif'
+};
 if (root.classList.contains('gl')) {
   try { boot(); }
   catch (err) { console.warn('[orati] stage unavailable, using the static fallback', err); window.__oFail && window.__oFail(); }
@@ -82,7 +93,7 @@ function boot() {
     return tex;
   }
   const texRehearsal = loadTex('/apps/assets/orati-rehearsal.png', 416, 900, 'ORATI');
-  const texReport = loadTex('/apps/assets/orati-report.png', 416, 900, 'Report');
+  const texReport = loadTex('/apps/assets/orati-report.png', 416, 900, T.report);
   const texWatch = loadTex('/apps/assets/orati-watch.png', 302, 360, 'ORATI');
   const texIcon = loadTex('/apps/assets/orati-icon.png', 256, 256, 'O');
 
@@ -419,13 +430,13 @@ function boot() {
     c.position.set(sx * 1.1, RO + 3.0 - 0.4, -0.05); ring.add(c);
   }
   /* ---------- words drifting from the mic into the ring ---------- */
-  const WORDS = ['Good', 'evening', 'today', 'three', 'ideas', 'first', 'imagine', 'because', 'so', 'story', 'finally', 'why', '•', '•', '·', '•'];
+  const WORDS = T.words;
   const atlasC = document.createElement('canvas'); atlasC.width = atlasC.height = 512;
   const atlasTex = new THREE.CanvasTexture(atlasC);
   function drawAtlas() {
     const x = atlasC.getContext('2d'); x.clearRect(0, 0, 512, 512);
     x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    WORDS.forEach((w, i) => { const cx = (i % 4) * 128 + 64, cy = Math.floor(i / 4) * 128 + 64; x.font = (w.length < 2 ? '72px ' : 'italic 34px ') + '"Instrument Serif", Georgia, serif'; x.fillText(w, cx, cy); });
+    WORDS.forEach((w, i) => { const cx = (i % 4) * 128 + 64, cy = Math.floor(i / 4) * 128 + 64; x.font = w.length < 2 ? '72px "Instrument Serif", Georgia, serif' : T.wordFont; if (JA) x.fillText(w, cx, cy, 120); else x.fillText(w, cx, cy); });
     atlasTex.needsUpdate = true;
   }
   drawAtlas();
@@ -564,7 +575,7 @@ function boot() {
       hovered = hit;
       if (hit >= 0) {
         const b = B[hit], d = b.a - b.t, f = REH.fmt;
-        tipEl.innerHTML = `<small>Illustrative block</small><b>${b.n}</b><span>Target ${f(b.t)} · this run ${f(b.a)}</span><em class="${d > 0 ? 'over' : ''}">${d > 0 ? '+' + f(d) + ' over' : '−' + f(-d) + ' under'}</em>`;
+        tipEl.innerHTML = `<small>${T.tipHead}</small><b>${b.n}</b><span>${T.target} ${f(b.t)} · ${T.run} ${f(b.a)}</span><em class="${d > 0 ? 'over' : ''}">${d > 0 ? '+' + f(d) + ' ' + T.over : '−' + f(-d) + ' ' + T.under}</em>`;
       }
       tipEl.classList.toggle('on', hit >= 0);
     }

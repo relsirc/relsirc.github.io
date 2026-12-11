@@ -6,6 +6,18 @@
 <title>Apps by Crisler Chee: Hanabi Finder, Train Nap, ORATI</title>
 <meta name="description" content="iPhone apps from Tokyo: Hanabi Finder maps Japan's fireworks, Train Nap wakes you at your stop, ORATI times talks, First Voice keeps family voices.">
 <link rel="canonical" href="https://relsirc.github.io/apps/">
+<link rel="alternate" hreflang="en" href="https://relsirc.github.io/apps/">
+<link rel="alternate" hreflang="ja" href="https://relsirc.github.io/apps/ja/">
+<link rel="alternate" hreflang="x-default" href="https://relsirc.github.io/apps/">
+<script>/* Language: Japanese-first browsers get the /ja/ page; a click on the EN/日本語 switch (.lang-switch) is remembered in localStorage "lang" and wins over the browser. Same snippet on every EN/JA pair; targets come from the hreflang links. Crawlers are never redirected. */
+(function(){var d=document,K='lang',p=null,here=(d.documentElement.lang||'en').slice(0,2);
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch a[hreflang]');if(a)try{localStorage.setItem(K,a.getAttribute('hreflang').slice(0,2))}catch(_){}});
+try{p=localStorage.getItem(K)}catch(_){}
+if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent))return;
+var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase(),want=p||(b.slice(0,2)==='ja'?'ja':null);
+if(!want||want===here)return;
+var l=d.querySelector('link[rel="alternate"][hreflang="'+want+'"]');if(!l)return;
+var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)})();</script>
 <meta property="og:title" content="Every fireworks night in Japan, mapped — plus three more small apps">
 <meta property="og:description" content="Hanabi Finder, Train Nap, ORATI and First Voice: independent iPhone apps made in Tokyo.">
 <meta property="og:type" content="website">
@@ -58,6 +70,14 @@ img{display:block;max-width:100%;height:auto}
 .links a:hover{color:var(--ink)}
 .links .cta{color:#14060c;background:var(--ink);padding:9px 15px;border-radius:999px}
 .links .cta:hover{color:#14060c;background:#fff}
+/* EN / 日本語 language switch */
+.lang-switch{display:inline-flex;align-items:center;flex:none;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);backdrop-filter:blur(10px)}
+.lang-switch a{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap}
+.lang-switch a:hover{color:var(--ink)}
+.lang-switch a[aria-current]{background:rgba(255,255,255,.14);color:var(--ink)}
+@media (max-width:560px){.nav{gap:10px}.wm{font-size:15px;gap:8px}.links .cta{padding:8px 12px;font-size:13px}.lang-switch a{height:26px;padding:0 7px;font-size:12px}}
+@media (max-width:400px){.wm{font-size:14px}.wm i{display:none}}
+@media (max-width:359px){.links{display:none}.lang-switch{margin-left:auto}}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;isolation:isolate}
@@ -258,6 +278,7 @@ footer a{text-decoration:none;margin-left:18px}
       <a href="/deadair/">DeadAir</a>
       <a class="cta" href="#apps">All apps</a>
     </div>
+    <div class="lang-switch" role="group" aria-label="Language"><a href="/apps/" hreflang="en" aria-current="page">EN</a><a href="/apps/ja/" hreflang="ja" lang="ja">日本語</a></div>
   </nav>
 </header>
 

@@ -6,6 +6,18 @@
 <title>Baby First Words Recorder for iPhone | First Voice</title>
 <meta name="description" content="Record your baby's first words and grandparents' stories on iPhone and Apple Watch. Albums, Time Capsules, private family sharing and iCloud sync. Free.">
 <link rel="canonical" href="https://relsirc.github.io/first-voice/">
+<link rel="alternate" hreflang="en" href="https://relsirc.github.io/first-voice/">
+<link rel="alternate" hreflang="ja" href="https://relsirc.github.io/first-voice/ja/">
+<link rel="alternate" hreflang="x-default" href="https://relsirc.github.io/first-voice/">
+<script>/* Language: Japanese-first browsers get the /ja/ page; a click on the EN/日本語 switch (.lang-switch) is remembered in localStorage "lang" and wins over the browser. Same snippet on every EN/JA pair; targets come from the hreflang links. Crawlers are never redirected. */
+(function(){var d=document,K='lang',p=null,here=(d.documentElement.lang||'en').slice(0,2);
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch a[hreflang]');if(a)try{localStorage.setItem(K,a.getAttribute('hreflang').slice(0,2))}catch(_){}});
+try{p=localStorage.getItem(K)}catch(_){}
+if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent))return;
+var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase(),want=p||(b.slice(0,2)==='ja'?'ja':null);
+if(!want||want===here)return;
+var l=d.querySelector('link[rel="alternate"][hreflang="'+want+'"]');if(!l)return;
+var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)})();</script>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Crisler Chee">
 <meta name="apple-itunes-app" content="app-id=6760965389">
@@ -340,6 +352,22 @@ html.rm .reveal{opacity:1!important;transform:none!important;transition:none}
   .footer-links{margin-left:0}
   .moon-css{right:7vw;top:10vh;width:44px;height:44px;box-shadow:10px -7px 0 0 var(--gold)}
 }
+/* ---------- EN / 日本語 language switch ---------- */
+.lang-switch{display:inline-flex;align-items:center;flex:none;gap:2px;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line2)}
+.lang-switch a{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 10px;border-radius:999px;font:500 12.5px/1 var(--sans);letter-spacing:0;color:var(--muted);text-decoration:none;white-space:nowrap}
+.lang-switch a:hover{color:var(--ink)}
+.lang-switch a[aria-current]{background:rgba(226,214,240,.16);color:var(--ink)}
+html.is-dawn .lang-switch{box-shadow:inset 0 0 0 1px rgba(27,33,64,.16)}
+html.is-dawn .lang-switch a{color:var(--day-muted)}
+html.is-dawn .lang-switch a[aria-current]{background:var(--day-ink);color:#fbf5ef}
+.menu-panel .lang-switch{display:none}
+@media (min-width:861px) and (max-width:1080px){.nav-links{display:none}.menu{display:block;margin-left:auto}}
+@media (max-width:760px){
+  .nav>.lang-switch{display:none}
+  .menu-panel .lang-switch{display:flex;margin:2px 2px 6px}
+  .menu-panel .lang-switch a{flex:1;height:34px;padding:0 12px}
+  .menu-panel .lang-switch a[aria-current],html.is-dawn .menu-panel .lang-switch a[aria-current]{background:var(--rose);color:var(--rose-ink)}
+}
 </style>
 <script src="/assets/appstore-ct.js" data-page="first-voice" defer></script>
 </head>
@@ -356,8 +384,9 @@ html.rm .reveal{opacity:1!important;transform:none!important;transition:none}
     <div class="nav-links"><a href="#features">Features</a><a href="#new">What's new</a><a href="#screens">Screens</a><a href="#faq">FAQ</a><a href="/first-voice/support/">Support</a><a href="/apps/">All apps</a></div>
     <details class="menu">
       <summary>Menu</summary>
-      <div class="menu-panel"><a href="#features">Features</a><a href="#new">What's new</a><a href="#screens">Screens</a><a href="#faq">FAQ</a><a href="/first-voice/support/">Support</a><a href="/first-voice/privacy/">Privacy</a><a href="/apps/">All apps</a></div>
+      <div class="menu-panel"><div class="lang-switch" role="group" aria-label="Language"><a href="/first-voice/" hreflang="en" aria-current="page">EN</a><a href="/first-voice/ja/" hreflang="ja" lang="ja">日本語</a></div><a href="#features">Features</a><a href="#new">What's new</a><a href="#screens">Screens</a><a href="#faq">FAQ</a><a href="/first-voice/support/">Support</a><a href="/first-voice/privacy/">Privacy</a><a href="/apps/">All apps</a></div>
     </details>
+    <div class="lang-switch" role="group" aria-label="Language"><a href="/first-voice/" hreflang="en" aria-current="page">EN</a><a href="/first-voice/ja/" hreflang="ja" lang="ja">日本語</a></div>
     <a class="btn primary small" href="https://apps.apple.com/us/app/first-voice-voice-keepsake/id6760965389">App Store ↗</a>
   </nav>
 </header>
@@ -610,7 +639,7 @@ html.rm .reveal{opacity:1!important;transform:none!important;transition:none}
 (function(){
   var d=document.documentElement;
   if(!d.classList.contains('immersive'))return; /* no WebGL or reduced motion: CSS turntable, app screenshots and CSS waveform are the still version */
-  function go(){var s=document.createElement('script');s.type='module';s.src='/first-voice/stage.js?v=5';document.body.appendChild(s)}
+  function go(){var s=document.createElement('script');s.type='module';s.src='/first-voice/stage.js?v=6';document.body.appendChild(s)}
   function idle(){if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1500});else setTimeout(go,200)}
   if(document.readyState==='complete')idle();else addEventListener('load',idle);
 })();

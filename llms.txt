@@ -25,6 +25,7 @@
 - [DeadAir FAQ](https://relsirc.github.io/deadair/#faq): what DeadAir cuts, whether video is uploaded, reviewing cuts, captions, export formats and price. [Support](https://relsirc.github.io/deadair/support/) · [Privacy](https://relsirc.github.io/deadair/privacy/)
 - [Cris Player](https://relsirc.github.io/cris-player/): free iPad and iPhone video player for your own MKV and MP4 files, with a poster library, subtitles and a Study Mode for language learners.
 - [All apps](https://relsirc.github.io/apps/)
+- Japanese versions (日本語版): [アプリ一覧](https://relsirc.github.io/apps/ja/), [Hanabi Finder](https://relsirc.github.io/hanabi-finder/ja/), [ORATI](https://relsirc.github.io/orati/ja/), [Train Nap](https://relsirc.github.io/train-nap/ja/), [声の宝物 First Voice](https://relsirc.github.io/first-voice/ja/), [DeadAir](https://relsirc.github.io/deadair/ja/). Support and privacy pages are in English.
 
 ## Profiles
 

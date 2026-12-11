@@ -25,7 +25,7 @@ Classic search ranks pages; answer engines (ChatGPT, Perplexity, Copilot, Gemini
 ```
 
 - **Title:** search phrase first ("Speech Rehearsal Timer"), then platform, then brand. The OG title can be more emotional ("Rehearse on time, privately").
-- **Multilingual:** each language gets its own URL, `lang`, canonical, `og:locale`, and reciprocal `hreflang` links including `x-default`. The `/ja/` homepage and the Hanabi guides in en/ja/ko/zh-Hans/zh-Hant follow this.
+- **Multilingual:** each language gets its own URL, `lang`, canonical, `og:locale`, and reciprocal `hreflang` links including `x-default`. The `/ja/` homepage, the `/<page>/ja/` app pages and the Hanabi guides in en/ja/ko/zh-Hans/zh-Hant follow this. EN/JA page pairs also carry the inline `/* Language:` head snippet (copy it from `index.html` unchanged): Japanese-first browsers go EN → JA, an explicit EN/日本語 switch click is remembered and wins, crawlers and English browsers on a JA URL are never redirected, so both URLs stay indexable.
 - **Share image:** 1200×630 landscape. Don't reuse a portrait screenshot (see mistakes #8).
 
 ## JSON-LD graph for an app page

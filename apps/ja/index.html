@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花火大会アプリ Hanabi Finder ほか｜Crisler Cheeのアプリ</title>
+<meta name="description" content="東京発のiPhoneアプリ。全国の花火大会を地図で探せるHanabi Finder、乗り過ごしを防ぐTrain Nap、発表の時間配分を練習できるORATI、家族の声を残すFirst Voice。">
+<link rel="canonical" href="https://relsirc.github.io/apps/ja/">
+<link rel="alternate" hreflang="en" href="https://relsirc.github.io/apps/">
+<link rel="alternate" hreflang="ja" href="https://relsirc.github.io/apps/ja/">
+<link rel="alternate" hreflang="x-default" href="https://relsirc.github.io/apps/">
+<script>/* Language: Japanese-first browsers get the /ja/ page; a click on the EN/日本語 switch (.lang-switch) is remembered in localStorage "lang" and wins over the browser. Same snippet on every EN/JA pair; targets come from the hreflang links. Crawlers are never redirected. */
+(function(){var d=document,K='lang',p=null,here=(d.documentElement.lang||'en').slice(0,2);
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch a[hreflang]');if(a)try{localStorage.setItem(K,a.getAttribute('hreflang').slice(0,2))}catch(_){}});
+try{p=localStorage.getItem(K)}catch(_){}
+if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent))return;
+var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase(),want=p||(b.slice(0,2)==='ja'?'ja':null);
+if(!want||want===here)return;
+var l=d.querySelector('link[rel="alternate"][hreflang="'+want+'"]');if(!l)return;
+var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)})();</script>
+<meta property="og:title" content="日本中の花火大会を、ひとつの地図に。ほかにも小さなアプリがあります">
+<meta property="og:description" content="Hanabi Finder、Train Nap、ORATI、First Voice。東京で個人開発しているiPhoneアプリです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://relsirc.github.io/apps/ja/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://relsirc.github.io/apps/assets/apps-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="大切な瞬間のための小さなアプリ：Hanabi Finder、Train Nap、ORATI、First Voice、DeadAir。東京のCrisler Cheeが開発">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="日本中の花火大会を、ひとつの地図に。ほかにも小さなアプリがあります">
+<meta name="twitter:description" content="Hanabi Finder、Train Nap、ORATI、First Voice。東京で個人開発しているiPhoneアプリです。">
+<meta name="twitter:image" content="https://relsirc.github.io/apps/assets/apps-share.png"><meta name="twitter:image:alt" content="大切な瞬間のための小さなアプリ：Hanabi Finder、Train Nap、ORATI、First Voice、DeadAir。東京のCrisler Cheeが開発">
+<meta name="apple-itunes-app" content="app-id=6792519666">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://relsirc.github.io/apps/ja/#webpage", "url": "https://relsirc.github.io/apps/ja/", "name": "Crisler Cheeのアプリ", "description": "東京で個人開発しているiPhoneアプリ：Hanabi Finder、Train Nap、ORATI、First Voice、DeadAir。", "inLanguage": "ja", "mainEntity": {"@id": "https://relsirc.github.io/apps/ja/#apps"}}, {"@type": "ItemList", "@id": "https://relsirc.github.io/apps/ja/#apps", "name": "Crisler Cheeのアプリ", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "MobileApplication", "name": "Hanabi Finder: Japan Fireworks", "alternateName": "花火ファインダー", "url": "https://relsirc.github.io/hanabi-finder/ja/", "operatingSystem": "iOS", "applicationCategory": "TravelApplication", "downloadUrl": "https://apps.apple.com/jp/app/hanabi-finder-japan-fireworks/id6792519666", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "MobileApplication", "name": "Train Nap", "alternateName": "TrainNap：乗り過ごし防止", "url": "https://relsirc.github.io/train-nap/ja/", "operatingSystem": "iOS", "applicationCategory": "TravelApplication", "downloadUrl": "https://apps.apple.com/jp/app/trainnap-transit-alarm/id6804350906"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "MobileApplication", "name": "ORATI", "alternateName": "ORATI: 発表リハーサルタイマー", "url": "https://relsirc.github.io/orati/ja/", "operatingSystem": "iOS", "applicationCategory": "ProductivityApplication", "downloadUrl": "https://apps.apple.com/jp/app/orati-rehearsal-timer/id6805661407"}}, {"@type": "ListItem", "position": 4, "item": {"@type": "MobileApplication", "name": "First Voice", "alternateName": "First Voice: 声の宝物", "url": "https://relsirc.github.io/first-voice/ja/", "operatingSystem": "iOS", "applicationCategory": "UtilitiesApplication", "downloadUrl": "https://apps.apple.com/jp/app/first-voice-voice-keepsake/id6760965389", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "MobileApplication", "name": "DeadAir", "alternateName": "DeadAir - 無音カット・間抜き編集", "url": "https://relsirc.github.io/deadair/ja/", "operatingSystem": "iOS, iPadOS, macOS", "applicationCategory": "MultimediaApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}}]}]}
+</script>
+<meta name="theme-color" content="#07050e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07050e; --ink:#fff7fb; --muted:#b9adc4; --line:rgba(255,214,232,.14);
+  --pink:#ff5b91; --gold:#ffc46b; --violet:#9b7bff; --cyan:#6fe3ff;
+  --serif:"Instrument Serif","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif; --sans:Inter,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.shell{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+.skip{position:fixed;left:16px;top:-80px;z-index:99;background:#fff;color:#000;padding:10px 14px;border-radius:10px}
+.skip:focus{top:16px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.hdr.solid{background:rgba(7,5,14,.72);backdrop-filter:blur(18px);border-color:var(--line)}
+.nav{height:68px;display:flex;align-items:center;gap:26px}
+.wm{font-weight:700;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.wm i{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 14px var(--pink)}
+.links{margin-left:auto;display:flex;gap:22px;align-items:center}
+.links a{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none}
+.links a:hover{color:var(--ink)}
+.links .cta{color:#14060c;background:var(--ink);padding:9px 15px;border-radius:999px}
+.links .cta:hover{color:#14060c;background:#fff}
+/* EN / 日本語 language switch */
+.lang-switch{display:inline-flex;align-items:center;flex:none;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);backdrop-filter:blur(10px)}
+.lang-switch a{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap}
+.lang-switch a:hover{color:var(--ink)}
+.lang-switch a[aria-current]{background:rgba(255,255,255,.14);color:var(--ink)}
+@media (max-width:560px){.nav{gap:10px}.wm{font-size:15px;gap:8px}.links .cta{padding:8px 12px;font-size:13px}.lang-switch a{height:26px;padding:0 7px;font-size:12px}}
+@media (max-width:400px){.wm{font-size:14px}.wm i{display:none}}
+@media (max-width:359px){.links{display:none}.lang-switch{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;isolation:isolate}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;cursor:crosshair}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(ellipse 80% 60% at 70% 0%,rgba(125,74,255,.28),transparent 60%),
+  radial-gradient(ellipse 60% 50% at 10% 30%,rgba(255,70,135,.12),transparent 60%),
+  linear-gradient(#07050e 0%,#0d0820 70%,#120a22 100%)}
+.skyline{position:absolute;left:0;right:0;bottom:18%;height:90px;z-index:-1;pointer-events:none}
+.river{position:absolute;left:0;right:0;bottom:0;height:18%;z-index:-1;pointer-events:none;background:linear-gradient(rgba(9,6,22,.15),rgba(5,3,12,.85))}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:110px 0 120px;pointer-events:none}
+.hero-grid > *{pointer-events:auto}
+.feat{display:inline-flex;align-items:center;gap:12px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05);backdrop-filter:blur(10px);font-size:13px;font-weight:600;color:var(--muted)}
+.feat img{width:30px;height:30px;border-radius:8px}
+.feat b{color:var(--ink)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,8vw,118px);line-height:.88;letter-spacing:-.04em;margin:26px 0 0;max-width:11ch;text-wrap:balance}
+h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold),var(--pink) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.lede{max-width:520px;margin:26px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#ddd2e4}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{min-height:52px;display:inline-flex;align-items:center;gap:10px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .18s,box-shadow .18s,background .18s;border:1px solid var(--line)}
+.btn:hover{transform:translateY(-2px)}
+.btn.store{background:var(--ink);color:#0a0610;border-color:transparent;box-shadow:0 12px 40px rgba(255,91,145,.25)}
+.btn.store svg{width:18px;height:18px}
+.btn.ghost{background:rgba(255,255,255,.06);backdrop-filter:blur(10px)}
+.hint{margin-top:22px;font-size:12.5px;color:var(--muted);letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.hint kbd{font:inherit;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+
+/* ticket */
+.stage{position:relative;height:600px}
+.phone{position:absolute;border-radius:44px;border:7px solid #1b1622;background:#000;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+.phone img{width:100%;height:100%;object-fit:cover}
+.phone.p1{width:280px;height:608px;right:4%;top:0;transform:rotate(5deg)}
+.phone.p2{width:230px;height:500px;right:44%;top:90px;transform:rotate(-7deg);opacity:.75;filter:saturate(.9)}
+.ticket{position:absolute;left:-4%;bottom:10px;width:330px;border-radius:24px;padding:20px 22px;background:linear-gradient(160deg,rgba(40,24,64,.82),rgba(18,10,32,.9));border:1px solid rgba(255,214,232,.22);backdrop-filter:blur(16px);box-shadow:0 30px 80px rgba(0,0,0,.5);text-decoration:none;display:block;transition:transform .25s}
+.ticket:hover{transform:translateY(-4px)}
+.ticket::after{content:"";position:absolute;left:18px;right:18px;top:118px;border-top:1px dashed rgba(255,214,232,.25)}
+.tk-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--pink)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--pink);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.tk-name{font-family:var(--serif);font-size:30px;line-height:1;margin:12px 0 4px;letter-spacing:-.02em}
+.tk-ja{font-family:"Noto Serif JP",serif;font-size:13px;color:var(--muted)}
+.tk-cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:30px}
+.tk-cd div{text-align:center;background:rgba(255,255,255,.05);border-radius:12px;padding:9px 0 7px}
+.tk-cd b{display:block;font-size:24px;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.02em}
+.tk-cd small{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.tk-meta{display:flex;justify-content:space-between;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.tk-meta b{color:var(--ink);font-weight:600}
+
+/* sections */
+section.band{padding:110px 0}
+.kick{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);display:flex;align-items:center;gap:10px;margin:0 0 18px}
+.kick::before{content:"";width:24px;height:1px;background:currentColor}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,72px);line-height:.95;letter-spacing:-.035em;margin:0;max-width:16ch}
+h2 em{color:var(--gold)}
+.sub{color:var(--muted);font-size:17px;line-height:1.6;max-width:560px;margin:18px 0 0}
+.row-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.row-head a{font-weight:600;font-size:14px;color:var(--gold);text-decoration:none}
+
+/* upcoming rail */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 20px 14px;margin:0 -20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.show{scroll-snap-align:start;position:relative;border-radius:22px;padding:20px;min-height:220px;display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.035);overflow:hidden;transition:transform .2s,border-color .2s}
+.show:hover{transform:translateY(-4px);border-color:rgba(255,91,145,.6)}
+.show::before{content:"";position:absolute;width:180px;height:180px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(circle,var(--c,var(--pink)),transparent 65%);opacity:.35}
+.show .when{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.show h3{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.02;margin:12px 0 4px;letter-spacing:-.02em}
+.show .where{font-size:13px;color:var(--muted)}
+.show .stats{margin-top:auto;display:flex;gap:16px;font-size:12.5px;color:var(--muted);padding-top:18px}
+.show .stats b{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.est{position:absolute;top:18px;right:18px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);padding:3px 8px;border-radius:999px}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:26px;overflow:hidden;margin-top:56px}
+.feats div{background:#0b0716;padding:28px 24px}
+.feats svg{width:28px;height:28px;color:var(--gold)}
+.feats h3{font-size:16px;margin:18px 0 8px;font-weight:600}
+.feats p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+
+/* studio */
+.studio{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
+.card{position:relative;border-radius:32px;min-height:580px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;padding:36px;border:1px solid rgba(255,255,255,.1);transform-style:preserve-3d;transition:transform .3s ease,box-shadow .3s;will-change:transform}
+.card:hover{box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.card.orati{background:radial-gradient(circle at 80% 20%,rgba(255,104,74,.28),transparent 50%),linear-gradient(160deg,#1a1210,#0c0908)}
+.card.fv{background:radial-gradient(circle at 70% 16%,rgba(234,209,160,.22),transparent 42%),radial-gradient(circle at 14% 92%,rgba(232,147,158,.2),transparent 48%),linear-gradient(160deg,#18203f,#0a0f1e)}
+.card.wide{grid-column:1/-1;min-height:470px}
+.card.wide h3{max-width:11ch}
+.card.wide .shot{top:52px;right:64px;transform:rotate(6deg) translateZ(40px)}
+.card.wide:hover .shot{transform:rotate(3deg) translateY(-14px) translateZ(40px)}
+/* First Voice turntable demo */
+.fvdeck{position:absolute;left:50%;top:50%;width:270px;height:270px;margin:-150px 0 0 -110px;transform:translateZ(50px)}
+.fvdeck .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#2a1720 0 3%,#e8939e 3.5% 19%,#c57682 19.5% 20.5%,#141828 21%),repeating-radial-gradient(circle,#1a1f33 0 2px,#10141f 2px 4px);box-shadow:0 0 0 2px rgba(234,209,160,.75),0 0 0 9px rgba(234,209,160,.07),0 0 70px 8px rgba(232,147,158,.28);animation:fvspin 5s linear infinite}
+.fvdeck .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 40deg,rgba(255,255,255,.13) 55deg,transparent 70deg 200deg,rgba(255,255,255,.07) 220deg,transparent 240deg)}
+.fvdeck .arm{position:absolute;right:-26px;top:-6px;width:6px;height:62%;border-radius:3px;background:linear-gradient(#efe6da,#a39a8f);transform-origin:50% 4%;transform:rotate(24deg)}
+.fvdeck .arm::before{content:"";position:absolute;left:-11px;top:-12px;width:28px;height:28px;border-radius:50%;background:#d8d0c5;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+@keyframes fvspin{to{transform:rotate(360deg)}}
+.fvwave{position:absolute;left:36px;bottom:100px;display:flex;align-items:center;gap:4px;height:44px;transform:translateZ(30px)}
+.fvwave i{width:4px;height:100%;border-radius:3px;background:linear-gradient(#f0aab3,#a69ad8);transform-origin:50% 50%;animation:fvw 1.3s ease-in-out infinite alternate}
+@keyframes fvw{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
+@media (min-width:961px){.card.wide .fvwave{left:calc(50% - 63px);bottom:40px}}
+.card.da{background:radial-gradient(circle at 78% 14%,rgba(255,90,54,.24),transparent 44%),linear-gradient(160deg,#151416,#0a0a0b)}
+.card.da.wide{min-height:540px}
+.card.da h3{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.045em}
+.card.da h3 em{font-style:normal;color:#ff5a36}
+/* DeadAir: the sample's real waveform with its five cuts hatched; on hover the gaps close, as the app closes them. */
+.dawave{position:absolute;left:36px;bottom:104px;display:flex;align-items:center;gap:3px;height:96px;width:min(520px,calc(100% - 72px));z-index:2}
+.dawave i{flex:1 1 0;min-width:2px;border-radius:3px;background:#e8e6e1}
+.dawave b{flex:0 0 calc(var(--w)*7px);align-self:stretch;border-radius:6px;border:1.5px solid #ff5a36;background:repeating-linear-gradient(135deg,rgba(255,90,54,.85) 0 3px,transparent 3px 9px),rgba(255,90,54,.12);transition:flex-basis .7s cubic-bezier(.2,.7,.2,1),opacity .5s,border-width .7s}
+.card.da:hover .dawave b,.card.da:focus-visible .dawave b{flex-basis:0;opacity:0;border-width:0}
+.dameta{position:absolute;left:36px;bottom:76px;margin:0;font:700 12px "JetBrains Mono",ui-monospace,monospace;color:#ff5a36!important;letter-spacing:.06em}
+.card.train{background:radial-gradient(circle at 80% 20%,rgba(113,136,255,.35),transparent 50%),linear-gradient(160deg,#0f1638,#060a1c)}
+.card .top{display:flex;align-items:center;gap:14px}
+.card .top img{width:56px;height:56px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.card .top span{font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.card h3{font-family:var(--serif);font-weight:400;font-size:46px;line-height:.95;letter-spacing:-.03em;margin:26px 0 12px;max-width:9ch;position:relative;z-index:2}
+.card p{color:rgba(255,255,255,.7);line-height:1.55;margin:0;max-width:30ch;font-size:15px}
+.card .go{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+.card .go span{font-size:14px;font-weight:700;padding:11px 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15)}
+.card .shot{position:absolute;right:-46px;top:150px;width:220px;border-radius:30px;border:6px solid #111;transform:rotate(8deg) translateZ(40px);box-shadow:0 30px 70px rgba(0,0,0,.55);transition:transform .35s}
+.card:hover .shot{transform:rotate(4deg) translateY(-16px) translateZ(40px)}
+/* ORATI ring demo */
+.ring{position:absolute;left:36px;bottom:96px;width:130px;height:130px;transform:translateZ(60px)}
+.ring circle{fill:none;stroke-width:9}
+.ring .seg{stroke-linecap:round;transition:stroke .3s}
+.ring text{fill:#fff;font:600 22px var(--sans);text-anchor:middle}
+.ring .lbl{font-size:9px;fill:rgba(255,255,255,.6);letter-spacing:.12em}
+/* Train demo */
+.island{position:absolute;left:36px;width:min(320px,calc(100% - 72px));bottom:118px;height:56px;border-radius:999px;background:#000;display:flex;align-items:center;gap:12px;padding:0 10px 0 12px;box-shadow:0 20px 50px rgba(0,0,0,.6);transform:translateZ(60px)}
+.island .dot{width:34px;height:34px;border-radius:50%;background:#2a3a8f;display:grid;place-items:center;font-size:16px}
+.island .st{font-size:13px;font-weight:600;line-height:1.2}
+.island .st small{display:block;color:#9ba7c5;font-weight:500;font-size:11px}
+.island .km{margin-left:auto;font-size:20px;font-weight:700;color:#8fa2ff;font-variant-numeric:tabular-nums}
+.track{position:absolute;left:48px;bottom:96px;width:min(296px,calc(100% - 96px));height:4px;border-radius:4px;background:rgba(255,255,255,.12);transform:translateZ(30px)}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:linear-gradient(90deg,#4f66ff,#9fb0ff)}
+.track b{position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #4f66ff;margin-left:-6px}
+
+/* closing */
+.close{text-align:center;padding:130px 0 140px;position:relative}
+.close h2{margin:0 auto;max-width:14ch}
+.icons{display:flex;justify-content:center;gap:22px;margin:44px 0 0}
+.icons a{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;font-size:13px;font-weight:600;color:var(--muted);transition:transform .2s}
+.icons a:hover{transform:translateY(-5px);color:var(--ink)}
+.icons img{width:84px;height:84px;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.icons a:first-child img{width:104px;height:104px;border-radius:24px;box-shadow:0 0 0 2px rgba(255,91,145,.5),0 20px 60px rgba(255,91,145,.3)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+footer .shell{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none;margin-left:18px}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;padding-top:100px}
+  .stage{height:520px;max-width:460px;margin:0 auto;width:100%}
+  .ticket{left:0}
+  .feats{grid-template-columns:1fr 1fr}
+  .studio{grid-template-columns:1fr}
+  .card.wide{min-height:580px}
+  .card.wide .shot{top:150px;right:-46px}
+  .fvdeck{left:auto;right:96px;top:auto;bottom:150px;width:150px;height:150px;margin:0}
+  .links a:not(.cta){display:none}
+}
+@media (max-width:560px){
+  .phone.p2{display:none}
+  .phone.p1{width:230px;height:500px;right:0}
+  .ticket{width:290px}
+  .feats{grid-template-columns:1fr}
+  .card{min-height:560px;padding:28px}
+  .card .shot{width:170px;top:auto;bottom:-140px}
+  .card.wide .shot{display:none}
+  .fvdeck{right:34px;bottom:88px;width:104px;height:104px}
+  .fvdeck .arm{right:-16px}
+  .fvwave{left:28px;bottom:112px;max-width:calc(100% - 190px);overflow:hidden}
+  .dawave{left:28px;width:calc(100% - 56px);bottom:110px;height:80px;gap:2px}
+  .dawave b{flex-basis:calc(var(--w)*4px)}
+  .dameta{left:28px;bottom:84px}
+  .icons{flex-wrap:wrap}
+  .icons{gap:14px}
+  .icons a{font-size:12px;text-align:center}
+  .icons img{width:60px;height:60px;border-radius:15px}
+  .icons a:first-child img{width:72px;height:72px;border-radius:18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+/* Japanese typography: CJK fallbacks, no synthetic italics, roomier display line-height, phrase-aware breaks */
+body{line-break:strict}
+h1,h2,.card h3,.feats h3{word-break:keep-all;overflow-wrap:anywhere}
+@supports (word-break:auto-phrase){h1,h2,.card h3,.feats h3,.lede,.sub,.card p,.feats p{word-break:auto-phrase}}
+h1{font-size:clamp(40px,5.4vw,76px);line-height:1.18;letter-spacing:0;max-width:10em}
+h1 em,h2 em{font-style:normal}
+h2{font-size:clamp(30px,4vw,54px);line-height:1.25;letter-spacing:0;max-width:14em}
+.close h2{max-width:13em}
+.lede{line-height:1.8}
+.sub{line-height:1.8}
+.kick{letter-spacing:.08em}
+.tk-top{letter-spacing:.08em}
+.tk-name{font-size:24px;line-height:1.25;letter-spacing:0}
+.ticket::after{display:none}
+.tk-cd{position:relative}
+.tk-cd::before{content:"";position:absolute;left:-4px;right:-4px;top:-16px;border-top:1px dashed rgba(255,214,232,.25)}
+.tk-cd small{letter-spacing:.04em}
+.show h3{font-size:22px;line-height:1.3;letter-spacing:0}
+.show .when{letter-spacing:.04em}
+.feats p,.card p{line-height:1.75}
+.card h3{font-size:32px;line-height:1.25;letter-spacing:0;max-width:7.5em}
+.card.wide h3{max-width:9em}
+.card p{max-width:18em}
+.card.wide p{max-width:26em}
+@media (max-width:440px){.wm-sub{display:none}}
+.card .top span{letter-spacing:.06em}
+.card.da h3{letter-spacing:-.01em}
+.ring .lbl{letter-spacing:.04em}
+@media (max-width:560px){.card h3{font-size:28px}}
+</style>
+<script src="/assets/appstore-ct.js" data-page="apps-ja" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="hdr" id="hdr">
+  <nav class="nav shell" aria-label="メイン">
+    <a class="wm" href="/ja/"><i></i>Crisler Chee<span class="wm-sub"> · アプリ</span></a>
+    <div class="links">
+      <a href="/hanabi-finder/ja/">Hanabi Finder</a>
+      <a href="/train-nap/ja/">Train Nap</a>
+      <a href="/orati/ja/">ORATI</a>
+      <a href="/first-voice/ja/">First Voice</a>
+      <a href="/deadair/ja/">DeadAir</a>
+      <a class="cta" href="#apps">アプリ一覧</a>
+    </div>
+    <div class="lang-switch" role="group" aria-label="言語"><a href="/apps/" hreflang="en" lang="en">EN</a><a href="/apps/ja/" hreflang="ja" aria-current="page">日本語</a></div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <svg class="skyline" id="skyline" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="river" aria-hidden="true"></div>
+    <div class="shell hero-grid">
+      <div>
+        <a class="feat" href="/hanabi-finder/ja/"><img src="/apps/assets/hanabi-finder-icon.png" alt="" width="30" height="30"><span><b>Hanabi Finder</b> · 注目のアプリ · iPhone版は無料</span></a>
+        <h1 id="h1">日本中の<wbr>花火大会を、<wbr><em>ひとつの<wbr>地図に。</em></h1>
+        <p class="lede">北海道から沖縄まで、全国の花火大会の日程、打上数、来場者数、雨天時の対応、天気による中止リスク、そして終電までのカウントダウンをひとつのアプリで。5か国語に対応しています。</p>
+        <div class="acts">
+          <a class="btn store" href="https://apps.apple.com/jp/app/hanabi-finder-japan-fireworks/id6792519666"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.2zM14 5.3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>無料でダウンロード</a>
+          <a class="btn ghost" href="/hanabi-finder/ja/festivals/">花火大会ガイドを見る →</a>
+        </div>
+        <p class="hint" id="hint">✦ 夜空をクリックすると、花火が上がります</p>
+      </div>
+      <div class="stage">
+        <div class="phone p2"><img src="/apps/assets/hanabi-lockscreen.png" alt="Hanabi Finderのロック画面カウントダウン" width="414" height="900"></div>
+        <div class="phone p1"><img src="/apps/assets/hanabi-home.png" alt="Hanabi Finderの花火大会一覧" width="414" height="900"></div>
+        <a class="ticket" id="ticket" href="/hanabi-finder/ja/festivals/">
+          <div class="tk-top"><span>次の花火大会</span><span class="live"><i></i>最新データ</span></div>
+          <div class="tk-name" id="tkName">花火大会ガイド</div>
+          <div class="tk-ja" id="tkJa">&nbsp;</div>
+          <div class="tk-cd" aria-live="off"><div><b id="cdD">–</b><small>日</small></div><div><b id="cdH">–</b><small>時間</small></div><div><b id="cdM">–</b><small>分</small></div><div><b id="cdS">–</b><small>秒</small></div></div>
+          <div class="tk-meta"><span id="tkWhere">—</span><span>打上数 <b id="tkShells">—</b>発</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="up">
+    <div class="shell">
+      <div class="row-head rv">
+        <div><p class="kick">Hanabi Finderの大会データから</p><h2 id="up">次に夜空を彩る<wbr><em>花火大会。</em></h2></div>
+        <a href="/hanabi-finder/ja/festivals/">花火大会ガイド一覧 →</a>
+      </div>
+      <div class="rail rv" id="rail" tabindex="0" aria-label="これからの花火大会"></div>
+      <div class="feats rv">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M9 21l1-2M13 21l1-2"/></svg><h3>2週間前から<wbr>天気がわかる</h3><p>開催の14日前から会場の天気予報を表示。大会ごとの雨天時の対応と、延期・中止の最新状況も確認できます。</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><h3>どこで<wbr>見るか</h3><p>どの大会も観覧スポットは無料で見られます。プレミアムでは混雑の少ない穴場スポットと会場マップのオフライン保存が使えます。買い切りで、定期購入ではありません。</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l-2-2M15 21l2-2"/><circle cx="9" cy="14" r=".8" fill="currentColor"/><circle cx="15" cy="14" r=".8" fill="currentColor"/></svg><h3>終電で<wbr>帰れる</h3><p>全会場の最寄り駅と、終電までのカウントダウン。花火のあとはタクシー待ちの行列ではなく、駅のホームへ。</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><h3>5か国語に<wbr>対応</h3><p>日本語・英語・韓国語・簡体字中国語・繁体字中国語。地元の人にも、海外からの旅行者にも。アカウント登録は不要です。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="apps" aria-labelledby="studio" style="padding-top:40px">
+    <div class="shell">
+      <div class="rv"><p class="kick">ほかのアプリ</p><h2 id="studio">毎日に寄り添う、<wbr>あと<em>4つの<wbr>アプリ。</em></h2><p class="sub">どれも、ひとつの役割をていねいに。帰りの電車、これから話す発表、失いたくない家族の声、そして動画の余計な「間」のために。</p></div>
+      <div class="studio">
+        <a class="card train rv" href="/train-nap/ja/" data-tilt>
+          <div class="top"><img src="/apps/assets/train-nap-icon.png" alt="" width="56" height="56"><span>Train Nap · 乗り過ごし防止</span></div>
+          <h3>眠っても、<wbr>降りる駅は<wbr>逃さない。</h3>
+          <p>駅を選んだら、目を閉じるだけ。残りの距離をDynamic Islandに表示。まずは静かに通知し、反応がなければ大音量の予備アラームが鳴ります。</p>
+          <div class="island" aria-hidden="true"><div class="dot">🚃</div><div class="st">吉祥寺<small>中央線 · あと3駅</small></div><div class="km" id="km">4.8 km</div></div>
+          <div class="track" aria-hidden="true"><i id="trk" style="width:20%"></i><b id="trkb" style="left:20%"></b></div>
+          <img class="shot" src="/apps/assets/train-nap-wake.png" alt="Train Napの到着アラーム画面" loading="lazy" width="416" height="900">
+          <div class="go"><span>Train Napの詳細 →</span></div>
+        </a>
+        <a class="card orati rv" href="/orati/ja/" data-tilt>
+          <div class="top"><img src="/apps/assets/orati-icon.png" alt="" width="56" height="56"><span>ORATI · 発表リハーサルタイマー</span></div>
+          <h3>時間どおりに、<wbr>プライベートで<wbr>練習。</h3>
+          <p>台本を時間配分付きのセクションに分け、どこが長くなるかを確認。iPhone・iPad・Apple Watchに対応。</p>
+          <svg class="ring" viewBox="0 0 150 150" aria-hidden="true">
+            <circle cx="75" cy="75" r="62" stroke="rgba(255,255,255,.08)"/>
+            <g id="segs" transform="rotate(-90 75 75)"></g>
+            <text x="75" y="80" id="ringT">0:00</text><text x="75" y="98" class="lbl">リハーサル中</text>
+          </svg>
+          <img class="shot" src="/apps/assets/orati-report.png" alt="ORATIの練習レポート" loading="lazy" width="416" height="900">
+          <div class="go"><span>ORATIの詳細 →</span></div>
+        </a>
+        <a class="card fv wide rv" href="/first-voice/ja/" data-tilt>
+          <div class="top"><img src="/apps/assets/first-voice-icon.webp" alt="" width="56" height="56"><span>First Voice · 声の宝物</span></div>
+          <h3>初めての言葉を、<wbr>声のまま<wbr>残そう。</h3>
+          <p>レコード盤をタップするか、Apple Watchから録音。赤ちゃんの初めての言葉や、祖父母の思い出話を残せます。アルバム、声のタイムカプセル、家族だけのファミリーサークル、iCloud同期に対応。</p>
+          <div class="fvdeck" aria-hidden="true"><div class="disc"></div><div class="arm"></div></div>
+          <div class="fvwave" aria-hidden="true"><i style="animation-delay:-0.00s;height:30%"></i><i style="animation-delay:-0.11s;height:72%"></i><i style="animation-delay:-0.22s;height:98%"></i><i style="animation-delay:-0.33s;height:89%"></i><i style="animation-delay:-0.44s;height:52%"></i><i style="animation-delay:-0.55s;height:50%"></i><i style="animation-delay:-0.66s;height:72%"></i><i style="animation-delay:-0.77s;height:64%"></i><i style="animation-delay:-0.88s;height:43%"></i><i style="animation-delay:-0.99s;height:30%"></i><i style="animation-delay:-1.10s;height:37%"></i><i style="animation-delay:-1.21s;height:56%"></i><i style="animation-delay:-0.02s;height:64%"></i><i style="animation-delay:-0.13s;height:46%"></i><i style="animation-delay:-0.24s;height:52%"></i><i style="animation-delay:-0.35s;height:89%"></i><i style="animation-delay:-0.46s;height:98%"></i><i style="animation-delay:-0.57s;height:72%"></i><i style="animation-delay:-0.68s;height:32%"></i><i style="animation-delay:-0.79s;height:67%"></i><i style="animation-delay:-0.90s;height:73%"></i><i style="animation-delay:-1.01s;height:55%"></i></div>
+          <img class="shot" src="/apps/assets/first-voice-record.webp" alt="レコード盤が回るFirst Voiceの録音画面" loading="lazy" width="400" height="827">
+          <div class="go"><span>First Voiceの詳細 →</span></div>
+        </a>
+        <a class="card da wide rv" href="/deadair/ja/" data-tilt>
+          <div class="top"><img src="/apps/assets/deadair-icon.webp" alt="" width="56" height="56"><span>DeadAir · 無音カット · 近日公開</span></div>
+          <h3>動画の「間」を、<wbr>カット<em>。</em></h3>
+          <p>話している動画の間、息つぎ、「えー」「あのー」を、iPhone・iPad・Macの中で見つけてカット。ひとつずつ確認して書き出せます。アップロードは一切ありません。</p>
+          <div class="dawave" aria-hidden="true"><i style="height:93%"></i><i style="height:90%"></i><i style="height:88%"></i><i style="height:93%"></i><i style="height:90%"></i><i style="height:95%"></i><i style="height:89%"></i><b style="--w:5.50"></b><i style="height:88%"></i><i style="height:89%"></i><i style="height:94%"></i><i style="height:95%"></i><i style="height:90%"></i><i style="height:95%"></i><i style="height:84%"></i><b style="--w:4.30"></b><i style="height:94%"></i><i style="height:90%"></i><i style="height:93%"></i><i style="height:91%"></i><i style="height:91%"></i><b style="--w:2.82"></b><i style="height:91%"></i><i style="height:94%"></i><i style="height:91%"></i><i style="height:92%"></i><i style="height:93%"></i><i style="height:93%"></i><i style="height:82%"></i><b style="--w:4.34"></b><i style="height:95%"></i><i style="height:95%"></i><i style="height:93%"></i><i style="height:95%"></i><i style="height:94%"></i><i style="height:87%"></i><i style="height:44%"></i><b style="--w:2.58"></b><i style="height:92%"></i><i style="height:89%"></i><i style="height:92%"></i><i style="height:95%"></i><i style="height:91%"></i><i style="height:84%"></i></div>
+          <p class="dameta" aria-hidden="true">0:28 → 0:18 · 5か所カット</p>
+          <img class="shot" src="/apps/assets/deadair-editor.webp" alt="タイムライン上にカット箇所が表示されたDeadAirの編集画面" loading="lazy" width="600" height="1305">
+          <div class="go"><span>DeadAirの詳細 →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="cl">
+    <div class="shell rv">
+      <p class="kick" style="justify-content:center">東京で、ひとりで開発しています</p>
+      <h2 id="cl">大切な瞬間のための、<wbr><em>小さな<wbr>アプリたち。</em></h2>
+      <div class="icons">
+        <a href="/hanabi-finder/ja/"><img src="/apps/assets/hanabi-finder-icon.png" alt="" width="104" height="104">Hanabi Finder</a>
+        <a href="/train-nap/ja/"><img src="/apps/assets/train-nap-icon.png" alt="" width="84" height="84">Train Nap</a>
+        <a href="/orati/ja/"><img src="/apps/assets/orati-icon.png" alt="" width="84" height="84">ORATI</a>
+        <a href="/first-voice/ja/"><img src="/apps/assets/first-voice-icon.webp" alt="" width="84" height="84">First Voice</a>
+        <a href="/deadair/ja/"><img src="/apps/assets/deadair-icon.webp" alt="" width="84" height="84">DeadAir</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="shell"><span>Crisler Cheeのアプリ · 東京</span><span><a href="/ja/">ポートフォリオ</a><a href="mailto:jyuynimml@mozmail.com">お問い合わせ</a></span></div></footer>
+
+<script src="/hanabi-finder/assets/festivals-data.js"></script>
+<script src="/apps/assets/feed.js"></script>
+<script>
+const A = window.APPS;
+const hdr = document.getElementById("hdr");
+if (matchMedia("(hover: none)").matches) document.getElementById("hint").textContent = "✦ 夜空をタップすると、花火が上がります";
+addEventListener("scroll", () => hdr.classList.toggle("solid", scrollY > 40), { passive: true });
+
+/* ---------- Next show ticket + rail ---------- */
+const next = A.upcoming(10);
+const ev = next[0];
+if (ev) {
+  const t = document.getElementById("ticket");
+  t.href = A.guideUrl(ev);
+  document.getElementById("tkName").textContent = A.name(ev);
+  document.getElementById("tkJa").textContent = A.fmtDate(ev) + (ev.start ? " " + ev.start + " 開始" : "");
+  document.getElementById("tkWhere").textContent = A.pref(ev);
+  document.getElementById("tkShells").textContent = ev.shells ? ev.shells.toLocaleString("ja-JP") : "—";
+  const pad = (n) => String(n).padStart(2, "0");
+  const tick = () => {
+    const c = A.countdown(A.startMs(ev) - Date.now());
+    cdD.textContent = c.d; cdH.textContent = pad(c.h); cdM.textContent = pad(c.m); cdS.textContent = pad(c.s);
+  };
+  tick(); setInterval(tick, 1000);
+}
+const hues = ["#ff5b91", "#ffc46b", "#9b7bff", "#6fe3ff", "#ff8a5b"];
+document.getElementById("rail").innerHTML = next.map((e, i) => `
+  <a class="show" href="${A.guideUrl(e)}" style="--c:${hues[i % hues.length]}">
+    ${e.estimated ? '<span class="est">予想日程</span>' : ""}
+    <span class="when">${A.relDay(e)} · ${e.start || ""}</span>
+    <h3>${A.name(e)}</h3>
+    <span class="where">${A.pref(e)}</span>
+    <div class="stats"><span><b>${e.shells ? A.fmtK(e.shells) + "発" : "—"}</b>打上数</span><span><b>${e.crowd ? "約" + A.fmtK(e.crowd) + "人" : "—"}</b>来場者数</span></div>
+  </a>`).join("");
+
+/* ---------- Skyline silhouette ---------- */
+(function () {
+  const s = document.getElementById("skyline"); let x = 0, p = "M0 90 ";
+  let seed = 7; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  while (x < 1000) {
+    const w = 8 + r() * 26, h = 12 + Math.pow(r(), 2.2) * 70;
+    p += `L${x} ${90 - h} L${x + w} ${90 - h} `;
+    if (r() > .93) { p += `L${x + w / 2} ${90 - h - 18} `; }
+    x += w;
+  }
+  p += "L1000 90 Z";
+  s.setAttribute("viewBox", "0 0 1000 90");
+  s.innerHTML = `<path d="${p}" fill="#05030b"/>`;
+})();
+
+/* ---------- Fireworks ---------- */
+(function () {
+  const cv = document.getElementById("sky"), ctx = cv.getContext("2d");
+  let W, H, DPR, horizon, running = true, visible = true;
+  const parts = [], rockets = [];
+  const pal = [[255, 91, 145], [255, 196, 107], [155, 123, 255], [111, 227, 255], [255, 240, 220], [255, 138, 91]];
+  function size() {
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight; horizon = H * 0.82;
+    cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  size(); addEventListener("resize", size);
+  function launch(x, y) {
+    const tx = x ?? W * (0.35 + Math.random() * 0.6), ty = y ?? H * (0.12 + Math.random() * 0.3);
+    rockets.push({ x: tx + (Math.random() - .5) * 40, y: horizon, tx, ty, vy: -(horizon - ty) / 55, life: 55 });
+  }
+  function burst(x, y) {
+    const c = pal[(Math.random() * pal.length) | 0], c2 = pal[(Math.random() * pal.length) | 0];
+    const type = Math.random(); const n = type < .25 ? 90 : 140;
+    const willow = type > .78, ring = type > .6 && type <= .78;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * .05;
+      const sp = ring ? 3.4 : (willow ? 2.2 : 1 + Math.random() * 3.2);
+      parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * (ring ? .55 : 1), life: willow ? 140 + Math.random() * 40 : 70 + Math.random() * 40, max: 0,
+        c: willow ? [255, 196, 107] : (i % 3 ? c : c2), g: willow ? .028 : .045, drag: willow ? .975 : .965, sz: willow ? 1.3 : 1.8 });
+      parts[parts.length - 1].max = parts[parts.length - 1].life;
+    }
+    // core flash
+    parts.push({ x, y, vx: 0, vy: 0, life: 10, max: 10, c: [255, 235, 210], g: 0, drag: 1, sz: 12, flash: true });
+  }
+  cv.addEventListener("pointerdown", (e) => { const r = cv.getBoundingClientRect(); const y = e.clientY - r.top; launch(e.clientX - r.left, Math.min(y, horizon - 60)); });
+  function draw(p, y, a) {
+    ctx.fillStyle = `rgba(${p.c[0]},${p.c[1]},${p.c[2]},${a})`;
+    ctx.beginPath(); ctx.arc(p.x, y, p.sz, 0, 6.283); ctx.fill();
+  }
+  let t = 0;
+  function frame() {
+    if (!running || !visible) return;
+    t++;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    if (t % 70 === 0 || (t % 23 === 0 && Math.random() < .3)) launch();
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i]; r.y += r.vy; r.x += (r.tx - r.x) * .04; r.life--;
+      ctx.fillStyle = "rgba(255,220,180,.9)"; ctx.fillRect(r.x - 1, r.y, 2, 6);
+      if (r.life <= 0 || r.y <= r.ty) { burst(r.x, r.y); rockets.splice(i, 1); }
+    }
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i]; p.vx *= p.drag; p.vy = p.vy * p.drag + p.g; p.x += p.vx; p.y += p.vy; p.life--;
+      const k = p.life / p.max; const a = p.flash ? k * .5 : Math.min(1, k * 1.4) * (Math.random() > .08 ? 1 : .3);
+      if (p.y < horizon) draw(p, p.y, a);
+      const ry = horizon + (horizon - p.y) * .35 + Math.sin(t * .08 + p.x * .05) * 2;
+      if (ry < H && ry > horizon) draw(p, ry, a * .22);
+      if (p.life <= 0) parts.splice(i, 1);
+    }
+    requestAnimationFrame(frame);
+  }
+  if (A.reduced) {
+    // Static: a few frozen bursts
+    for (let i = 0; i < 3; i++) burst(W * (.45 + i * .18), H * (.2 + (i % 2) * .12));
+    ctx.globalCompositeOperation = "lighter";
+    for (let s = 0; s < 30; s++) parts.forEach((p) => { p.vx *= p.drag; p.vy = p.vy * p.drag + p.g; p.x += p.vx; p.y += p.vy; });
+    parts.forEach((p) => p.y < horizon && draw(p, p.y, .7));
+    return;
+  }
+  new IntersectionObserver(([en]) => { const v = en.isIntersecting; if (v && !visible) { visible = v; requestAnimationFrame(frame); } visible = v; }).observe(cv);
+  document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) requestAnimationFrame(frame); });
+  launch(); setTimeout(() => launch(), 400); setTimeout(() => launch(), 900);
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- ORATI ring demo ---------- */
+(function () {
+  const g = document.getElementById("segs"), T = document.getElementById("ringT");
+  const blocks = [0.18, 0.42, 0.28, 0.12], C = 2 * Math.PI * 62; let off = 0;
+  blocks.forEach((b, i) => {
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", 75); c.setAttribute("cy", 75); c.setAttribute("r", 62); c.setAttribute("class", "seg");
+    c.setAttribute("stroke", "rgba(255,255,255,.18)");
+    c.setAttribute("stroke-dasharray", `0 ${C}`); c.dataset.len = b * C - 6; c.dataset.off = off; off += b * C;
+    c.setAttribute("stroke-dashoffset", -c.dataset.off); g.appendChild(c);
+  });
+  const segs = [...g.children]; let p = 0;
+  function step() {
+    p = (p + .0028) % 1.15; const prog = Math.min(p, 1); let acc = 0;
+    segs.forEach((s, i) => {
+      const len = +s.dataset.len, start = acc / C; acc += blocks[i] * C;
+      const local = Math.max(0, Math.min(1, (prog - start) / blocks[i]));
+      s.setAttribute("stroke-dasharray", `${len * local} ${C}`);
+      s.setAttribute("stroke", i === 1 && local > .85 ? "#ff684a" : "#ffb199");
+    });
+    const secs = Math.round(prog * 300); T.textContent = Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0");
+    if (!A.reduced) requestAnimationFrame(step);
+  }
+  step();
+})();
+
+/* ---------- Train Nap demo ---------- */
+(function () {
+  const km = document.getElementById("km"), trk = document.getElementById("trk"), b = document.getElementById("trkb");
+  let d = 4.8;
+  function step() {
+    d -= .012; if (d < 0) d = 4.8;
+    km.textContent = d < 1 ? Math.round(d * 1000) + " m" : d.toFixed(1) + " km";
+    km.style.color = d < .8 ? "#ffc46b" : "#8fa2ff";
+    const pct = 100 - (d / 4.8) * 100; trk.style.width = pct + "%"; b.style.left = pct + "%";
+  }
+  if (A.reduced) { d = 1.2; step(); } else setInterval(step, 50);
+})();
+
+/* ---------- Card tilt ---------- */
+if (!A.reduced && matchMedia("(hover:hover)").matches) document.querySelectorAll("[data-tilt]").forEach((c) => {
+  c.addEventListener("pointermove", (e) => {
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = `perspective(1100px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+  });
+  c.addEventListener("pointerleave", () => (c.style.transform = ""));
+});
+</script>
+</body>
+</html>

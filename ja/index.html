@@ -11,6 +11,15 @@
 <link rel="alternate" hreflang="en" href="https://relsirc.github.io/">
 <link rel="alternate" hreflang="ja" href="https://relsirc.github.io/ja/">
 <link rel="alternate" hreflang="x-default" href="https://relsirc.github.io/">
+<script>/* Language: Japanese-first browsers get the /ja/ page; a click on the EN/日本語 switch (.lang-switch) is remembered in localStorage "lang" and wins over the browser. Same snippet on every EN/JA pair; targets come from the hreflang links. Crawlers are never redirected. */
+(function(){var d=document,K='lang',p=null,here=(d.documentElement.lang||'en').slice(0,2);
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch a[hreflang]');if(a)try{localStorage.setItem(K,a.getAttribute('hreflang').slice(0,2))}catch(_){}});
+try{p=localStorage.getItem(K)}catch(_){}
+if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent))return;
+var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase(),want=p||(b.slice(0,2)==='ja'?'ja':null);
+if(!want||want===here)return;
+var l=d.querySelector('link[rel="alternate"][hreflang="'+want+'"]');if(!l)return;
+var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)})();</script>
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -965,7 +974,7 @@ body{line-break:strict;word-break:auto-phrase}
         <li><a href="#showcase">制作サンプル</a></li>
         <li><a href="#outcomes">導入効果</a></li>
         <li><a href="#work">実績</a></li>
-        <li><a href="/apps/">アプリ</a></li>
+        <li><a href="/apps/ja/">アプリ</a></li>
         <li><a href="#contact">お問い合わせ</a></li>
         <li class="nav-cta-item"><a href="#contact" class="btn btn-primary">AI導入相談を予約</a></li>
       </ul>
@@ -1618,7 +1627,7 @@ body{line-break:strict;word-break:auto-phrase}
   <div class="wrap">
     <span class="footer-brand"><span class="brand-mark" aria-hidden="true"></span>Crisler Chee</span>
     <span>© 2026 · 日本で制作</span>
-    <a href="/apps/" class="text-link">iOSアプリ <span class="arrow" aria-hidden="true">→</span></a>
+    <a href="/apps/ja/" class="text-link">iOSアプリ <span class="arrow" aria-hidden="true">→</span></a>
     <div class="footer-social">
       <a href="https://github.com/relsirc" aria-label="GitHub" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.72-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>

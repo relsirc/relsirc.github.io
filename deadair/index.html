@@ -6,6 +6,18 @@
 <title>Remove Silence from Video on iPhone | DeadAir</title>
 <meta name="description" content="DeadAir cuts silent gaps, breaths and “um”s from talking videos on iPhone, iPad and Mac. Review every cut, add captions, export. Nothing is uploaded.">
 <link rel="canonical" href="https://relsirc.github.io/deadair/">
+<link rel="alternate" hreflang="en" href="https://relsirc.github.io/deadair/">
+<link rel="alternate" hreflang="ja" href="https://relsirc.github.io/deadair/ja/">
+<link rel="alternate" hreflang="x-default" href="https://relsirc.github.io/deadair/">
+<script>/* Language: Japanese-first browsers get the /ja/ page; a click on the EN/日本語 switch (.lang-switch) is remembered in localStorage "lang" and wins over the browser. Same snippet on every EN/JA pair; targets come from the hreflang links. Crawlers are never redirected. */
+(function(){var d=document,K='lang',p=null,here=(d.documentElement.lang||'en').slice(0,2);
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch a[hreflang]');if(a)try{localStorage.setItem(K,a.getAttribute('hreflang').slice(0,2))}catch(_){}});
+try{p=localStorage.getItem(K)}catch(_){}
+if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent))return;
+var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase(),want=p||(b.slice(0,2)==='ja'?'ja':null);
+if(!want||want===here)return;
+var l=d.querySelector('link[rel="alternate"][hreflang="'+want+'"]');if(!l)return;
+var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)})();</script>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Crisler Chee">
 <meta property="og:type" content="website"><meta property="og:site_name" content="DeadAir"><meta property="og:locale" content="en_US">
@@ -65,6 +77,12 @@ a{color:inherit}
 .nav nav a:hover{color:var(--ink)}
 .pill{font:500 12px var(--mono);letter-spacing:.08em;color:var(--ink2);border:1px solid var(--hl);border-radius:999px;padding:6px 12px}
 @media (max-width:759px){.pill{display:none}}
+.lang-switch{display:inline-flex;align-items:center;flex:none;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--hl);background:rgba(28,28,31,.72)}
+.lang-switch a{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;font:600 12.5px/1 var(--sans);color:var(--ink2);text-decoration:none;white-space:nowrap}
+.lang-switch a:hover{color:var(--ink)}
+.lang-switch a[aria-current]{background:var(--ink);color:var(--g)}
+/* narrow phones: Support/Privacy stay in the hero and footer; the header keeps the wordmark and the language switch */
+@media (max-width:479px){.nav nav{display:none}.lang-switch{margin-left:auto}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:96px 0 48px}
@@ -159,8 +177,8 @@ h2{font-size:clamp(38px,5.4vw,76px)}
 .beat:nth-of-type(even) .beat-art{order:-1}
 .beat p{color:var(--ink2);max-width:46ch}
 .beat ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
-.beat li{display:flex;gap:12px;align-items:baseline;color:var(--ink2);font-size:15.5px}
-.beat li::before{content:"";flex:0 0 14px;height:2px;background:var(--or);transform:translateY(-4px)}
+.beat li{position:relative;padding-left:26px;color:var(--ink2);font-size:15.5px}
+.beat li::before{content:"";position:absolute;left:0;top:.75em;width:14px;height:2px;background:var(--or)}
 .beat-art{display:grid;place-items:center}
 .phone{width:min(290px,70vw);aspect-ratio:600/1304;padding:9px;border-radius:44px;background:var(--ctl);box-shadow:0 0 0 1px var(--hl),0 50px 90px -40px rgba(0,0,0,.9),0 0 80px -30px rgba(255,90,54,.25)}
 .phone img{width:100%;height:100%;object-fit:cover;border-radius:36px}
@@ -228,7 +246,7 @@ footer{border-top:1px solid var(--hl);padding:34px 0 calc(34px + env(safe-area-i
   .how{padding-top:80px}
   .how-grid{grid-template-columns:1fr}
   .beat{padding:72px 0}
-  .beat-in{grid-template-columns:1fr;gap:36px}
+  .beat-in{grid-template-columns:minmax(0,1fr);gap:36px}
   .beat:nth-of-type(even) .beat-art{order:0}
   .final{padding:100px 0 90px}
   .foot nav{margin-left:0}
@@ -247,6 +265,7 @@ footer{border-top:1px solid var(--hl);padding:34px 0 calc(34px + env(safe-area-i
     <a class="wm" href="/deadair/" aria-label="DeadAir home"><i></i>DEADAIR</a>
     <nav aria-label="Primary"><a href="/deadair/support/">Support</a><a href="/deadair/privacy/">Privacy</a></nav>
     <span class="pill">Coming soon</span>
+    <div class="lang-switch" role="group" aria-label="Language"><a href="/deadair/" hreflang="en" aria-current="page">EN</a><a href="/deadair/ja/" hreflang="ja" lang="ja">日本語</a></div>
   </div>
 </header>
 

@@ -37,6 +37,7 @@ A small classic script, already in the repo, that rewrites every App Store app l
 | Hanabi festival guides | `guide-<lang>` (`guide-en`, `guide-ja`, `guide-ko`, `guide-zh-hans`, `guide-zh-hant`), set in `head()` of `scripts/build_hanabi_pages.py` |
 | `ja/index.html` (Japanese homepage) | `home-ja` |
 | `apps/index.html` (apps hub) | `apps` |
+| Japanese app pages `<page>/ja/index.html` | EN slug + `-ja` (`apps-ja`, `orati-ja`, `trainnap-ja`, `hanabi-ja`, `first-voice-ja`) |
 
 For a new page, pick a short lowercase slug. Keep `page + "-" + source` within 40 characters; the script truncates anything longer.
 

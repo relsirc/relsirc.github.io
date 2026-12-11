@@ -6,6 +6,18 @@
 <title>Train Nap — Transit Alarm That Wakes You Before Your Stop</title>
 <meta name="description" content="GPS transit alarm for iPhone that wakes you before your stop: Dynamic Island distance, a quiet-first alert, a loud AlarmKit backup and an underground timer.">
 <link rel="canonical" href="https://relsirc.github.io/train-nap/">
+<link rel="alternate" hreflang="en" href="https://relsirc.github.io/train-nap/">
+<link rel="alternate" hreflang="ja" href="https://relsirc.github.io/train-nap/ja/">
+<link rel="alternate" hreflang="x-default" href="https://relsirc.github.io/train-nap/">
+<script>/* Language: Japanese-first browsers get the /ja/ page; a click on the EN/日本語 switch (.lang-switch) is remembered in localStorage "lang" and wins over the browser. Same snippet on every EN/JA pair; targets come from the hreflang links. Crawlers are never redirected. */
+(function(){var d=document,K='lang',p=null,here=(d.documentElement.lang||'en').slice(0,2);
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch a[hreflang]');if(a)try{localStorage.setItem(K,a.getAttribute('hreflang').slice(0,2))}catch(_){}});
+try{p=localStorage.getItem(K)}catch(_){}
+if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent))return;
+var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase(),want=p||(b.slice(0,2)==='ja'?'ja':null);
+if(!want||want===here)return;
+var l=d.querySelector('link[rel="alternate"][hreflang="'+want+'"]');if(!l)return;
+var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)})();</script>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Crisler Chee">
 <meta name="apple-itunes-app" content="app-id=6804350906">
@@ -294,6 +306,12 @@ html.immersive .cta-inner{grid-template-columns:1fr}
 .footer-links a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 0}
 .footer-links a:hover{color:var(--ink)}
 .proto{font-size:12px;color:var(--dim);width:100%;margin:12px 0 0}
+/* EN / 日本語 language switch (inside .nav-links: inline on desktop, in the menu on phones) */
+.lang-switch{display:inline-flex;align-items:center;flex:none;gap:2px;padding:3px;margin-left:8px;border-radius:999px;border:1px solid var(--line2);background:rgba(8,13,32,.5)}
+.nav-links .lang-switch a{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;font:500 12.5px/1 var(--sans);color:var(--muted);white-space:nowrap}
+.nav-links .lang-switch a:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+.nav-links .lang-switch a[aria-current]{background:var(--ink);color:#0a1024}
+@media (max-width:900px){.nav-links .lang-switch{align-self:flex-start;margin:8px 6px 4px}.nav-links .lang-switch a{height:36px;padding:0 16px;font-size:14px}html.no-js .nav-links .lang-switch{margin:0 0 0 auto}}
 </style>
 <script src="/assets/appstore-ct.js" data-page="trainnap" defer></script>
 </head>
@@ -312,6 +330,7 @@ html.immersive .cta-inner{grid-template-columns:1fr}
       <a href="/train-nap/support/">Support</a>
       <a href="/train-nap/privacy/">Privacy</a>
       <a href="/apps/">All apps</a>
+      <div class="lang-switch" role="group" aria-label="Language"><a href="/train-nap/" hreflang="en" aria-current="page">EN</a><a href="/train-nap/ja/" hreflang="ja" lang="ja">日本語</a></div>
     </div>
     <a class="btn btn-primary" href="https://apps.apple.com/us/app/trainnap-transit-alarm/id6804350906">App Store<span class="long">&nbsp;↗</span></a>
   </nav>
@@ -704,7 +723,7 @@ html.immersive .cta-inner{grid-template-columns:1fr}
   if(!d.classList.contains('gl'))return;
   function go(){
     window.__arm&&window.__arm(15000);
-    var s=document.createElement('script');s.type='module';s.src='/train-nap/stage.js';
+    var s=document.createElement('script');s.type='module';s.src='/train-nap/stage.js?v=2';
     s.onerror=function(){window.__tnFail&&window.__tnFail();};
     document.body.appendChild(s);
   }
