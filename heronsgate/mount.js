@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { SPINE, ROOT, LEGS } from './drake-bones.js';
 import { fetchPack } from './pack.js';
 import { groundY, clearance, clamp, mix, WATER } from './world.js';
+import { atSea, isleTop } from './plan.js';
 const { sin, cos, PI, max, min, abs, hypot, exp, atan2, sqrt, acos, floor, sign } = Math;
 const V = THREE.Vector3, turn = (a, b) => ((a - b + 9 * PI) % (2 * PI)) - PI, ease = (dt, k) => 1 - exp(-dt * k), N = SPINE.length - 1, PIV = 1.75;
 
@@ -122,8 +123,8 @@ function scan(renderer, scene) {
   const px = new Uint16Array(W * H * 4); renderer.readRenderTargetPixels(rt, 0, 0, W, H, px); scene.overrideMaterial = null; scene.fog = fog; renderer.setRenderTarget(t); renderer.setClearColor(cc, ca); renderer.shadowMap.autoUpdate = sh; off.forEach((o) => (o.visible = true)); rt.dispose(); m.dispose();
   const raw = new Float32Array(W * H); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = ((H - 1 - j) * W + i) * 4; raw[j * W + i] = px[k + 3] ? max(WATER, THREE.DataUtils.fromHalfFloat(px[k])) : WATER; }
   const grow = (src, r) => { const a = new Float32Array(W * H), b = new Float32Array(W * H); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { let v = -99; for (let q = max(0, i - r); q <= min(W - 1, i + r); q++) v = max(v, src[j * W + q]); a[j * W + i] = v; } for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { let v = -99; for (let q = max(0, j - r); q <= min(H - 1, j + r); q++) v = max(v, a[q * W + i]); b[j * W + i] = v; } return b; };
-  const get = (f) => (x, z) => { const i = floor(x - X0), j = floor(z - Z0); return i < 0 || j < 0 || i >= W || j >= H ? 30 : f[j * W + i]; };
-  return { raw: get(raw), tight: get(grow(raw, 1)), wide: get(grow(raw, 4)) };
+  const get = (f, r) => (x, z) => { if (x < X0 && atSea(x - 5, z)) return isleTop(x, z, r); const i = floor(x - X0), j = floor(z - Z0); return i < 0 || j < 0 || i >= W || j >= H ? 30 : f[j * W + i]; };
+  return { raw: get(raw, 0), tight: get(grow(raw, 1), 1), wide: get(grow(raw, 4), 4) };
 }
 
 /* ---------- the drake ---------- */
@@ -192,11 +193,11 @@ export function makeDrake(scene, renderer, geo, { mirror, sound, rider, ride, so
   }
   // flown by hand: turn and throttle from the stick, height from the view and the climb keys
   function fly(dt, c) {
-    const spd = c.z > 0 ? (c.run ? 30 : 18) * c.z : c.z * 5, was = st.sp; st.sp = mix(st.sp, spd, ease(dt, spd > st.sp ? 0.9 : 1.3)); st.push = clamp((spd - was) / 14); face(c.yaw + PI, dt, 3.4);
+    st.gale = max(0, (st.gale || 0) - dt); const spd = st.gale > 0 ? max(st.sp * 0.97, 20) : c.z > 0 ? (c.run ? (st.kin ? 36 : 30) : 18) * c.z : c.z * 5, was = st.sp; st.sp = mix(st.sp, spd, ease(dt, spd > st.sp ? 0.9 : 1.3)); st.push = clamp((spd - was) / 14); face(c.yaw + PI, dt, 3.4);
     const slope = clamp(c.pitch + 0.1, -0.85, 0.7), want = max(0, st.sp) * sin(slope) * (abs(slope) < 0.06 ? 0 : 1) + (c.up ? 9 : 0) - (c.down ? 9 : 0); let vy = want;
     const fx = sin(st.h), fz = cos(st.h); let top = -99; if (st.sp > 2) for (let k = 1; k <= 5; k++) top = max(top, field.wide(st.p.x + fx * k * st.sp * 0.22, st.p.z + fz * k * st.sp * 0.22)); if (top + 2 > st.p.y) vy = max(vy, min(20, (top + 2.5 - st.p.y) * 2.4)); // lifts itself over roofs
     if (st.p.y > 118) vy = min(vy, (124 - st.p.y) * 0.6); st.v.y = mix(st.v.y, vy, ease(dt, 3));
-    const n = max(1, Math.ceil((abs(st.sp) * dt) / 0.5)); for (let i = 0; i < n; i++) { const q = (st.sp * dt) / n, x = clamp(st.p.x + fx * q, -176, 116), z = clamp(st.p.z + fz * q, -476, 56), ok = (a, b) => field.tight(a, b) <= st.p.y + 0.35; if (ok(x, z)) { st.p.x = x; st.p.z = z; } else if (ok(x, st.p.z)) st.p.x = x; else if (ok(st.p.x, z)) st.p.z = z; else st.sp *= 0.6; }
+    const n = max(1, Math.ceil((abs(st.sp) * dt) / 0.5)); for (let i = 0; i < n; i++) { const q = (st.sp * dt) / n, west = st.p.z > -208, x = clamp(st.p.x + fx * q, west ? -430 : -176, 116), z = clamp(st.p.z + fz * q, x < -176 ? -207 : -476, 56), ok = (a, b) => field.tight(a, b) <= st.p.y + 0.35; if (ok(x, z)) { st.p.x = x; st.p.z = z; } else if (ok(x, st.p.z)) st.p.x = x; else if (ok(st.p.x, z)) st.p.z = z; else st.sp *= 0.6; }
     st.p.y += st.v.y * dt; const room = clearance(st.p.x, st.p.z) < -1.5, flo = room && field.raw(st.p.x, st.p.z) < groundY(st.p.x, st.p.z) + 1.3 ? groundY(st.p.x, st.p.z) : max(field.tight(st.p.x, st.p.z) + 0.5, WATER + 1.6);
     if (st.p.y <= flo) { st.p.y = flo; st.v.y = max(0, st.v.y); if (room && flo === groundY(st.p.x, st.p.z) && !c.up && st.sp < 14) stand(); else if (c.down && !c.up) { const n2 = nearest(st.p.x, st.p.z, 0, 16); if (n2) { st.goal = n2; st.mode = 'pilot'; } } /* somebody in the way: step across to clear ground */ }
   }
@@ -213,7 +214,7 @@ export function makeDrake(scene, renderer, geo, { mirror, sound, rider, ride, so
     // where the breath leaves her jaws, and which way
     mouth(p, dir) { head.updateWorldMatrix(true, false); head.localToWorld(p.set(0, -0.07, 0.8)); dir.set(0, -0.1, 1).transformDirection(head.matrixWorld); return p; },
     off() { st.riding = false; st.mode = 'wait'; rein.forEach((r) => (r.visible = false)); return [st.p.x + cos(st.h) * 2.1, st.p.z - sin(st.h) * 2.1]; },
-    dash() { if (st.mode !== 'fly' || st.spin > 0 || (st.rest || 0) > 0) return false; st.spin = 1; st.side = st.hv < 0 ? -1 : 1; st.rest = 2.2; st.sp = max(st.sp, 10) + 22; sound.whoosh?.(1.3); sound.whoosh?.(1); return true; },
+    dash() { if (st.mode !== 'fly' || st.spin > 0 || (st.rest || 0) > 0) return false; st.spin = 1; st.side = st.hv < 0 ? -1 : 1; st.rest = st.kin ? 1.2 : 2.2; st.sp = max(st.sp, 10) + 22; sound.whoosh?.(1.3); sound.whoosh?.(1); return true; },
     send() { if (st.mode === 'away') return; st.leaving = true; st.mode = 'pilot'; st.air = max(st.air, 0.3); const a = st.h + 0.4; st.goal = { x: st.p.x + sin(a) * 90, z: st.p.z + cos(a) * 90, y: 60 }; },
     up() { if (st.mode !== 'ground') return false; if (field.raw(st.p.x, st.p.z) > st.p.y + 2.5) return 'roof'; st.mode = 'fly'; st.v.y = 8; st.land = 0; sound.whoosh?.(1); return true; },
     // c: { x, z, run, up, down, yaw, pitch }, P: the walker, walk(p, dx, dz): ground collision

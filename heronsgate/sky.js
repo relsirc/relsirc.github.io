@@ -17,7 +17,7 @@ export function blend(from, to, t) {
 }
 export const snapshot = () => { const o = {}; for (const k in now) o[k] = now[k].clone ? now[k].clone() : now[k]; return o; };
 
-export const U = { uT: { value: 0 }, uSun: { value: now.dir }, uHor: { value: now.hor }, uZen: { value: now.zen }, uGlow: { value: now.glow }, uCloud: { value: now.cloud }, uStar: { value: 0 }, uDeep: { value: now.deep }, uSunC: { value: now.sun }, uFog: { value: now.fog }, uDens: { value: 0 }, uPow: { value: 1 }, uCA: { value: null }, uCB: { value: null }, uCM: { value: 0 }, uShore: { value: null }, uBoat: { value: Array.from({ length: 4 }, () => new THREE.Vector4(999, 999, 0, 1)) } };
+export const U = { uT: { value: 0 }, uSun: { value: now.dir }, uHor: { value: now.hor }, uZen: { value: now.zen }, uGlow: { value: now.glow }, uCloud: { value: now.cloud }, uStar: { value: 0 }, uDeep: { value: now.deep }, uSunC: { value: now.sun }, uFog: { value: now.fog }, uDens: { value: 0 }, uPow: { value: 1 }, uCA: { value: null }, uCB: { value: null }, uCM: { value: 0 }, uShore: { value: null }, uHoles: { value: 0 }, uHole: { value: Array.from({ length: 13 }, () => new THREE.Vector3(0, 0, 0)) }, uBoat: { value: Array.from({ length: 4 }, () => new THREE.Vector4(999, 999, 0, 1)) } };
 const NOISE = `
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
@@ -78,7 +78,9 @@ export function makeWater(mobile) {
     vec2 slope(vec2 p,float fade){float e=.14;vec2 g=vec2(0.);vec2 q=p*.42+uT*vec2(.22,.34);float a=vn(q);g+=vec2(vn(q+vec2(e,0.))-a,vn(q+vec2(0.,e))-a)*.9;
       q=p*.13-uT*vec2(.1,-.13);a=vn(q);g+=vec2(vn(q+vec2(e,0.))-a,vn(q+vec2(0.,e))-a)*.9;
       q=mat2(.8,.6,-.6,.8)*p*1.5+uT*vec2(-.5,.6);a=vn(q);g+=fade*vec2(vn(q+vec2(e,0.))-a,vn(q+vec2(0.,e))-a)*.6;return g;}
-    void main(){vec3 v=cameraPosition-vW;float dist=length(v);v/=dist;float fade=exp(-dist*.016);vec2 g=slope(vW.xz,fade)*mix(.35,1.,exp(-dist*.006));
+    uniform vec3 uHole[13];uniform float uHoles; /* circles held open in the sea: see lowtown.js */
+    void main(){float hd=99.;if(uHoles>.5){for(int i=0;i<13;i++){vec3 h=uHole[i];if(h.z>0.)hd=min(hd,length(vW.xz-h.xy)-h.z);}hd+=.2*sin(vW.x*1.1+uT*1.3)*sin(vW.z*.9-uT*1.1)+.09*sin(vW.x*3.1-uT*2.1+vW.z*2.3);if(hd<0.)discard;}
+     vec3 v=cameraPosition-vW;float dist=length(v);v/=dist;float fade=exp(-dist*.016);vec2 g=slope(vW.xz,fade)*mix(.35,1.,exp(-dist*.006));
      vec3 n=normalize(vec3(-g.x*1.6,1.,-g.y*1.6)),r=reflect(-v,n);r.y=abs(r.y);
      float fr=.03+.97*pow(1.-max(dot(n,v),0.),5.);fr=clamp(fr*1.15+.05,0.,.94);
      vec3 sk=skyBase(r);
@@ -94,7 +96,7 @@ export function makeWater(mobile) {
        float f=smoothstep(.75+n1*.55,.05,sd)*(.55+.45*lace);float ph=sd*2.1+uT*.9+n1*4.;f+=smoothstep(.55,1.,sin(ph))*smoothstep(4.2,.5,sd)*lace*.6;
        float wk=sm.g*inn;f+=wk*smoothstep(.42,.72,vn(vec2(p.x*.55+uT*1.15,p.y*1.5)+n1)*.65+n3*.35)*.85;
        for(int i=0;i<4;i++){vec2 q=p-uBoat[i].xy,dr=uBoat[i].zw;float al=-dot(q,dr),ac=abs(q.x*dr.y-q.y*dr.x);if(abs(al)<34.&&ac<16.){float hull=length(vec2(ac/1.75,al/4.7));f+=smoothstep(1.3,1.,hull)*step(.8,hull)*(.5+.5*lace)*.9;float b=al-1.;if(b>0.){float fd=exp(-b*.085);f+=fd*(smoothstep(.5,.0,abs(ac-1.2-b*.3)-.1-b*.02)*.75+smoothstep(1.3,.2,ac)*.45)*lace;}}}
-       f*=exp(-dist*.0075);c=mix(c,(mix(uHor,vec3(1.),.45)*.72+uSunC*.1*uPow)*(.2+.8*clamp(uPow,0.,1.)),clamp(f,0.,.92)); }
+       f+=smoothstep(.75+n1*.5,.0,hd)*(.2+.7*lace);f*=exp(-dist*.0075);c=mix(c,(mix(uHor,vec3(1.),.45)*.72+uSunC*.1*uPow)*(.2+.8*clamp(uPow,0.,1.)),clamp(f,0.,.92)); }
      float f=1.-exp(-uDens*uDens*dist*dist*1.2);c=mix(c,uFog,f);c=mix(c,uHor,smoothstep(330.,690.,dist));
      gl_FragColor=vec4(c,1.);
      #include <tonemapping_fragment>

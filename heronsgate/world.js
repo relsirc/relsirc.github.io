@@ -5,9 +5,10 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { makeTextures, weather } from './textures.js';
 import { houseBuilder, chimneys } from './houses.js';
+const houseChimneys = chimneys;
 import { dresser } from './props.js';
 import { leafTexture, treeKinds } from './trees.js';
-import { city } from './plan.js';
+import { city, ISLES, atSea, isleTop } from './plan.js';
 import { buildCity, plot, inPlot } from './city.js';
 
 const { sin, cos, PI, max, min, abs, hypot, sqrt, floor, atan2 } = Math;
@@ -61,7 +62,8 @@ const spine = (x, z) => {
   d = min(d, box(x, z, -76, 76, -232.2, -223.8), disc(x, z, WEST), disc(x, z, EAST));
   return min(d, box(x, z, -7, 7, -284, -246), disc(x, z, TERRACE, 25));
 };
-const region = (x, z) => min(spine(x, z), city(x, z).d);
+const isle = (x, z) => { let b = null, d = 1e3; for (const s of ISLES) { const q = hypot(x - s.x, z - s.z) - s.r + 0.6; if (q < d) { d = q; b = s; } } return [d, b]; };
+const region = (x, z) => (atSea(x, z) ? isle(x, z)[0] : min(spine(x, z), city(x, z).d));
 const blocked = (x, z, r) => {
   let d = region(x, z) + r;
   for (const s of solids) { const q = r + s.r - hypot(x - s.x, z - s.z); if (q > d) d = q; }
@@ -81,6 +83,7 @@ export function settle(p, r = 0.45) {
 }
 // Is a camera at this spot inside something tall?
 export function camBlocked(x, y, z) {
+  if (atSea(x, z)) return y < isleTop(x, z) + 0.3;
   if (x > -104.2 && x < -98.8 && z > -289 && z < -281 && y < -1) return true; // the little roof over the old ferry
   if (y < groundY(x, z) + 0.3) return true;
   for (const s of solids) if (s.tall && hypot(x - s.x, z - s.z) < s.r + 0.2) return true;
@@ -90,6 +93,7 @@ export function camBlocked(x, y, z) {
   return false;
 }
 export function groundY(x, z) {
+  if (atSea(x, z)) return isle(x, z)[1].y;
   if (z > 0) return 0;
   if (z > -LEN) return bridgeY(z);
   const c = city(x, z); if (c.d < 60 && c.d <= spine(x, z)) return c.y;
@@ -113,7 +117,7 @@ export function terrain(x, z) {
   if (z < -228) { const q = city(x, z, true); if (q.d < 9) c = mix(q.y - 0.45, c, ss(0.8, 9, q.d)); } // the hill is cut and filled for its streets
   if (x < -89.8 && z < -271 && z > -301) c = min(c, -8.6); // the retaining wall over the quay stands clear of the cliff
   if (hypot(x - TERRACE.x, z - TERRACE.z) < 29) c = min(c, 8.6);
-  return max(s, c);
+  return max(s, c) - 4.6 * ss(-124, -131, x) * ss(-226, -238, z) * ss(-352, -340, z); // the seabed drops away where the Low Town went down
 }
 
 /* ---------------- small drawn textures (signs, dial, glass) ---------------- */
@@ -438,7 +442,7 @@ export function buildWorld(scene, { mobile = false } = {}) {
   }
   scatter(scene, mobile, mats, leafT);
   scene.add(makeFlags(flags));
-  return { mats, lamps, fires, lantern, groups, pegs, chimneys, town };
+  return { mats, lamps, fires, lantern, groups, pegs, chimneys, town, Kit, frame, strip, house: (...a) => { const n = houseChimneys.length; build(...a); houseChimneys.length = n; } }; // houses built later have nobody in to light a fire
 }
 
 /* ---------------- plants ---------------- */

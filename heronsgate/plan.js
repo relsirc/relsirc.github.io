@@ -85,3 +85,20 @@ export const PLACES = [
   { id: 'mason', x: 47, z: -356, r: 13, name: 'The Unfinished Arch', title: 'left by Pell Harrow', text: 'Each apprentice lays one stone and may not add a second. It should close in about sixty years.' },
   { id: 'mill', x: 62, z: -292, r: 14, name: 'Honey Mill', title: 'left by Wenna Brake', text: 'The mill stops its sails on the two warmest days of June, so the swarms can cross the hill.' },
 ];
+
+/* ---------- the Stacks: sea pillars west of the bridge, reached only on the wing ----------
+   b: where the beacon stands, from the middle. The open side is for landing. */
+export const ISLES = [
+  { x: -212, z: -74, r: 10, y: 20, b: [-4.6, 1.6], name: 'Herring Stack', title: 'the first beacon', text: 'The fishing boats steered by this one. There was never a stair. The keepers came by drake.' },
+  { x: -256, z: -126, r: 11, y: 36, b: [-4.4, -3.4], name: 'The Anvil', title: 'the storm beacon', text: 'Lit only in bad weather. The bowl is cracked from being used so often.' },
+  { x: -270, z: -22, r: 9.5, y: 29, b: [-3.6, 3.4], name: 'Gannet Stack', title: 'the south beacon', text: 'Somebody scratched a tally of ships on the plinth. It stops at four hundred and one.' },
+  { x: -318, z: -92, r: 12, y: 52, b: [-5.6, -1], name: 'High Candle', title: 'the long beacon', text: 'On a clear night they could see this from three harbours away.' },
+  { x: -344, z: 6, r: 10, y: 25, b: [-4.2, 2.2], name: 'Low Candle', title: 'the last beacon', text: 'The furthest out. Whoever lit it had to wait for morning to fly home.' },
+  { x: -382, z: -62, r: 14, y: 66, b: null, name: 'The Old Nest', title: 'driftwood and eggshell', text: 'Drakes were hatched here, back when the city kept its beacons with them. Skerry was the last.' },
+];
+export const atSea = (x, z) => x < -184 && z > -215;
+// Height of whatever stands at a point out there, widened by g metres.
+export function isleTop(x, z, g = 0) {
+  for (const s of ISLES) { const d = hypot(x - s.x, z - s.z) - g; if (d > s.r * 1.5) continue; if (s.b && hypot(x - s.x - s.b[0], z - s.z - s.b[1]) < 2.3 + g) return s.y + 5; return d < s.r + 0.5 ? s.y : -9 + (s.y + 9) * (1 - (d - s.r) / (s.r * 0.5)) ** 1.6; }
+  return -9;
+}

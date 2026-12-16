@@ -10,6 +10,8 @@ const X0 = -152, Z0 = -462, W = 264, H = 506, S = 3; // metres covered, pixels p
 const INK = '#4a2f26', WASH = '#8fb5ab', LAND = '#e9d3a4', WAY = '#fbf1d8', ROOFS = ['#b96a52', '#c98a5c', '#7fa795', '#a9564c'];
 const make = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 
+export const disc = (c, x, z, r) => { c.beginPath(); c.arc(x, z, r, 0, 7); }, pip = (c, x, z, on, u, T, next) => { if (on) { const g = c.createRadialGradient(x, z, 0, x, z, 24 * u); g.addColorStop(0, 'rgba(255,190,80,.95)'); g.addColorStop(1, 'rgba(255,150,40,0)'); c.fillStyle = g; disc(c, x, z, 24 * u); c.fill(); } disc(c, x, z, 8 * u); c.fillStyle = on ? '#ffd27a' : '#1b2f33'; c.fill(); c.lineWidth = 3.4 * u; c.strokeStyle = on ? '#8a3c12' : '#f3dca6'; c.stroke(); if (next) { disc(c, x, z, (13 + 4 * Math.sin(T * 4)) * u); c.lineWidth = 2.6 * u; c.strokeStyle = '#ffb04a'; c.stroke(); } };
+
 export function makeChart() {
   const ink = make(W * S, H * S), g = ink.getContext('2d');
   { // sea and land, sampled from the real terrain
@@ -50,6 +52,9 @@ export function makeChart() {
     walk(x, z) { if (last && hypot(x - last[0], z - last[1]) < 4) return; last = [x, z]; dab(x, z, 25); },
     find(p) { if (found.has(p.id)) return false; found.add(p.id); dab(p.x, p.z, 40); return true; },
     all() { for (const p of PLACES) found.add(p.id); mk.fillStyle = '#000'; mk.fillRect(0, 0, mask.width, mask.height); dirty = true; },
+    // places the city chart does not reach draw their own plan, in metres:
+    // { m: metres from middle to rim, sea: ground colour, box: [x0, z0, x1, z1], draw(c, u) } where u is one screen pixel in metres
+    local(cv, x, z, yaw, plan, big) { const w = cv.width, h = cv.height, c = cv.getContext('2d'), [x0, z0, x1, z1] = plan.box, k = big ? min(w / (x1 - x0), h / (z1 - z0)) : w / (plan.m * 2); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = plan.sea; c.fillRect(0, 0, w, h); c.save(); c.translate(w / 2, h / 2); if (!big) c.rotate(yaw); c.scale(k, k); if (big) c.translate(-(x0 + x1) / 2, -(z0 + z1) / 2); else c.translate(-x, -z); c.lineJoin = c.lineCap = 'round'; plan.draw(c, (big ? 1.15 : 1.7) / k, big); c.restore(); c.save(); if (big) { c.translate(w / 2 + (x - (x0 + x1) / 2) * k, h / 2 + (z - (z0 + z1) / 2) * k); c.rotate(-yaw); } else c.translate(w / 2, h / 2); arrow(c, big ? w * 0.022 : w * 0.06); c.restore(); },
     small(cv, x, z, yaw) { refresh(); const n = cv.width, c = cv.getContext('2d'), m = 104, k = n / (m * S); c.setTransform(1, 0, 0, 1, 0, 0); c.save(); c.translate(n / 2, n / 2); c.rotate(yaw); c.scale(k, k); c.translate(-(x - X0) * S, -(z - Z0) * S); c.fillStyle = '#efdcb2'; c.fillRect((x - X0 - m) * S, (z - Z0 - m) * S, m * 2 * S, m * 2 * S); c.drawImage(seen, 0, 0); c.restore(); c.save(); c.translate(n / 2, n / 2); arrow(c, n * 0.06); c.restore(); },
     big(cv, x, z, yaw, hot) {
       refresh(); const c = cv.getContext('2d'), w = cv.width, h = cv.height, k = w / W; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(paper, 0, 0, w, h); c.drawImage(seen, 0, 0, w, h);

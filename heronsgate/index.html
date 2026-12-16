@@ -13,7 +13,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Marcellus&display=swap">
 <script>window.__fail=function(){document.documentElement.classList.add('failed')};try{if(!document.createElement('canvas').getContext('webgl2'))__fail()}catch(e){__fail()}</script>
 <link rel="preload" href="statues.pack?v=1" as="fetch" crossorigin><link rel="preload" href="people.pack?v=1" as="fetch" crossorigin><link rel="preload" href="knight.pack?v=1" as="fetch" crossorigin>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>/* one version for every module: bump V on each release, or browsers may mix old files with new */
+{const V='35',T='https://cdn.jsdelivr.net/npm/three@0.170.0/',m={three:T+'build/three.module.min.js','three/addons/':T+'examples/jsm/'};for(const f of 'air armour chart city cutscene drake-bones fight fire ghost houses life light lowtown main mount pack people plan props raid sky stacks textures tiger-bones trees undercroft undertow world'.split(' '))m['./'+f+'.js']='./'+f+'.js?v='+V;const s=document.createElement('script');s.type='importmap';s.textContent=JSON.stringify({imports:m});document.currentScript.after(s);}</script>
 <style>
 :root{--ink:#fdf3df;--night:#12303a;--gold:#f0b650;--wine:#7a2c35;--disp:Marcellus,Georgia,serif;--body:"Alegreya Sans",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
@@ -43,8 +44,13 @@ h1{font:400 clamp(54px,10.5vw,148px)/.92 var(--disp);letter-spacing:-.02em}
 #tools{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;gap:8px}
 #tools button{min-height:44px;min-width:44px;padding:0 14px;background:rgba(18,48,58,.72);border-radius:4px;font-size:16px}#tools button:hover{background:rgba(18,48,58,.95)}#tools b{font-weight:500}
 #drake{background:rgba(122,44,53,.88)!important;min-width:84px!important}#drake:hover{background:#8f3540!important}#drake kbd{margin-left:8px;min-width:0;padding:4px 6px}#drake[hidden]{display:none}
-#demo{position:absolute;left:max(20px,env(safe-area-inset-left));top:calc(max(18px,env(safe-area-inset-top)) + 42px);display:flex;flex-direction:column;align-items:flex-start;gap:5px}#demo[hidden]{display:none}#demo button{min-height:36px;padding:0 12px;border-radius:4px;background:rgba(18,48,58,.66);font-size:15px}#demo button:hover{background:rgba(18,48,58,.95)}#demo kbd{margin-right:8px;min-width:0;padding:4px 7px}@media (max-width:760px){#demo{top:calc(max(12px,env(safe-area-inset-top)) + 204px);left:12px;right:12px;flex-flow:row wrap;pointer-events:none}#demo button{min-height:40px;font-size:14px;pointer-events:auto}}
+#demo{position:absolute;left:max(20px,env(safe-area-inset-left));top:calc(max(18px,env(safe-area-inset-top)) + 42px);display:flex;flex-direction:column;align-items:flex-start;gap:5px}#demo[hidden],#demo kbd[hidden]{display:none}#demo button{min-height:36px;padding:0 12px;border-radius:4px;background:rgba(18,48,58,.66);font-size:15px}#demo button:hover{background:rgba(18,48,58,.95)}#demo kbd{margin-right:8px;min-width:0;padding:4px 7px}@media (max-width:760px){#demo{top:calc(max(12px,env(safe-area-inset-top)) + 204px);left:12px;right:12px;flex-flow:row wrap;pointer-events:none}#demo button{min-height:40px;font-size:14px;pointer-events:auto}}
 #star{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(26px,env(safe-area-inset-bottom));min-height:60px;padding:0 20px;border-radius:5px;background:#d9501e;color:#fff4e0;font-weight:700;font-size:20px;visibility:hidden;box-shadow:0 0 34px 4px rgba(255,120,40,.55)}#star:hover{background:#f0662c}#star kbd{margin-left:10px}.doomed #star{visibility:visible}.doomed #wave{visibility:hidden!important}
+#demo.folds:not(.open) button:not(.fold){display:none}.below #flame{opacity:0!important}#map.local #maph{padding-right:84px}#map.local canvas{width:min(60vw,640px);height:min(70vh,520px)}@media (max-width:760px){#map.local canvas{width:100%;height:46vh}}
+#map.local #places,#map.local #charted+p{display:none}@media (pointer:coarse),(max-width:760px){.low #mini,.below #mini{display:block!important;left:auto;right:max(14px,env(safe-area-inset-right));bottom:auto;top:calc(max(12px,env(safe-area-inset-top)) + 200px);width:92px;height:92px}}
+#dark{position:absolute;inset:0;background:#050302;opacity:0}.below #drake,.below #swap,.below #time{visibility:hidden}.below #guard{opacity:1}
+#sea{position:absolute;inset:0;background:radial-gradient(#0d4a50,#03181d);opacity:0}
+#flame{position:absolute;left:50%;top:max(20px,env(safe-area-inset-top));transform:translateX(-50%);width:min(300px,52vw);opacity:0;transition:opacity .4s}#flame.on{opacity:1}#flame span{display:block;margin-bottom:5px;font-weight:700;font-size:16px;text-align:center;text-shadow:0 1px 8px rgba(3,20,24,.95)}#flame div{height:9px;border-radius:5px;background:rgba(3,20,24,.7);box-shadow:0 0 0 1px rgba(255,220,160,.35);overflow:hidden}#flame i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#e2661c,#ffc85a);transform-origin:left}#flame.faint i{background:#e5402a}#flame.faint span{color:#ffb39a}.low #guard{opacity:1}.low #drake,.low #swap{visibility:hidden}@media (max-width:760px){#flame{top:calc(max(12px,env(safe-area-inset-top)) + 100px);width:calc(100% - 64px)}}
 #flash{position:absolute;inset:0;background:#fff3dc;opacity:0;z-index:1}
 #wave{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(26px,env(safe-area-inset-bottom));min-height:54px;padding:0 18px;border-radius:5px;background:#1c7f78;color:#f4fff8;font-weight:700;font-size:18px;visibility:hidden}.dockside #wave{visibility:visible}#wave:hover{background:#24988f}#wave:disabled{background:rgba(18,48,58,.8);color:rgba(253,243,223,.75);cursor:default}#wave kbd{margin-left:9px}
 @media (pointer:coarse){#wave,#star{right:112px}#star{font-size:17px;padding:0 14px}}
@@ -97,6 +103,7 @@ h1{font:400 clamp(54px,10.5vw,148px)/.92 var(--disp);letter-spacing:-.02em}
   <button id="swap" hidden>Switch to tiger</button>
   <div id="boss" aria-hidden="true"><b></b><div><i></i></div></div>
   <div id="guard" aria-hidden="true"><span>Guard</span><div><i></i></div></div>
+  <div id="flame" aria-hidden="true"><span>Flame</span><div><i></i></div></div>
   <div id="toast" role="status"></div>
   <section id="card" aria-live="polite"><h2></h2><em></em><button id="light"><span>Light the brazier</span><kbd class="mouse">E</kbd></button><span id="done">Lit</span><p></p></section>
   <button id="mini" class="mouse" aria-label="Open the city map"><canvas width="300" height="300"></canvas></button>
@@ -105,6 +112,8 @@ h1{font:400 clamp(54px,10.5vw,148px)/.92 var(--disp);letter-spacing:-.02em}
   <button id="wave"><span>Call the wave</span><kbd class="mouse">G</kbd></button>
   <div id="lift" class="touch"><button id="hit">Strike</button><button id="fire">Fire</button><button id="dodge">Roll</button><button id="up">Jump</button><button id="down">Down</button></div>
   <div id="stick" aria-hidden="true"><i></i></div>
+  <div id="sea" aria-hidden="true"></div>
+  <div id="dark" aria-hidden="true"></div>
   <div id="flash" aria-hidden="true"></div>
   <div id="cine" aria-live="polite"><i></i><i></i><p><b></b><span></span></p><button>Skip<kbd class="mouse">Space</kbd></button></div>
   <section id="map" role="dialog" aria-modal="true" aria-labelledby="maph" inert><div>
@@ -113,6 +122,6 @@ h1{font:400 clamp(54px,10.5vw,148px)/.92 var(--disp);letter-spacing:-.02em}
     <button id="close">Close</button>
   </div></section>
 </div>
-<script type="module" src="main.js?v=21"></script>
+<script type="module">import './main.js';</script>
 </body>
 </html>

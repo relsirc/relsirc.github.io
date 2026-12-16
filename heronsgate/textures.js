@@ -116,6 +116,7 @@ export function weather(m, noise, { moss = 0, streak = 0, foot = 0, broad = 0.2,
       vWp=(modelMatrix*vec4(transformed,1.)).xyz;vWn=normalize(mat3(modelMatrix)*objectNormal);vFt=${cliff ? '-99.' : 'aFoot'};`);
     s.fragmentShader = 'uniform float uT;uniform sampler2D uNz;varying vec3 vWp,vWn;varying float vFt;\n' + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       { vec3 wn=normalize(vWn);float n1=texture2D(uNz,vWp.xz*.013+vWp.y*.017).r,n2=texture2D(uNz,vec2(vWp.x+vWp.z,vWp.y)*.07).b,n3=texture2D(uNz,vWp.xz*.11).b;
+        { float cs=texture2D(uNz,vWp.xz*.0021+uT*vec2(.0030,.0013)).r*.65+texture2D(uNz,vWp.zx*.0047+uT*vec2(.0021,-.0034)).r*.35;diffuseColor.rgb*=mix(.66,1.07,smoothstep(.4,.56,cs)); } /* clouds going over */
         float side=1.-smoothstep(.25,.7,abs(wn.y));
         diffuseColor.rgb*=mix(1.-${broad.toFixed(2)},1.+${(broad * 0.7).toFixed(2)},n1);
         diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.02,.97,.91),smoothstep(.45,.8,n2)*.5);
