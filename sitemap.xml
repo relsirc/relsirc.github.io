@@ -122,6 +122,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://relsirc.github.io/train-nap/"/>
   </url>
   <url>
+    <loc>https://relsirc.github.io/train-nap/game/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://relsirc.github.io/train-nap/support/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -210,5 +216,11 @@
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://relsirc.github.io/illumination-map/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

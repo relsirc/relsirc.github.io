@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Don't Miss Your Stop: a Yamanote Line Nap Game | Train Nap</title>
+<meta name="description" content="A free 60-second browser game. Nap on a papercraft Yamanote Line train and tap Wake up at your station. Miss it and you ride the whole loop again.">
+<link rel="canonical" href="https://relsirc.github.io/train-nap/game/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Crisler Chee">
+<meta name="apple-itunes-app" content="app-id=6804350906">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Train Nap"><meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://relsirc.github.io/train-nap/game/"><meta property="og:title" content="Don't Miss Your Stop: a 60-second Yamanote nap game"><meta property="og:description" content="Nap on a papercraft Yamanote Line train. Tap Wake up at your station, or ride the whole loop again.">
+<meta property="og:image" content="https://relsirc.github.io/train-nap/game/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A papercraft Yamanote Line train, cut open to show a sleeping passenger in an orange coat">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Don't Miss Your Stop: a 60-second Yamanote nap game"><meta name="twitter:description" content="Nap on a papercraft Yamanote Line train. Tap Wake up at your station, or ride the whole loop again."><meta name="twitter:image" content="https://relsirc.github.io/train-nap/game/share.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["VideoGame","WebApplication"],"@id":"https://relsirc.github.io/train-nap/game/#game","name":"Don't Miss Your Stop","url":"https://relsirc.github.io/train-nap/game/","description":"A free 60-second browser game set on a papercraft Yamanote Line train. Nap, listen for the door chime, and tap Wake up at your station. Miss it and you ride the whole loop again.","genre":"Reaction game","gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","playMode":"SinglePlayer","inLanguage":["en","ja"],"image":"https://relsirc.github.io/train-nap/game/share.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Crisler Chee","url":"https://relsirc.github.io/"}},{"@type":"FAQPage","@id":"https://relsirc.github.io/train-nap/game/#faq","mainEntity":[{"@type":"Question","name":"How do I play?","acceptedAnswer":{"@type":"Answer","text":"Remember your station, then tap Wake up (or press Space) while the train is standing at it. You take three naps, and each one is sleepier than the last."}},{"@type":"Question","name":"What happens if I miss my station?","acceptedAnswer":{"@type":"Answer","text":"You ride all 30 stations of the loop again and arrive 60 minutes later. You get a second chance two stops before your station."}},{"@type":"Question","name":"Are the stations in the real order?","acceptedAnswer":{"@type":"Answer","text":"Yes. The game uses all 30 Yamanote Line stations in order, with their JY numbers. Times and distances are sped up for the game."}},{"@type":"Question","name":"Is this the Train Nap app?","acceptedAnswer":{"@type":"Answer","text":"No. This is a free browser game. Train Nap is an iPhone app that uses your location to wake you before your real stop. It includes five free trips."}}]}]}</script>
+<meta name="theme-color" content="#1d2750">
+<link rel="icon" href="/apps/assets/train-nap-icon.png">
+<script>
+(function(){var d=document.documentElement,gl=false;try{gl=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
+d.className='js'+(gl&&!/[?&]nogl/.test(location.search)?' gl':' no-gl');
+window.__arm=function(ms){setTimeout(function(){if(!window.__ready&&window.__fail)window.__fail()},ms)}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js"}}</script>
+<style>
+:root{--navy:#141b3c;--navy2:#1d2750;--cream:#fbf3e2;--card:#f6ecd6;--ink:#2b2438;--soft:#6a6072;--sodium:#f29a44;--sodium2:#ffb564;--lime:#8fc43c;--coral:#c8492f;--edge:#8a6d52;--serif:'Instrument Serif','Hiragino Mincho ProN','Yu Mincho',Georgia,serif;--sans:Inter,'Hiragino Sans','Yu Gothic',system-ui,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--navy);color:var(--cream);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sodium);outline-offset:3px;border-radius:8px}
+h1,h2,.big{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+.stage{position:relative;height:100svh;min-height:540px;overflow:hidden;background:linear-gradient(#c9d3d3,#cfd0c6);user-select:none;-webkit-user-select:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}.gl-ready #c{opacity:1}.no-gl #c{display:none}
+/* eyelids: two sheets of navy card with paper lashes */
+.lid{position:absolute;left:-2%;right:-2%;height:51%;z-index:2;pointer-events:none;will-change:transform;background:radial-gradient(120% 100% at 50% 0,#27336a,#18204a 70%,#131a3d)}
+.lid svg{position:absolute;left:0;width:100%;height:clamp(26px,5vh,48px)}#lid-t{top:0;transform:translateY(-118%)}#lid-t svg{top:calc(100% - 1px)}#lid-b{bottom:0;transform:translateY(118%);background:radial-gradient(120% 100% at 50% 100%,#27336a,#18204a 70%,#131a3d)}#lid-b svg{bottom:calc(100% - 1px);transform:scaleY(-1)}
+#zz{position:absolute;inset:0;z-index:3;display:grid;place-items:center;font:italic 400 clamp(40px,9vw,84px)/1 var(--serif);color:#8f9ce0;opacity:0;pointer-events:none}
+#ding{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(60% 34% at 50% 50%,rgba(255,200,120,.6),transparent 70%)}#ding.go{animation:ding .9s ease-out}@keyframes ding{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+.hud{position:absolute;z-index:5;inset:0;pointer-events:none;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}.hud>*{pointer-events:auto}
+.top{display:flex;justify-content:space-between;gap:8px}.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:var(--card);color:var(--ink);border:0;border-radius:8px;box-shadow:0 0 0 1px rgba(74,48,30,.35),0 3px 0 -1px #c9b48f,0 6px 12px rgba(40,24,40,.22);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.set{display:flex;gap:8px}.lang{padding:0 4px}.lang button{background:none;border:0;min-height:44px;padding:0 9px;font-weight:600;font-size:13px;color:var(--soft)}.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--sodium);text-underline-offset:5px}
+.pill{position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translate(-50%,-90px);background:#0b0e1c;color:#fff;border-radius:99px;min-height:46px;padding:6px 20px;display:flex;align-items:center;gap:12px;font-size:15px;white-space:nowrap;transition:transform .45s cubic-bezier(.2,.9,.2,1.1)}.pill.on{transform:translate(-50%,0)}.pill b{font-weight:700}.pill span{color:#a7b3ff;font-variant-numeric:tabular-nums}.pill.hot span{color:#ffb564;font-weight:700}.pill.dead span{color:#ff9c8a}
+.pill::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sodium)}.pill.dead::before{background:#5a5f78}
+#ring{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(max(14px,env(safe-area-inset-top)) + 58px);width:104px;height:112px;pointer-events:none;background:rgba(246,236,214,.94);border-radius:10px;box-shadow:0 0 0 1px rgba(74,48,30,.3),0 5px 12px rgba(40,24,40,.2);display:none}.playing #ring{display:block}#ring circle{fill:#a9bf7a}#ring .goal{fill:var(--coral);r:5}#ring .me{fill:var(--ink);stroke:#fff;stroke-width:1.5}
+.naps{position:absolute;left:max(16px,env(safe-area-inset-left));top:calc(max(14px,env(safe-area-inset-top)) + 62px);display:none;gap:7px}.playing .naps{display:flex}.naps i{width:22px;height:22px;border-radius:5px;background:rgba(246,236,214,.55);box-shadow:0 0 0 1px rgba(74,48,30,.35)}.naps .now{background:var(--card);box-shadow:0 0 0 3px var(--sodium)}.naps .gold{background:var(--sodium)}.naps .ok{background:var(--lime)}.naps .loop{background:#b9b3c4}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:10px;background:var(--sodium);color:#2a1608;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 0 0 1.5px #8c4a15,inset 1.5px 1.5px 0 #ffd5a1,0 5px 0 #b9651f,0 10px 18px rgba(40,24,40,.28);transition:transform .08s,box-shadow .08s}.btn:active{transform:translateY(4px);box-shadow:0 0 0 1.5px #8c4a15,inset 1.5px 1.5px 0 #ffd5a1,0 1px 0 #b9651f}.btn:disabled{background:#d9ccb2;color:#6a5c4c;box-shadow:0 0 0 1.5px #a3906f;cursor:default}
+.btn.alt{background:var(--cream);box-shadow:0 0 0 1.5px var(--edge),0 5px 0 #cbb48c}.btn.alt:active{box-shadow:0 0 0 1.5px var(--edge),0 1px 0 #cbb48c}
+#wake{position:absolute;left:50%;bottom:max(26px,calc(env(safe-area-inset-bottom) + 14px));translate:-50% 0;width:min(440px,calc(100% - 32px));min-height:84px;font-size:27px;touch-action:manipulation;display:none}.playing #wake{display:flex}
+.toast{position:absolute;left:50%;top:24%;transform:translate(-50%,-12px) rotate(-1.2deg);opacity:0;background:var(--cream);color:var(--ink);padding:12px 22px;border-radius:8px;box-shadow:0 0 0 1px rgba(74,48,30,.35),0 12px 26px rgba(30,18,40,.35);font:400 clamp(24px,4.4vw,34px)/1.15 var(--serif);text-align:center;width:max-content;max-width:calc(100% - 40px);pointer-events:none;transition:opacity .18s,transform .25s}.toast.on{opacity:1;transform:translate(-50%,0) rotate(-1.2deg)}.toast.good{background:#dcebb9}.toast.bad{background:#f7cdb8}.toast small{display:block;font:600 15px/1.4 var(--sans);margin-top:4px}
+.card{background:var(--cream);color:var(--ink);border-radius:10px;box-shadow:0 0 0 1px rgba(74,48,30,.4),inset 1.5px 1.5px 0 #fffdf4,0 18px 40px rgba(30,18,40,.35);transform-origin:50% 100%;transform:perspective(900px) rotateX(-88deg);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.2,.9,.25,1.18),opacity .15s,visibility 0s .5s}.card.on{transform:none;opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.2,.9,.25,1.18),opacity .1s}
+#title{position:absolute;left:max(24px,calc(50% - 620px));bottom:max(28px,env(safe-area-inset-bottom));width:min(440px,calc(100% - 32px));padding:26px 28px 28px}#title h1{font-size:clamp(42px,6vw,62px);line-height:.98;margin:0 0 12px}#title p{margin:0 0 20px;color:#51475a}#title .btn{width:100%}.load{height:5px;border-radius:3px;background:#e4d6b8;margin:0 0 16px;overflow:hidden}.load i{display:block;height:100%;background:var(--lime);transform:scaleX(0);transform-origin:0 50%;transition:transform .2s}.gl-ready .load{visibility:hidden}
+#brief{position:absolute;left:50%;top:21%;translate:-50% 0;width:min(430px,calc(100% - 40px));padding:20px 26px 22px;text-align:center}#brief-k{margin:0;font-weight:600;font-size:14px;color:var(--coral)}#brief-h{font-family:var(--serif);font-size:clamp(38px,8vw,54px);line-height:1.08;margin:4px 0 8px}#brief-p{margin:0;font-size:16px;line-height:1.5;color:#51475a}
+#end{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(460px,calc(100% - 32px));max-height:calc(100% - 100px);overflow:auto;padding:26px 28px 24px;text-align:center}#end .big{font-size:clamp(40px,8vw,56px);line-height:1.02;margin:0}#end p{margin:6px 0 0}#end-late{font-weight:700;font-size:21px;color:var(--coral)}#end-loops,#end-best{font-size:15px;color:var(--soft)}.row{display:flex;gap:12px;margin-top:20px}.row .btn{flex:1;padding:0 12px}.ad{margin-top:20px!important;padding-top:16px;border-top:2px dashed #dcc9a4;font-size:15px}.ad a{font-weight:700;display:inline-block;padding:8px 0}
+#sign{display:none;position:absolute;left:50%;top:44%;translate:-50% -50%;width:min(460px,84%);padding:28px 20px;background:#fbf6ea;color:var(--ink);border-bottom:26px solid var(--lime);border-radius:8px;text-align:center;box-shadow:0 14px 30px rgba(30,18,40,.3)}#sign b{display:block;font-size:54px;line-height:1.2}#sign span{font-weight:600}.no-gl #sign{display:block}
+.reel #wake{bottom:21%;background:var(--sodium);color:#2a1608;box-shadow:0 0 0 1.5px #8c4a15,inset 1.5px 1.5px 0 #ffd5a1,0 5px 0 #b9651f,0 10px 18px rgba(40,24,40,.28)}.reel #wake.press{transform:translateY(4px) scale(.97);filter:brightness(1.12)}.reel .pill{top:9.5%}.reel .pill:not(.on){transform:translate(-50%,-200px)}.reel #title{bottom:21%}.reel #title .btn,.reel .load,.reel #end .row{display:none}.reel #brief{top:17%}.reel .toast{top:20%}.reel #title p{margin:0}
+.reel .top,.reel #ring,.reel .naps,.reel main>.wrap,.reel footer{display:none!important}
+.wrap{width:min(1040px,calc(100% - 40px));margin:0 auto;padding:84px 0 0}.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}h2{font-size:clamp(34px,4.6vw,52px);line-height:1.05;margin:0 0 16px}.wrap p{max-width:60ch;color:#d4d6ea}.wrap .btn{margin-top:12px}
+h1:lang(ja),h2:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
+details{border-top:1px solid rgba(251,243,226,.2);padding:4px 0}details:last-child{border-bottom:1px solid rgba(251,243,226,.2)}summary{cursor:pointer;padding:14px 0;font-weight:600}details p{margin:0 0 16px}
+footer{width:min(1040px,calc(100% - 40px));margin:0 auto;padding:56px 0 40px;font-size:14px;color:#aab0d6;display:flex;flex-wrap:wrap;gap:6px 22px}footer a{padding:8px 0}
+@media(max-width:760px){#title{left:50%;translate:-50% 0;padding:20px 22px 22px;bottom:max(16px,env(safe-area-inset-bottom))}#title p{margin-bottom:14px;font-size:16px;line-height:1.45}.playing .top{visibility:hidden}#ring{top:calc(max(14px,env(safe-area-inset-top)) + 56px);width:84px;height:92px}.naps{top:calc(max(14px,env(safe-area-inset-top)) + 64px)}.cols{grid-template-columns:1fr;gap:44px}.wrap{padding-top:60px}}
+@media(prefers-reduced-motion:reduce){.card,.card.on,.toast,.pill{transition:none}#ding.go{animation-duration:.4s}}
+</style>
+</head>
+<body>
+<main>
+<section class="stage" id="stage" aria-label="Game">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div id="sign" aria-live="polite"></div>
+  <div class="lid" id="lid-t" aria-hidden="true"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path fill="#18204a" d="M0 0Q50 7 100 0Z"/><path fill="#131a3d" d="M8 .9l1 5.4 2-5zM20 2l1.4 6 2-5.6zM33 2.8l1.4 6.6 2-6.4zM48.500 3l1.500 7 1.500-7zM63 3l1.200 6.400 2-6.600zM76.600 2.400l1.800 5.600 1.400-6zM89 1.300l1.800 5 1-5.400z"/></svg></div>
+  <div class="lid" id="lid-b" aria-hidden="true"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path fill="#18204a" d="M0 0Q50 5 100 0Z"/></svg></div>
+  <div id="ding" aria-hidden="true"></div><div id="zz" aria-hidden="true">Zzz…</div>
+  <div class="hud">
+    <div class="top"><a class="chip" href="/train-nap/">Train Nap</a><div class="set"><span class="chip lang"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ja" lang="ja">日本語</button></span><button type="button" class="chip" id="mute" aria-pressed="true">Sound on</button></div></div>
+    <div class="pill" id="pill" role="status"><b id="pill-t"></b><span id="pill-s"></span></div>
+    <svg id="ring" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="naps" id="naps" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="card on" id="title">
+      <h1 data-ja="寝過ごし注意。">Don't miss your stop.</h1>
+      <p data-ja="紙でできた山手線で、60秒のうたた寝。自分の駅に着いたら「起きる」をタップ。寝過ごすと、もう一周です。">Take a 60-second nap on a papercraft Yamanote Line. Tap <b>Wake up</b> at your station. Miss it and you ride the whole loop again.</p>
+      <div class="load" aria-hidden="true"><i id="bar"></i></div>
+      <button type="button" class="btn" id="start" disabled>Folding the train…</button>
+    </div>
+    <div class="card" id="brief" role="status"><p id="brief-k"></p><div id="brief-h"></div><p id="brief-p"></p></div>
+    <button type="button" class="btn" id="wake" disabled data-ja="起きる！">Wake up!</button>
+    <div class="card" id="end" inert>
+      <p id="end-late"></p><p class="big" id="end-rank"></p><p id="end-line"></p><p id="end-loops"></p><p id="end-best"></p>
+      <div class="row"><button type="button" class="btn" id="again" data-ja="もう一度">Nap again</button><button type="button" class="btn alt" id="share" data-ja="シェア">Share</button></div>
+      <p class="ad"><span data-ja="本物の電車では、Train Nap が駅の手前で起こします。">On a real train, Train Nap wakes you before your stop.</span><br><a href="https://apps.apple.com/us/app/trainnap-transit-alarm/id6804350906" data-ja="iPhoneアプリを見る">Get the iPhone app</a></p>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="cols">
+  <section aria-labelledby="real">
+    <h2 id="real" data-ja="本当に寝ても、&lt;wbr&gt;大丈夫。">Now do it for real.</h2>
+    <p data-ja="Train Nap は、降りる駅に近づくと起こしてくれる iPhone アプリです。駅を選んで、起こしてほしい距離を決めて、目を閉じるだけ。ロック画面と Dynamic Island におおよその距離が出ます。">Train Nap is an iPhone alarm that goes off as you get near your stop. Pick a station, choose how early to be woken, and close your eyes. Your Lock Screen and Dynamic Island show roughly how far is left.</p>
+    <p data-ja="最初の5回は無料です。">Your first five trips are free.</p>
+    <a class="btn" href="https://apps.apple.com/us/app/trainnap-transit-alarm/id6804350906" data-ja="App Store で見る">Get Train Nap on the App Store</a>
+  </section>
+  <section id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h" data-ja="よくある質問">Questions</h2>
+    <details><summary data-ja="遊び方は？">How do I play?</summary><p data-ja="降りる駅を覚えて、電車がその駅に停まっている間に「起きる」をタップ（またはスペースキー）。うたた寝は3回、だんだん眠くなります。">Remember your station, then tap Wake up (or press Space) while the train is standing at it. You take three naps, and each one is sleepier than the last.</p></details>
+    <details><summary data-ja="寝過ごすとどうなりますか？">What happens if I miss my station?</summary><p data-ja="30駅をもう一周して、60分遅れます。降りる駅の2つ手前でもう一度チャンスがあります。">You ride all 30 stations of the loop again and arrive 60 minutes later. You get a second chance two stops before your station.</p></details>
+    <details><summary data-ja="駅の順番は本物ですか？">Are the stations in the real order?</summary><p data-ja="はい。山手線の30駅を、JY番号つきで実際の順番に並べています。時間と距離はゲーム用に短くしています。">Yes. The game uses all 30 Yamanote Line stations in order, with their JY numbers. Times and distances are sped up for the game.</p></details>
+    <details><summary data-ja="これは Train Nap アプリですか？">Is this the Train Nap app?</summary><p data-ja="いいえ、無料のブラウザゲームです。Train Nap は位置情報を使って、本当に降りる駅の手前で起こす iPhone アプリで、5回まで無料で使えます。">No. This is a free browser game. Train Nap is an iPhone app that uses your location to wake you before your real stop. It includes five free trips.</p></details>
+  </section>
+</div></div>
+</main>
+<footer><span data-ja="個人制作の非公式ゲームです。JR東日本とは関係ありません。">An independent fan-made game, not affiliated with JR East.</span><a href="/train-nap/">Train Nap</a><a href="/apps/" data-ja="ほかのアプリ">More apps</a><a href="https://github.com/xikhar/papercraft" rel="noopener" data-ja="紙の表現: papercraft (MIT)">Paper look: papercraft kit (MIT)</a></footer>
+<script src="/assets/appstore-ct.js" data-page="train-nap-game" defer></script>
+<script>
+/* The 3D world loads after first paint; with no WebGL the same rules run on a flat station sign. */
+(function(){function go(){window.__arm(25000);var s=document.createElement('script');s.type='module';s.src='game.js?v=1';s.onerror=function(){var b=document.getElementById('start');b.disabled=false;b.textContent='Could not load. Try again';b.onclick=function(){location.reload()}};document.body.appendChild(s)}
+function idle(){'requestIdleCallback' in window?requestIdleCallback(go,{timeout:800}):setTimeout(go,120)}document.readyState==='complete'?idle():addEventListener('load',idle)})();
+</script>
+</body>
+</html>

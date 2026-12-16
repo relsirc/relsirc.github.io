@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>まおのへや</title>
+<!-- A private gift page: kept out of search, sitemaps and llms.txt on purpose. -->
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A little paper room to turn around in your hands.">
+<meta property="og:title" content="まおのへや"><meta property="og:description" content="A little paper room to turn around in your hands."><meta property="og:image" content="https://relsirc.github.io/maos-room/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3e2d4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23f6d27c' stroke='%23a8764c' stroke-width='1.5' d='M16 3l3.900 8.200 9 1.200-6.600 6.200 1.700 8.900-8-4.400-8 4.400 1.700-8.900L3.100 12.400l9-1.200z'/></svg>">
+<script>(function(){var d=document.documentElement,gl=false;try{gl=!!document.createElement('canvas').getContext('webgl2')}catch(e){}d.className='js'+(gl?' gl':' no-gl');setTimeout(function(){window.__ready||(window.__fail&&window.__fail())},30000)})();</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js"}}</script>
+<style>
+:root{--ink:#4b3540;--soft:#85646b;--card:#fff8ea;--edge:#d9b898;--rose:#c9505f;--round:'Zen Maru Gothic','Hiragino Maru Gothic ProN',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:#f1e2d3;color:var(--ink);font:500 16px/1.5 var(--round);user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:12px}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;opacity:0;transition:opacity .6s}.gl-ready #c{opacity:1}.no-gl #c,.no-gl .load{display:none}
+.top,.bottom{position:fixed;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));pointer-events:none}.bottom{bottom:0;padding:0 max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));align-items:center;justify-content:center;flex-wrap:wrap}.top>*,.bottom>*{pointer-events:auto}
+h1{margin:0;white-space:nowrap;font-weight:900;font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:.02em}h1 small{display:block;font-weight:700;font-size:15px;color:var(--soft);letter-spacing:0;margin-top:4px}
+.night h1{color:#fff3da}.night h1 small{color:#cfc9f2}
+.b{white-space:nowrap;min-height:46px;padding:0 18px;background:var(--card);border:0;border-radius:14px;font-weight:700;font-size:15px;box-shadow:0 0 0 1.5px var(--edge),0 4px 0 #e2c5a2,0 9px 16px rgba(110,60,60,.16);transition:transform .08s,box-shadow .08s}.b:active{transform:translateY(3px);box-shadow:0 0 0 1.5px var(--edge),0 1px 0 #e2c5a2}.b.main{background:#f6d27c}
+#count{font-weight:700;color:var(--soft);background:rgba(255,248,234,.9);padding:9px 16px;border-radius:14px;min-height:42px}
+.lang{display:flex;padding:0 6px;min-height:46px}.lang button{background:none;border:0;padding:0 8px;min-height:44px;font-weight:700;font-size:14px;color:var(--soft)}.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--rose)}.set{display:flex;gap:8px}
+#hello{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--card);padding:10px 20px;border-radius:14px;box-shadow:0 0 0 1.5px var(--edge),0 10px 20px rgba(110,60,60,.16);font-weight:700;text-align:center;width:max-content;max-width:calc(100% - 36px);transition:opacity .5s;pointer-events:none}#hello.gone{opacity:0}
+#say{position:fixed;left:0;top:0;pointer-events:none;opacity:0;background:#fff;color:var(--ink);padding:7px 16px 8px;border-radius:18px;font-weight:900;font-size:19px;white-space:nowrap;box-shadow:0 0 0 2px var(--ink);transition:opacity .15s}#say.on{opacity:1}#say::after{content:"";position:absolute;left:50%;bottom:-8px;width:13px;height:13px;background:#fff;transform:translateX(-50%) rotate(45deg);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+#all{position:fixed;left:50%;top:34%;transform:translate(-50%,10px) rotate(-2deg);opacity:0;pointer-events:none;background:var(--card);padding:18px 34px 22px;border-radius:20px;box-shadow:0 0 0 2px var(--rose),0 20px 40px rgba(110,60,60,.3);font-weight:900;font-size:clamp(30px,7vw,52px);line-height:1.15;color:var(--rose);text-align:center;white-space:nowrap;transition:opacity .4s,transform .5s cubic-bezier(.2,.9,.25,1.3)}#all.on{opacity:1;transform:translate(-50%,0) rotate(-2deg)}
+.load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(280px,70%);text-align:center;font-weight:700;color:var(--soft)}.load div{height:10px;margin-top:12px;border-radius:6px;background:#e5ccb4;overflow:hidden}.load i{display:block;height:100%;background:#e79a97;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s}.gl-ready .load{display:none}
+.flat{display:none}.no-gl .flat{display:block;position:fixed;inset:14% 6% 18%;margin:auto;max-width:560px}.no-gl .bottom,.no-gl #hello{display:none}
+@media(max-width:560px){h1{font-size:25px}.top{gap:6px;padding-left:14px;padding-right:14px}.set{gap:6px}.lang{padding:0 2px!important}.lang button{padding:0 7px;font-size:13px}#mute{font-size:13px;padding:0 10px}.b{padding:0 14px}#count{order:-1;flex-basis:100%;text-align:center;max-width:max-content;margin:0 auto}.bottom{row-gap:12px;justify-content:center}#hello{bottom:146px}}
+@media(prefers-reduced-motion:reduce){#all,#hello,#say{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" role="application" aria-label="A paper room you can turn. Arrow keys turn it, plus and minus zoom."></canvas>
+<div class="load" role="status"><span data-ja="おへやを おっています…">Folding the room…</span><div><i id="bar"></i></div></div>
+<svg class="flat" viewBox="0 0 200 160" role="img" aria-label="A paper room with a bed, a star lamp and a window"><path fill="#f6cfc4" d="M20 10h160v90H20z"/><path fill="#e6bf90" d="M20 100h160l14 50H6z"/><rect x="104" y="28" width="50" height="40" rx="5" fill="#bfe0f0" stroke="#fffaf0" stroke-width="5"/><path stroke="#fffaf0" stroke-width="4" d="M129 28v40M104 48h50"/><path fill="#d2a06e" d="M30 88h52v34H30z"/><path fill="#f2a9ab" d="M30 96h52v20H30z"/><circle cx="112" cy="118" r="13" fill="#f6b7a0"/><circle cx="108" cy="117" r="1.500"/><circle cx="116" cy="117" r="1.500"/><circle cx="148" cy="120" r="11" fill="#b7d99a"/><circle cx="145" cy="119" r="1.400"/><circle cx="151" cy="119" r="1.400"/></svg>
+<div class="top"><h1>まおのへや<small id="for" hidden></small></h1><div class="set"><span class="b lang"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ja" lang="ja">日本語</button></span><button type="button" class="b" id="mute" aria-pressed="true">Sound on</button></div></div>
+<div id="say" role="status"></div><div id="all" role="status">だいすき！</div>
+<div id="hello" data-ja="くるくる まわして、いろいろ さわってみてね">Drag to turn the room. Tap everything.</div>
+<div class="bottom"><span id="count"></span><button type="button" class="b main" id="night">Good night</button></div>
+<script>(function(){function go(){var s=document.createElement('script');s.type='module';s.src='room.js?v=1';s.onerror=function(){document.documentElement.className='js no-gl'};document.body.appendChild(s)}document.readyState==='complete'?setTimeout(go,60):addEventListener('load',function(){setTimeout(go,60)})})();</script>
+</body>
+</html>
