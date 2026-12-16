@@ -36,7 +36,7 @@ export function makeFire(scene, { mobile, field, uH }) {
 
   // the top of whatever stands here, except under the gate's arch, where the way through is open
   const top = (x, z) => (Math.abs(x) < 4.4 && z < -181 && z > -199 ? 0 : field.raw(x, z));
-  const spawn = (p) => { const q = p.q[p.next]; p.next = (p.next + 1) % p.n; q.t = 0; q.hit = false; return q; };
+  const spawn = (p) => { const q = p.q[p.next]; p.next = (p.next + 1) % p.n; q.t = 0; q.hit = q.lick = false; return q; };
   const puff = (x, y, z, steam, s = 1) => { const q = spawn(smoke); Object.assign(q, { x, y, z, vx: (random() - 0.5) * 1.6, vy: (steam ? 2.2 : 1.6) + random() * 1.4, vz: (random() - 0.5) * 1.6, life: (steam ? 1.5 : 2.1) + random() * 1.2, s: 0.7 * s, s1: (steam ? 3.6 : 3.2) * s, seed: random(), kind: steam ? 1 : 0 }); };
   let owe = 0, breath = 1, lit = 0, puffs = 0; const glow = new THREE.Vector3();
 
@@ -57,7 +57,7 @@ export function makeFire(scene, { mobile, field, uH }) {
           events.wall = true; q.x = ox; q.z = oz; const s = hypot(q.vx, q.vz), a = random() * 2 * PI; q.vx = -q.vx * 0.12 + cos(a) * s * 0.22; q.vz = -q.vz * 0.12 + sin(a) * s * 0.22; q.vy = q.vy * 0.4 + s * (0.1 + random() * 0.3); q.hit = true;
         } else { const floor2 = oy >= h - 0.6 || h - g < 1.2 ? h : g; // under an awning or a tree the paving still counts
           if (q.y < floor2 + 0.12) { q.y = floor2 + 0.12; if (floor2 <= WATER + 0.05) { if (!q.hit && random() < 0.4) puff(q.x, WATER + 0.2, q.z, true); events.water = true; q.t = max(q.t, 0.72); } else if (!q.hit && !q.kind && floor2 - g < 0.4 && clearance(q.x, q.z) < -0.2) scorch(q.x, g, q.z); if (!q.hit) { const s = hypot(q.vx, q.vz) * 0.5 + Math.abs(q.vy) * 0.28, a = Math.atan2(q.vz, q.vx) + (random() - 0.5) * 2.6; q.vx = cos(a) * s; q.vz = sin(a) * s; } q.vy = max(0.3, q.vy * -0.08); q.hit = true; } }
-        if (!q.kind && q.t < 0.55) { gx += q.x; gy += q.y; gz += q.z; gn++; }
+        if (!q.kind && !q.lick && q.t < 0.55) { gx += q.x; gy += q.y; gz += q.z; gn++; }
         if (!q.kind && q.t > 0.78 && random() < dt * (mobile ? 2 : 3.4)) puff(q.x, q.y + 0.3, q.z, false);
       });
       if (gn) { A.set(gx / gn, gy / gn + 0.5, gz / gn); glow.distanceTo(A) > 12 ? glow.copy(A) : glow.lerp(A, 1 - exp(-dt * 12)); }
@@ -67,6 +67,8 @@ export function makeFire(scene, { mobile, field, uH }) {
       return events;
     },
     // is this spot inside live flame?
-    touches(p, r) { if (!flame.live) return false; for (const q of flame.q) if (q.t < 0.8 && !q.kind && hypot(q.x - p.x, q.y - p.y, q.z - p.z) < r + 0.6 * q.t) return true; return false; },
+    // a tongue of flame on something that has caught; it lights nothing else
+    lick(x, y, z, s = 1) { const q = spawn(flame); Object.assign(q, { x: x + (random() - 0.5) * 0.5 * s, y, z: z + (random() - 0.5) * 0.5 * s, vx: (random() - 0.5) * 0.6, vy: 1.6 + random() * 1.5, vz: (random() - 0.5) * 0.6, life: 0.35 + random() * 0.35, s: 0.75 * s, s1: 0.25 * s, seed: random(), kind: 0, hit: true, lick: true }); },
+    touches(p, r) { if (!flame.live) return false; for (const q of flame.q) if (q.t < 0.8 && !q.kind && !q.lick && hypot(q.x - p.x, q.y - p.y, q.z - p.z) < r + 0.6 * q.t) return true; return false; },
   };
 }

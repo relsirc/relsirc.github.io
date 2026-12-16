@@ -376,6 +376,7 @@ async function boot() {
     if (drake) { drake.update(dt, steer, P, (p, dx, dz) => { const n = Math.ceil(hypot(dx, dz) / 0.3) || 1; for (let i = 0; i < n; i++) { p.x += dx / n; p.z += dz / n; settle(p, 1.05); } }); if (onDrake) P.copy(drake.st.p); label();
       const s = drake.st, hot = steer.fire && s.gape > 0.28; if (onDrake) { drake.mouth(mouth, aim); rush.set(sin(s.h) * s.sp, s.v.y, cos(s.h) * s.sp); }
       const near = fire.power > 0 || fire.flame.live ? [...folk.map((f) => f.g.position), life.tom.g.position].filter((q) => hypot(q.x - P.x, q.z - P.z) < 26) : []; fire.update(dt, hot, onDrake ? mouth : null, aim, rush, near, now.lamp);
+      if (deep && !cine.on) { const r = deep.sear(dt, fire); if (r === 'hurt') once('sear', 'It feels that', 'Fire hurts it and breaks off a bite. It will not kill it.'); else if (r === 'spent') once('spent', 'It is burned raw', TOUCH ? 'Only the meteor will finish it.' : 'Only the meteor will finish it. Press H.'); }
       if (hot && !roared) Snd.puff(700, 160, 0.5, 0.5, 0.6); roared = hot; Snd.roar(fire.power > 0.05 ? fire.power : 0);
       if (fire.power > 0.2) { for (const f of W.fires) if (!lit.has(f.id) && fire.touches(f.p, 1.5)) ignite(KEEPERS.find((k) => k.id === f.id)); if (T > shooAt) { shooAt = T + 0.25; life.scare(fire.glow.x, fire.glow.z, 9); } } if (wanted && drake.st.mode === 'away' && playing) { wanted = false; mount(); } }
     if (tiger) { tiger.update(dt, steer, P); if (onCat) P.copy(tiger.st.p); } if (hero && mounted && playing) hero.pose(dt, T, true); if (hero) fightUI();
