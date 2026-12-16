@@ -20,7 +20,7 @@ import { MOODS, now, blend, snapshot, U, makeSky, makeWater, makeClouds } from '
 const $ = (s) => document.querySelector(s), root = document.documentElement;
 const { sin, cos, PI, hypot, exp, abs, max, min } = Math;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TOUCH = matchMedia('(pointer: coarse)').matches, MOBILE = innerWidth < 760 || (TOUCH && innerWidth < 1100);
+const TOUCH = matchMedia('(pointer: coarse)').matches, APP = window.HeronsgateInitOptions /* set by an app that hosts the export */, MOBILE = !!APP || innerWidth < 760 || (TOUCH && innerWidth < 1100);
 const LIGHTS = !MOBILE && !/[?&]plain\b/.test(location.search); // the full lighting pass is for desktop; ?plain compares without it
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const marks = {}, progress = (v, t) => { marks[t || 'done'] = Math.round(performance.now()); $('#bar i').style.transform = `scaleX(${v})`; if (t) $('#stage').textContent = t; };
@@ -228,14 +228,14 @@ async function boot() {
   }, riding = () => !!(drake?.riding || tiger?.riding);
   /* ---------- the Undertow, and the one star ---------- */
   let deep = null; const starBtn = $('#star'), ready = () => { keys.clear(); held = 0; joy.x = joy.y = 0; vel.set(0, 0, 0); card(null); frame.c = null; $('#toast').classList.remove('on'); root.classList.remove('hurt'); Snd.roar(0); }, resume = () => { camera.fov = camera.userData.fov; camera.updateProjectionMatrix(); frame.snap = true; yaw = Math.atan2(P.x + 142, P.z + 286); pitch = 0.2; };
-  const surface = () => { ready(); deep.wake(); cine.run({ name: 'The Undertow', line: 'what King Wrack was feeding', script: deep.rising, args: () => [P], jolt: () => deep.S.shake, skip: () => deep.settle() }, () => { deep.settle(); resume(); toast('Steel will not bite it', TOUCH ? 'Dodge the red ring. Then summon the SU\u2060-\u2060PAY meteor: you only get one.' : 'Roll clear of the red ring. Then press H to summon the SU\u2060-\u2060PAY meteor: you only get one.'); }); };
+  const surface = () => { ready(); deep.wake(); cine.run({ name: 'The Undertow', line: 'what King Wrack was feeding', script: deep.rising, args: () => [P], jolt: () => deep.S.shake, skip: () => deep.settle() }, () => { deep.settle(); resume(); toast('Steel will not bite it', TOUCH ? 'Dodge the red ring. Then ask for the meteor: you only get one.' : 'Roll clear of the red ring. Then press H to ask for the meteor: you only get one.'); }); };
   const callStar = () => {
-    if (!deep || cine.on || !raid) return; if (deep.S.used) return toast('The sky is empty', 'There was only ever one SU\u2060-\u2060PAY meteor.'); if (!deep.foe) return toast('Not yet', 'Save it for something steel cannot end.'); if (!raid.inReach(P)) return toast('Too far away', 'Go back to the Slips to call it down.');
+    if (!deep || cine.on || !raid) return; if (deep.S.used) return toast('The sky is empty', 'There was only ever one meteor.'); if (!deep.foe) return toast('Not yet', 'Save it for something steel cannot end.'); if (!raid.inReach(P)) return toast('Too far away', 'Go back to the Slips to call it down.');
     ready(); if (!riding()) { P.x = -116.2; P.z = -290.4; settle(P); face = -PI / 2; } /* out on the open stone, where the sky can see him */ deep.doom(); Snd.bell(98, 0.2, 7); cine.run({ name: 'The Undertow is still', line: 'and the tide goes out on time', script: deep.falling, args: () => [P, riding()], jolt: () => deep.S.shake, skip: () => deep.finish() }, () => { deep.finish(); raid.deepDone(); resume(); });
   };
   starBtn.onclick = () => { callStar(); cv.focus(); };
   /* ---------- demo mode: add ?demo to the address, or ?demo=king to start there ---------- */
-  const ask = new URLSearchParams(location.search), DEMO = ask.has('demo'), JUMPS = [['raid', 'Goblin raid'], ['general', 'General Bilge'], ['king', 'King Wrack'], ['serpent', 'The Undertow'], ['star', 'SU\u2060-\u2060PAY meteor']]; let demoNext = DEMO ? ask.get('demo') : null;
+  const ask = new URLSearchParams(location.search), DEMO = ask.has('demo') || !!APP?.demo, JUMPS = [['raid', 'Goblin raid'], ['general', 'General Bilge'], ['king', 'King Wrack'], ['serpent', 'The Undertow'], ['star', 'Meteor pleeeeez']]; let demoNext = DEMO ? ask.get('demo') : null;
   const demo = (to) => {
     if (!JUMPS.some(([k]) => k === to)) return; if (!deep) { demoNext = to; return toast('Still loading', 'It will start in a moment.'); } demoNext = null;
     if (mapOpen) openMap(false); if (riding()) dismount(); if (cine.on) cine.cut(); ready(); camera.fov = camera.userData.fov; camera.updateProjectionMatrix();

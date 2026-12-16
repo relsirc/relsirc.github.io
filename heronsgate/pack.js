@@ -54,7 +54,8 @@ export function decode(file) {
 }
 
 export async function fetchPack(url) {
-  const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status);
+  const el = document.querySelector(`script[data-pack="${url.split('?')[0]}"]`); // the single-file export carries its models in the page
+  let r; if (el) { const s = atob(el.textContent), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); el.remove(); r = new Response(b); } else r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status);
   let raw; if (typeof DecompressionStream === 'function') { try { raw = new Uint8Array(await new Response(r.clone().body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()); } catch { raw = null; } } // zlib-wrapped, which every browser that has the API accepts
   if (!raw) { const { unzlibSync } = await import('three/addons/libs/fflate.module.js'); raw = unzlibSync(new Uint8Array(await r.arrayBuffer())); } // Safari before 16.4
   return decode(raw);
