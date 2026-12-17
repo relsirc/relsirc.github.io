@@ -123,7 +123,7 @@ var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pat
     "en",
     "ja"
    ],
-   "priceRange": "¥15,000–¥350,000",
+   "priceRange": "¥15,000–¥350,000+",
    "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "CC Consulting services",
@@ -143,8 +143,11 @@ var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pat
      },
      {
       "@type": "Offer",
-      "price": "200000",
-      "priceCurrency": "JPY",
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "minPrice": 200000,
+       "priceCurrency": "JPY"
+      },
       "itemOffered": {
        "@type": "Service",
        "name": "AI Engineering Readiness Audit",
@@ -182,8 +185,11 @@ var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pat
      },
      {
       "@type": "Offer",
-      "price": "350000",
-      "priceCurrency": "JPY",
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "minPrice": 350000,
+       "priceCurrency": "JPY"
+      },
       "itemOffered": {
        "@type": "Service",
        "name": "AI Website Build — AI Plus",
@@ -218,7 +224,7 @@ var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pat
     "name": "What is an AI engineering readiness audit?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "It is a two-week review that scores your team across five areas: People & Skills, Codebase & Architecture, Delivery Process, Product Workflow, and Data & Risk. You get a scorecard, a workflow spot review and gap analysis, an opportunity map with a “do not automate yet” list, a 90-day roadmap with one proof-of-concept spec, and a readout session with a written report. It costs ¥200,000."
+     "text": "It is a two-week review that scores your team across five areas: People & Skills, Codebase & Architecture, Delivery Process, Product Workflow, and Data & Risk. You get a scorecard, a workflow spot review and gap analysis, an opportunity map with a “do not automate yet” list, a 90-day roadmap with one proof-of-concept spec, and a readout session with a written report. It starts at ¥200,000."
     }
    },
    {
@@ -234,7 +240,7 @@ var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pat
     "name": "How much does an AI website build cost?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "There are three plans: Launch at ¥100,000 for a one-page site, Grow at ¥200,000 for 3–5 pages with a CMS blog and per-page SEO, and AI Plus at ¥350,000 for 5–8 pages with one working AI feature. If you book a build within 30 days of a readiness audit, the audit fee is credited toward it."
+     "text": "There are three plans: Launch at ¥100,000 for a one-page site, Grow at ¥200,000 for 3–5 pages with a CMS blog and per-page SEO, and AI Plus from ¥350,000 for 5–8 pages with one working AI feature. If you book a build within 30 days of a readiness audit, the audit fee is credited toward it."
     }
    },
    {
@@ -540,7 +546,7 @@ section{padding:clamp(80px,10vw,136px) 0;scroll-margin-top:var(--header-h)}
 .tier.featured h3,.tier.featured .amount{color:#fff}
 .tier.featured .tier-desc,.tier.featured .tier-bullets li{color:var(--on-dark-soft)}
 .tier.featured .tier-price{border-color:rgba(169,184,212,.16)}
-.tier.featured .price-note{color:var(--on-dark-muted)}
+.tier.featured .price-note,.tier.featured .amount small{color:var(--on-dark-muted)}
 .tier.featured .tick{background:rgba(95,225,234,.14);color:var(--aqua-on-dark)}
 .tier.featured .badge{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:var(--aqua-on-dark)}
 .website-plans{display:flex;flex-direction:column}
@@ -1222,7 +1228,7 @@ html:not(.has-js) .demo-controls{display:none}
         <div class="tier-badge-row"><span class="badge"><span class="pulse" aria-hidden="true"></span>Now booking AI Readiness Audits</span></div>
         <h3>2. AI Engineering Readiness Audit</h3>
         <p class="tier-desc">Two weeks. You get a ranked AI plan — what to automate, in what order, and what to leave alone for now.</p>
-        <div class="tier-price"><span class="amount">¥200,000</span><span class="price-note">2 weeks</span></div>
+        <div class="tier-price"><span class="amount"><small>from</small>¥200,000</span><span class="price-note">2 weeks</span></div>
         <ul class="tier-bullets">
           <li><span class="tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>Kickoff and intake session</li>
           <li><span class="tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>Scorecard across 5 areas</li>
@@ -1250,7 +1256,7 @@ html:not(.has-js) .demo-controls{display:none}
             <p>3–5 pages · CMS blog · Per-page SEO</p>
           </div>
           <div class="website-plan">
-            <div class="website-plan-head"><strong>AI Plus</strong><span>¥350,000</span></div>
+            <div class="website-plan-head"><strong>AI Plus</strong><span>from ¥350,000</span></div>
             <p>5–8 pages · One working AI feature · Everything in Grow</p>
           </div>
         </div>
@@ -1442,7 +1448,7 @@ html:not(.has-js) .demo-controls{display:none}
         <p class="plan-fit">Relay’s foundation extended into a multi-page site with a blog you can edit.</p>
       </div>
       <div>
-        <div class="plan-name"><strong>AI Plus</strong><span>¥350,000</span></div>
+        <div class="plan-name"><strong>AI Plus</strong><span>from ¥350,000</span></div>
         <span class="plan-scope">5–8 pages · One working AI feature · Everything in Grow</span>
         <p class="plan-fit">Everything in Grow, plus one AI feature that actually works for your visitors.</p>
       </div>
@@ -1561,7 +1567,7 @@ html:not(.has-js) .demo-controls{display:none}
       </details>
       <details class="faq-item">
         <summary>What is an AI engineering readiness audit?</summary>
-        <p>It is a two-week review that scores your team across five areas: People &amp; Skills, Codebase &amp; Architecture, Delivery Process, Product Workflow, and Data &amp; Risk. You get a scorecard, a workflow spot review and gap analysis, an opportunity map with a “do not automate yet” list, a 90-day roadmap with one proof-of-concept spec, and a readout session with a written report. It costs ¥200,000.</p>
+        <p>It is a two-week review that scores your team across five areas: People &amp; Skills, Codebase &amp; Architecture, Delivery Process, Product Workflow, and Data &amp; Risk. You get a scorecard, a workflow spot review and gap analysis, an opportunity map with a “do not automate yet” list, a 90-day roadmap with one proof-of-concept spec, and a readout session with a written report. It starts at ¥200,000.</p>
       </details>
       <details class="faq-item">
         <summary>What does the “do not automate yet” list cover?</summary>
@@ -1569,7 +1575,7 @@ html:not(.has-js) .demo-controls{display:none}
       </details>
       <details class="faq-item">
         <summary>How much does an AI website build cost?</summary>
-        <p>There are three plans: Launch at ¥100,000 for a one-page site, Grow at ¥200,000 for 3–5 pages with a CMS blog and per-page SEO, and AI Plus at ¥350,000 for 5–8 pages with one working AI feature. If you book a build within 30 days of a readiness audit, the audit fee is credited toward it.</p>
+        <p>There are three plans: Launch at ¥100,000 for a one-page site, Grow at ¥200,000 for 3–5 pages with a CMS blog and per-page SEO, and AI Plus from ¥350,000 for 5–8 pages with one working AI feature. If you book a build within 30 days of a readiness audit, the audit fee is credited toward it.</p>
       </details>
       <details class="faq-item">
         <summary>Do you only advise, or do you also write the code?</summary>

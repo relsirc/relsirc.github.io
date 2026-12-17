@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>東京のAIコンサルタント｜AI導入支援・AI診断 | Crisler Chee</title>
-<meta name="description" content="東京を拠点にスタートアップのAI導入を支援するAIコンサルタント兼プロダクトエンジニア。AI導入相談（60分・¥20,000）、2週間のAIエンジニアリング診断（¥200,000）、AIホームページ制作（¥100,000〜）を提供しています。">
+<meta name="description" content="東京を拠点にスタートアップのAI導入を支援するAIコンサルタント兼プロダクトエンジニア。AI導入相談（60分・¥20,000）、2週間のAIエンジニアリング診断（¥200,000〜）、AIホームページ制作（¥100,000〜）を提供しています。">
 <meta name="robots" content="max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Crisler Chee">
 <link rel="canonical" href="https://relsirc.github.io/ja/">
@@ -125,7 +125,7 @@ var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pat
     "en",
     "ja"
    ],
-   "priceRange": "¥15,000–¥350,000",
+   "priceRange": "¥15,000–¥350,000+",
    "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "CC Consulting サービス一覧",
@@ -145,8 +145,11 @@ var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pat
      },
      {
       "@type": "Offer",
-      "price": "200000",
-      "priceCurrency": "JPY",
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "minPrice": 200000,
+       "priceCurrency": "JPY"
+      },
       "itemOffered": {
        "@type": "Service",
        "name": "AIエンジニアリング診断",
@@ -184,8 +187,11 @@ var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pat
      },
      {
       "@type": "Offer",
-      "price": "350000",
-      "priceCurrency": "JPY",
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "minPrice": 350000,
+       "priceCurrency": "JPY"
+      },
       "itemOffered": {
        "@type": "Service",
        "name": "AIホームページ制作 — AI Plus",
@@ -220,7 +226,7 @@ var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pat
     "name": "AIエンジニアリング診断とは何ですか？",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "人材・スキル、コードベース・アーキテクチャ、デリバリープロセス、プロダクトワークフロー、データ・リスクの5領域でチームを評価する、2週間の診断です。5領域のスコアカード、ワークフローのスポットレビューとギャップ分析、「まだ自動化しない」リスト付きの機会マップ、PoC仕様書1件を含む90日ロードマップ、報告セッションと報告書をお渡しします。料金は¥200,000です。"
+     "text": "人材・スキル、コードベース・アーキテクチャ、デリバリープロセス、プロダクトワークフロー、データ・リスクの5領域でチームを評価する、2週間の診断です。5領域のスコアカード、ワークフローのスポットレビューとギャップ分析、「まだ自動化しない」リスト付きの機会マップ、PoC仕様書1件を含む90日ロードマップ、報告セッションと報告書をお渡しします。料金は¥200,000からです。"
     }
    },
    {
@@ -236,7 +242,7 @@ var u=new URL(l.getAttribute('href'),location.href);if(u.pathname!==location.pat
     "name": "AIホームページ制作の料金はいくらですか？",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "プランは3つです。Launchは1ページで¥100,000、GrowはCMSブログとページごとのSEOを含む3〜5ページで¥200,000、AI Plusは実際に動くAI機能1つを含む5〜8ページで¥350,000です。診断から30日以内に制作をお申し込みの場合、診断費用を制作費に充当します。"
+     "text": "プランは3つです。Launchは1ページで¥100,000、GrowはCMSブログとページごとのSEOを含む3〜5ページで¥200,000、AI Plusは実際に動くAI機能1つを含む5〜8ページで¥350,000からです。診断から30日以内に制作をお申し込みの場合、診断費用を制作費に充当します。"
     }
    },
    {
@@ -542,7 +548,7 @@ section{padding:clamp(80px,10vw,136px) 0;scroll-margin-top:var(--header-h)}
 .tier.featured h3,.tier.featured .amount{color:#fff}
 .tier.featured .tier-desc,.tier.featured .tier-bullets li{color:var(--on-dark-soft)}
 .tier.featured .tier-price{border-color:rgba(169,184,212,.16)}
-.tier.featured .price-note{color:var(--on-dark-muted)}
+.tier.featured .price-note,.tier.featured .amount small{color:var(--on-dark-muted)}
 .tier.featured .tick{background:rgba(95,225,234,.14);color:var(--aqua-on-dark)}
 .tier.featured .badge{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:var(--aqua-on-dark)}
 .website-plans{display:flex;flex-direction:column}
@@ -1231,7 +1237,7 @@ body{line-break:strict;word-break:auto-phrase}
         <div class="tier-badge-row"><span class="badge"><span class="pulse" aria-hidden="true"></span>AIエンジニアリング診断 受付中</span></div>
         <h3>2. AIエンジニアリング診断</h3>
         <p class="tier-desc">期間は2週間。何をどの順番で自動化し、何を当面そのままにしておくべきかをまとめた、優先順位つきのAI計画をお渡しします。</p>
-        <div class="tier-price"><span class="amount">¥200,000</span><span class="price-note">2週間</span></div>
+        <div class="tier-price"><span class="amount">¥200,000<small>〜</small></span><span class="price-note">2週間</span></div>
         <ul class="tier-bullets">
           <li><span class="tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>キックオフ・ヒアリング</li>
           <li><span class="tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>5領域のスコアカード</li>
@@ -1259,7 +1265,7 @@ body{line-break:strict;word-break:auto-phrase}
             <p>3〜5ページ · CMSブログ · ページごとのSEO</p>
           </div>
           <div class="website-plan">
-            <div class="website-plan-head"><strong>AI Plus</strong><span>¥350,000</span></div>
+            <div class="website-plan-head"><strong>AI Plus</strong><span>¥350,000〜</span></div>
             <p>5〜8ページ · 実際に動くAI機能1つ · Growの全内容</p>
           </div>
         </div>
@@ -1451,7 +1457,7 @@ body{line-break:strict;word-break:auto-phrase}
         <p class="plan-fit">Relayの土台を、ご自身で更新できるブログ付きの複数ページサイトに拡張します。</p>
       </div>
       <div>
-        <div class="plan-name"><strong>AI Plus</strong><span>¥350,000</span></div>
+        <div class="plan-name"><strong>AI Plus</strong><span>¥350,000〜</span></div>
         <span class="plan-scope">5〜8ページ · 実際に動くAI機能1つ · Growの全内容</span>
         <p class="plan-fit">Growの全内容に加えて、訪問者に実際に役立つAI機能を1つ搭載します。</p>
       </div>
@@ -1570,7 +1576,7 @@ body{line-break:strict;word-break:auto-phrase}
       </details>
       <details class="faq-item">
         <summary>AIエンジニアリング診断とは何ですか？</summary>
-        <p>人材・スキル、コードベース・アーキテクチャ、デリバリープロセス、プロダクトワークフロー、データ・リスクの5領域でチームを評価する、2週間の診断です。5領域のスコアカード、ワークフローのスポットレビューとギャップ分析、「まだ自動化しない」リスト付きの機会マップ、PoC仕様書1件を含む90日ロードマップ、報告セッションと報告書をお渡しします。料金は¥200,000です。</p>
+        <p>人材・スキル、コードベース・アーキテクチャ、デリバリープロセス、プロダクトワークフロー、データ・リスクの5領域でチームを評価する、2週間の診断です。5領域のスコアカード、ワークフローのスポットレビューとギャップ分析、「まだ自動化しない」リスト付きの機会マップ、PoC仕様書1件を含む90日ロードマップ、報告セッションと報告書をお渡しします。料金は¥200,000からです。</p>
       </details>
       <details class="faq-item">
         <summary>「まだ自動化しない」リストには何が含まれますか？</summary>
@@ -1578,7 +1584,7 @@ body{line-break:strict;word-break:auto-phrase}
       </details>
       <details class="faq-item">
         <summary>AIホームページ制作の料金はいくらですか？</summary>
-        <p>プランは3つです。Launchは1ページで¥100,000、GrowはCMSブログとページごとのSEOを含む3〜5ページで¥200,000、AI Plusは実際に動くAI機能1つを含む5〜8ページで¥350,000です。診断から30日以内に制作をお申し込みの場合、診断費用を制作費に充当します。</p>
+        <p>プランは3つです。Launchは1ページで¥100,000、GrowはCMSブログとページごとのSEOを含む3〜5ページで¥200,000、AI Plusは実際に動くAI機能1つを含む5〜8ページで¥350,000からです。診断から30日以内に制作をお申し込みの場合、診断費用を制作費に充当します。</p>
       </details>
       <details class="faq-item">
         <summary>助言だけですか？実際の開発もしますか？</summary>

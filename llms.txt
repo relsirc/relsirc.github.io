@@ -4,7 +4,7 @@
 
 ## Consulting (CC Consulting)
 
-- [Services and pricing](https://relsirc.github.io/#services): AI Consultation (60 minutes online, ¥20,000; charter ¥15,000 for the first 3 clients), AI Engineering Readiness Audit (2 weeks, ¥200,000), AI Website Build (Launch ¥100,000, Grow ¥200,000, AI Plus ¥350,000).
+- [Services and pricing](https://relsirc.github.io/#services): AI Consultation (60 minutes online, ¥20,000; charter ¥15,000 for the first 3 clients), AI Engineering Readiness Audit (2 weeks, from ¥200,000), AI Website Build (Launch ¥100,000, Grow ¥200,000, AI Plus from ¥350,000).
 - [How the readiness audit works](https://relsirc.github.io/#audit): scores a team across five areas (People & Skills, Codebase & Architecture, Delivery Process, Product Workflow, Data & Risk) and delivers a ranked AI plan, a "do not automate yet" list, and a 90-day roadmap with one proof-of-concept spec.
 - [Sample client site: Relay](https://relsirc.github.io/samples/relay/): a demo SaaS landing page (fictional brand) showing the kind of site the AI Website Build delivers. Built with Next.js, TypeScript and Tailwind CSS.
 - [Contact](https://relsirc.github.io/#contact): book an AI consultation.
