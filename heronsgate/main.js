@@ -21,6 +21,7 @@ import { PLACES, STREETS, COURTS, QUAY, along } from './plan.js';
 import { makeChart } from './chart.js';
 import { MOODS, now, blend, snapshot, U, makeSky, makeClouds } from './sky.js';
 import { makeWater } from './water.js';
+import { makePace } from './pace.js';
 
 const $ = (s) => document.querySelector(s), root = document.documentElement;
 const { sin, cos, PI, hypot, exp, abs, max, min } = Math;
@@ -31,12 +32,13 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 const marks = {}, progress = (v, t) => { marks[t || 'done'] = Math.round(performance.now()); $('#bar i').style.transform = `scaleX(${v})`; if (t) $('#stage').textContent = t; };
 
 const renderer = new THREE.WebGLRenderer({ canvas: $('#view'), antialias: !LIGHTS, powerPreference: 'high-performance' });
-let dpr = min(devicePixelRatio, MOBILE ? 1.25 : 1.5);
+// phones draw 30 frames a second and put the time into sharpness; ?fps=60 compares
+const CAP = MOBILE ? +new URLSearchParams(location.search).get('fps') || 30 : 0, pace = makePace({ budget: CAP ? 1000 / CAP : 19.7 /* a 60 Hz frame and a little grace */, top: min(devicePixelRatio, MOBILE ? 2.5 : 1.5), low: MOBILE ? 0.9 : 0.7, start: min(devicePixelRatio, MOBILE ? 2 : 1.5) }); let dpr = pace.now;
 renderer.setPixelRatio(dpr); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping;
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xffffff, 0.002);
 const camera = new THREE.PerspectiveCamera(58, 1, 0.12, 1000); camera.layers.enable(1);
 const sun = new THREE.DirectionalLight(0xffffff, 3), sky = new THREE.HemisphereLight(0xffffff, 0x888888, 1); scene.add(sun, sun.target, sky);
-const SH = MOBILE ? 38 : 62; sun.castShadow = true; sun.shadow.mapSize.setScalar(MOBILE ? 1024 : 2560); Object.assign(sun.shadow.camera, { left: -SH, right: SH, top: SH, bottom: -SH, near: 10, far: 420 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.06;
+const SH = MOBILE ? 38 : 62; sun.castShadow = true; sun.shadow.mapSize.setScalar(MOBILE ? 2048 : 2560); Object.assign(sun.shadow.camera, { left: -SH, right: SH, top: SH, bottom: -SH, near: 10, far: 420 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.06;
 
 /* ---------- statues ---------- */
 async function loadSculpts(url, bronzed) {
@@ -119,7 +121,7 @@ const Snd = {
 /* ---------- boot ---------- */
 async function boot() {
   progress(0.08, 'Casting the bronzes'); await Promise.race([document.fonts?.load('40px Marcellus'), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
-  const [geo, kit, crit, scans] = await Promise.all([loadSculpts('statues.pack?v=1', true), Promise.all([loadPeople('people.pack?v=1', ...(MOBILE ? [] : ['people-near.pack?v=1'])), loadPeople('knight.pack?v=1')]).then(([a, b]) => ({ ...a, ...b })), loadSculpts('critters.pack?v=1'), loadScans(MOBILE ? 'scans-lo.pack?v=1' : 'scans.pack?v=1')]); progress(0.42, 'Laying the causeway'); await tick(); await tick();
+  const [geo, kit, crit, scans] = await Promise.all([loadSculpts('statues.pack?v=1', true), Promise.all([loadPeople('people.pack?v=1', ...(MOBILE ? [] : ['people-near.pack?v=1'])), loadPeople('knight.pack?v=1')]).then(([a, b]) => ({ ...a, ...b })), loadSculpts('critters.pack?v=1'), loadScans(MOBILE ? 'scans-lo.pack?v=2' : 'scans.pack?v=1')]); progress(0.42, 'Laying the causeway'); await tick(); await tick();
   const W = buildWorld(scene, { mobile: MOBILE, scans }); progress(0.82, 'Filling the estuary'); await tick();
   const dome = makeSky(), water = makeWater(MOBILE, scans); dome.userData.noScan = water.userData.noScan = true; scene.add(dome, water); const clouds = makeClouds(renderer, MOBILE);
 
@@ -430,10 +432,10 @@ async function boot() {
   }
 
   /* ---------- loop, with resolution that adapts to the device ---------- */
-  let last = 0, acc = 0, cnt = 0, warm = 0, drops = 0, trips = 0;
+  let last = 0, want = 0, warm = 0, drops = 0, trips = 0;
   const prep = (o = scene) => { if (!renderer.compileAsync) return Promise.resolve(); const t = renderer.getRenderTarget(); renderer.setRenderTarget(light3 && !plain ? light3.parts.main : null); const p = renderer.compileAsync(o, camera, o === scene ? null : scene); renderer.setRenderTarget(t); return p; }; // a program made for the screen is no use to the lighting pass, and the other way round
   const advance = (real) => frame(real * (cine.on ? cine.slow ?? 1 : hero?.pace(real) ?? 1)); // the only place time is bent
-  const loop = (t) => { const dt = min((t - last) / 1000, 0.05), raw = t - last; last = t; if (document.hidden) return; try { advance(dt); draw(); trips = 0; } catch (e) { if (!trips++) console.error(e); if (trips > 240) { renderer.setAnimationLoop(null); window.__fail(); } return; } /* three stops asking for frames if this ever throws */ if (raw < 200 && ++warm > 40) { acc += raw; if (++cnt === 60) { const ms = acc / 60; acc = cnt = 0; const top = min(devicePixelRatio, MOBILE ? 1.25 : 1.5), next = ms > 24 ? max(0.7, dpr * 0.85) : ms < 13 && drops < 3 ? min(top, dpr / 0.85) : dpr; if (next < dpr) drops++; if (next !== dpr) { dpr = next; renderer.setPixelRatio(dpr); size(); } slow = dpr <= 0.8; if (dpr <= 0.71 && ms > 30) plain = true; /* last resort: drop the lighting pass */ } } };
+  const loop = (t) => { if (CAP && t - last < 1000 / CAP - 5) return; const dt = min((t - last) / 1000, 0.05), raw = t - last; last = t; if (document.hidden) return; if (want) { dpr = want; want = 0; renderer.setPixelRatio(dpr); size(); } /* resizing clears the picture, so it is done just before one is drawn */ try { advance(dt); draw(); trips = 0; } catch (e) { if (!trips++) console.error(e); if (trips > 240) { renderer.setAnimationLoop(null); window.__fail(); } return; } /* three stops asking for frames if this ever throws */ if (raw < 200 && ++warm > 40) { want = pace.feed(raw) || want; slow = dpr <= 0.8; if (dpr <= 0.71 && raw > 30 && ++drops > 120) plain = true; /* last resort: drop the lighting pass */ } };
   progress(0.92, 'Waking the herons'); await tick(); blend(snapshot(), MOODS.dawn, 1); clouds.now(MOODS.dawn.dir); frame(0.016); { const w = water.mirror; if (w) water.mirror = false; mirror.now(me.position, [me]); if (w) water.mirror = w; } await prep(); draw();
   const direct = JUMPS.some(([k]) => k === demoNext), begin = () => { progress(1, ''); $('#enter').disabled = false; window.__ready = true; }; root.classList.add('ready'); renderer.setAnimationLoop(loop); if (direct) progress(0.96, 'Setting the scene'); else begin();
   // she is not needed to start walking, so she loads once the city is up

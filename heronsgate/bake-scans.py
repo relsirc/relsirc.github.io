@@ -107,7 +107,7 @@ def write(out, scale, qc, qn):
             if k in ('pebbles', 'grass') and z == 'r' : continue
             b = io.BytesIO(); img(t[z]).resize((s, s), Image.LANCZOS).save(b, 'WEBP', quality=q, method=6); b = b.getvalue(); head[k][z] = [o, len(b)]; blobs.append(b); o += len(b)
     h = json.dumps(head).encode(); open(os.path.join(HERE, out), 'wb').write(struct.pack('<I', len(h)) + h + b''.join(blobs)); print(out, round((o + len(h)) / 1e6, 2), 'MB')
-write('scans.pack', 1, 76, 80); write('scans-lo.pack', .5, 74, 78)
+write('scans.pack', 1, 76, 80); write('scans-lo.pack', .75, 74, 78)
 if len(sys.argv) > 2:
     W = Image.new('RGB', (1800, 1350))
     for i, (k, t) in enumerate(T.items()): W.paste(img(t['c']).resize((450, 450)), (i % 4 * 450, i // 4 * 450))
