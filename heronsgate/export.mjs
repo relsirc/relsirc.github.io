@@ -38,7 +38,7 @@ html.app,.app body{-webkit-touch-callout:none;-webkit-user-select:none;user-sele
 #leave{position:fixed;z-index:5;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;border-radius:4px;background:rgba(18,48,58,.72)}.cine #leave{visibility:hidden}
 .app #tally{left:calc(max(14px,env(safe-area-inset-left)) + 56px)}
 .app #demo:not(.open) button:not(.fold){display:none}
-@media (max-width:560px){.playing #leave{top:calc(max(12px,env(safe-area-inset-top)) + 50px)}.app #tally{top:calc(max(12px,env(safe-area-inset-top)) + 62px)}}
+@media (max-width:560px){.playing #leave{top:calc(max(12px,env(safe-area-inset-top)) + 50px)}.app #tally{top:calc(max(12px,env(safe-area-inset-top)) + 62px);gap:3px}.app #tally li{width:10px;height:16px}}
 </style>
 <style>${readFileSync(fontFile, 'utf8')}</style>`);
 h = h.replace('@@CODE@@', () => `${packs}\n<script type="module">${code}</script>\n<script type="module">${app}</script>`);
