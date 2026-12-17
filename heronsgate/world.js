@@ -220,16 +220,16 @@ const build = houseBuilder({ frame, archPanel, archWall });
 const house = (K, R, x, y, z, ry, w, d, h, far) => { plot(x, z, ry, w, d); build(K, R, x, y, z, ry, w, d, h, far); };
 
 /* ---------------- everything ---------------- */
-export function buildWorld(scene, { mobile = false } = {}) {
-  const T = makeTextures(mobile), leafT = leafTexture(rng), groups = [], lamps = [], fires = [], flags = [], pegs = [];
+export function buildWorld(scene, { mobile = false, scans = null } = {}) {
+  const T = makeTextures(mobile, scans), leafT = leafTexture(rng), groups = [], lamps = [], fires = [], flags = [], pegs = [];
   const std = (t, age, o) => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, ...t, ...o }); return age ? weather(m, T.noise, age) : m; };
   const glass = canvasTex(64, 128, (g, w, h) => {
     g.fillStyle = '#ffdf9e'; g.fillRect(0, 0, w, h); const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, 'rgba(190,90,30,.55)'); l.addColorStop(0.6, 'rgba(255,220,150,0)'); g.fillStyle = l; g.fillRect(0, 0, w, h);
     g.strokeStyle = '#2b211b'; g.lineWidth = 3; g.beginPath(); for (let i = -3; i < 7; i++) { g.moveTo(i * 16, 0); g.lineTo(i * 16 + 64, h); g.moveTo(i * 16 + 32, 0); g.lineTo(i * 16 - 32, h); } g.stroke(); g.lineWidth = 8; g.strokeRect(0, 0, w, h);
   });
   const mats = {
-    stone: std(T.ashlar, { moss: 0.5, streak: 0.36, foot: 0.75, broad: 0.22 }), pave: std(T.setts, { moss: 0.16, broad: 0.24 }), plaster: std(T.plaster, { streak: 0.26, foot: 0.8, broad: 0.13 }),
-    roof: std(T.scales, { moss: 0.42, streak: 0.22, broad: 0.3 }), wood: std(T.wood, { broad: 0.12 }), leaf: std(null, null), ivy: new THREE.MeshStandardMaterial({ map: leafT, alphaTest: 0.42, side: 2, vertexColors: true, roughness: 0.9 }),
+    stone: std(T.ashlar, { moss: 0.5, streak: 0.36, foot: 0.75, broad: 0.22, far: scans ? 0.52 : 0 }), pave: std(T.setts, { moss: 0.16, broad: 0.24, far: scans ? 0.46 : 0 }), plaster: std(T.plaster, { streak: 0.26, foot: 0.8, broad: 0.13, far: scans ? 0.68 : 0 }),
+    roof: std(T.scales, { moss: 0.42, streak: 0.22, broad: 0.3, far: scans ? 0.53 : 0 }), wood: std(T.wood, { broad: 0.12 }), leaf: std(null, null), ivy: new THREE.MeshStandardMaterial({ map: leafT, alphaTest: 0.42, side: 2, vertexColors: true, roughness: 0.9 }),
     grass: std(T.grass, { broad: 0.22 }), cloth: std(null, null, { side: 2 }), gold: std(null, null, { color: 0xe9b04d, roughness: 0.34, metalness: 0.35, emissive: 0x3a2204 }), dark: std(null, null, { color: 0x2a221d }),
     winA: new THREE.MeshStandardMaterial({ map: glass, color: 0x59605c, emissiveMap: glass, emissive: 0xffa649, emissiveIntensity: 0, roughness: 0.25 }),
     winB: new THREE.MeshStandardMaterial({ map: glass, color: 0x474e4e, roughness: 0.22 }),
@@ -431,7 +431,7 @@ export function buildWorld(scene, { mobile = false } = {}) {
     }
     g.setAttribute('color', new THREE.BufferAttribute(c, 3));
     const uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i), p.getZ(i));
-    const m = new THREE.Mesh(g, std(T.grass, { broad: 0.22, cliff: true })); m.receiveShadow = true; scene.add(m);
+    const m = new THREE.Mesh(g, std(T.grass, { broad: 0.22, cliff: true, rock: T.rock, bed: T.pebbles })); m.receiveShadow = true; scene.add(m);
     // sandy path from the meadow to the bridge
     zone((K) => {
       const r = []; for (let i = 0; i <= 16; i++) { const z = 34 - i * 2.1, w = 2.6 + 2.7 * ss(12, 0, z) + noise(i, 2) * 0.5, x = sin(z * 0.12) * 2.4 * ss(2, 20, z); r.push([[x - w, 0.02, z], [x, 0.035, z], [x + w, 0.02, z]]); }
@@ -442,7 +442,7 @@ export function buildWorld(scene, { mobile = false } = {}) {
   }
   scatter(scene, mobile, mats, leafT);
   scene.add(makeFlags(flags));
-  return { mats, lamps, fires, lantern, groups, pegs, chimneys, town, Kit, frame, strip, house: (...a) => { const n = houseChimneys.length; build(...a); houseChimneys.length = n; } }; // houses built later have nobody in to light a fire
+  return { mats, rock: T.rock || null, lamps, fires, lantern, groups, pegs, chimneys, town, Kit, frame, strip, house: (...a) => { const n = houseChimneys.length; build(...a); houseChimneys.length = n; } }; // houses built later have nobody in to light a fire
 }
 
 /* ---------------- plants ---------------- */

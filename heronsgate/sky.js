@@ -1,7 +1,5 @@
-// Sky dome, estuary water and the four times of day.
+// Sky dome, clouds and the four times of day. The sea is in water.js.
 import * as THREE from 'three';
-import { Reflector } from 'three/addons/objects/Reflector.js';
-import { WATER, ROUNDEL, terrain, onBridge } from './world.js';
 
 const C = (h) => new THREE.Color(h), D = (x, y, z) => new THREE.Vector3(x, y, z).normalize();
 export const MOODS = {
@@ -17,8 +15,8 @@ export function blend(from, to, t) {
 }
 export const snapshot = () => { const o = {}; for (const k in now) o[k] = now[k].clone ? now[k].clone() : now[k]; return o; };
 
-export const U = { uT: { value: 0 }, uSun: { value: now.dir }, uHor: { value: now.hor }, uZen: { value: now.zen }, uGlow: { value: now.glow }, uCloud: { value: now.cloud }, uStar: { value: 0 }, uDeep: { value: now.deep }, uSunC: { value: now.sun }, uFog: { value: now.fog }, uDens: { value: 0 }, uPow: { value: 1 }, uCA: { value: null }, uCB: { value: null }, uCM: { value: 0 }, uShore: { value: null }, uHoles: { value: 0 }, uHole: { value: Array.from({ length: 13 }, () => new THREE.Vector3(0, 0, 0)) }, uBoat: { value: Array.from({ length: 4 }, () => new THREE.Vector4(999, 999, 0, 1)) } };
-const NOISE = `
+export const U = { uT: { value: 0 }, uSun: { value: now.dir }, uHor: { value: now.hor }, uZen: { value: now.zen }, uGlow: { value: now.glow }, uCloud: { value: now.cloud }, uStar: { value: 0 }, uDeep: { value: now.deep }, uSunC: { value: now.sun }, uFog: { value: now.fog }, uDens: { value: 0 }, uPow: { value: 1 }, uCA: { value: null }, uCB: { value: null }, uCM: { value: 0 }, uShore: { value: null }, uWave: { value: null }, uBed: { value: null }, uHoles: { value: 0 }, uHole: { value: Array.from({ length: 13 }, () => new THREE.Vector3(0, 0, 0)) }, uBoat: { value: Array.from({ length: 4 }, () => new THREE.Vector4(999, 999, 0, 1)) } };
+export const NOISE = `
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
@@ -46,70 +44,6 @@ export function makeSky() {
      #include <colorspace_fragment>
     }` });
   const s = new THREE.Mesh(new THREE.SphereGeometry(400, 48, 32), m); s.frustumCulled = false; s.renderOrder = -10; return s;
-}
-
-// Distance from every point of the estuary to the nearest stone or bank (red, 0-12 m)
-// and how deep it lies in the slack behind a pier (green). Foam is drawn from this.
-const MAP = { x: -160, z: -290, s: 320 };
-function shoreMap(S) {
-  const d = new Float32Array(S * S), wake = new Float32Array(S * S), px = MAP.s / S, piers = [];
-  for (let k = 1; k < 10; k++) { if (k === 5) continue; const z = -k * 18, c = onBridge(z, 0), e = onBridge(z, 1), n = [e[0] - c[0], e[1] - c[1]]; piers.push({ c, n }); }
-  for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
-    const x = MAP.x + (i + 0.5) * px, z = MAP.z + (j + 0.5) * px; let m = terrain(x, z) > WATER ? 0 : 1e3, w = 0;
-    if (m) for (const { c, n } of piers) { const a = x - c[0], b = z - c[1]; if (Math.abs(b) > 14 || Math.abs(a) > 40) continue; const u = a * n[0] + b * n[1], v = -a * n[1] + b * n[0], q = Math.hypot(Math.max(Math.abs(u) - 5.9, 0), Math.max(Math.abs(v) - 2.05, 0)), h = Math.hypot(Math.abs(u) - 8.1, v) - 2.95; m = Math.min(m, Math.max(0, Math.min(q, h))); const l = -u - 10.5; if (l > 0) w = Math.max(w, Math.exp(-l * 0.085) * Math.max(0, 1 - Math.abs(Math.abs(v) - 1.6 - l * 0.1) / (0.8 + l * 0.07))); }
-    if (m) { const q = Math.hypot(x - ROUNDEL.x, z - ROUNDEL.z) - 13.9; m = Math.min(m, Math.max(0, q)); const l = -x - 13.5, v = z - ROUNDEL.z; if (l > 0) w = Math.max(w, Math.exp(-l * 0.06) * Math.max(0, 1 - Math.abs(Math.abs(v) - 7 - l * 0.1) / (1.6 + l * 0.08))); }
-    d[j * S + i] = m; wake[j * S + i] = w;
-  }
-  const D1 = px, D2 = px * 1.414, at = (i, j) => (i < 0 || j < 0 || i >= S || j >= S ? 1e3 : d[j * S + i]);
-  for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) d[j * S + i] = Math.min(d[j * S + i], at(i - 1, j) + D1, at(i, j - 1) + D1, at(i - 1, j - 1) + D2, at(i + 1, j - 1) + D2);
-  for (let j = S - 1; j >= 0; j--) for (let i = S - 1; i >= 0; i--) d[j * S + i] = Math.min(d[j * S + i], at(i + 1, j) + D1, at(i, j + 1) + D1, at(i + 1, j + 1) + D2, at(i - 1, j + 1) + D2);
-  const o = new Uint8Array(S * S * 4); for (let i = 0; i < S * S; i++) { o[i * 4] = Math.min(255, (d[i] / 12) * 255); o[i * 4 + 1] = wake[i] * 255; o[i * 4 + 3] = 255; }
-  const t = new THREE.DataTexture(o, S, S); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
-}
-
-export function makeWater(mobile) {
-  U.uShore.value = shoreMap(mobile ? 320 : 512);
-  const geo = new THREE.PlaneGeometry(1500, 1500), shader = {
-    name: 'Estuary',
-    uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, ...U },
-    vertexShader: 'uniform mat4 textureMatrix;varying vec4 vR;varying vec3 vW;void main(){vR=textureMatrix*vec4(position,1.);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-    fragmentShader: (mobile ? '' : '#define MIRROR\n') + NOISE + `
-    uniform sampler2D tDiffuse,uShore;uniform vec4 uBoat[4];uniform vec3 uDeep,uSunC,uFog;uniform float uDens;varying vec4 vR;varying vec3 vW;
-    vec2 slope(vec2 p,float fade){float e=.14;vec2 g=vec2(0.);vec2 q=p*.42+uT*vec2(.22,.34);float a=vn(q);g+=vec2(vn(q+vec2(e,0.))-a,vn(q+vec2(0.,e))-a)*.9;
-      q=p*.13-uT*vec2(.1,-.13);a=vn(q);g+=vec2(vn(q+vec2(e,0.))-a,vn(q+vec2(0.,e))-a)*.9;
-      q=mat2(.8,.6,-.6,.8)*p*1.5+uT*vec2(-.5,.6);a=vn(q);g+=fade*vec2(vn(q+vec2(e,0.))-a,vn(q+vec2(0.,e))-a)*.6;return g;}
-    uniform vec3 uHole[13];uniform float uHoles; /* circles held open in the sea: see lowtown.js */
-    void main(){float hd=99.;if(uHoles>.5){for(int i=0;i<13;i++){vec3 h=uHole[i];if(h.z>0.)hd=min(hd,length(vW.xz-h.xy)-h.z);}hd+=.2*sin(vW.x*1.1+uT*1.3)*sin(vW.z*.9-uT*1.1)+.09*sin(vW.x*3.1-uT*2.1+vW.z*2.3);if(hd<0.)discard;}
-     vec3 v=cameraPosition-vW;float dist=length(v);v/=dist;float fade=exp(-dist*.016);vec2 g=slope(vW.xz,fade)*mix(.35,1.,exp(-dist*.006));
-     vec3 n=normalize(vec3(-g.x*1.6,1.,-g.y*1.6)),r=reflect(-v,n);r.y=abs(r.y);
-     float fr=.03+.97*pow(1.-max(dot(n,v),0.),5.);fr=clamp(fr*1.15+.05,0.,.94);
-     vec3 sk=skyBase(r);
-     #ifdef MIRROR
-     vec2 uv=vR.xy/vR.w+g*vec2(.16,.3)*mix(1.,.35,smoothstep(0.,220.,dist));sk=texture2D(tDiffuse,uv).rgb;
-     #endif
-     vec3 deep=mix(uDeep,uDeep*1.7+vec3(.0,.02,.015),vn(vW.xz*.02+uT*.02))*(.35+.65*clamp(uPow,0.,1.));
-     vec3 c=mix(deep,sk,fr);
-     c+=uSunC*pow(max(dot(r,uSun),0.),220.)*2.6*uPow;
-     { vec2 su=(vW.xz-vec2(-160.,-290.))/320.;float inn=step(0.,su.x)*step(su.x,1.)*step(0.,su.y)*step(su.y,1.);vec4 sm=texture2D(uShore,su);float sd=mix(12.,sm.r*12.,inn);vec2 p=vW.xz;
-       float n1=vn(p*.9+vec2(uT*.25,uT*.1)),n2=vn(p*2.7-vec2(uT*.4,-uT*.3)),n3=vn(p*7.+uT*.5);float lace=smoothstep(.34,.62,n2*.6+n3*.4);
-       vec3 shal=mix(uDeep*1.7+vec3(.05,.075,.055),vec3(.36,.36,.24),exp(-sd*1.1)*.6)*(.3+.7*clamp(uPow,0.,1.));c=mix(c,shal,exp(-sd*.42)*.5*(1.-fr)*inn);
-       float f=smoothstep(.75+n1*.55,.05,sd)*(.55+.45*lace);float ph=sd*2.1+uT*.9+n1*4.;f+=smoothstep(.55,1.,sin(ph))*smoothstep(4.2,.5,sd)*lace*.6;
-       float wk=sm.g*inn;f+=wk*smoothstep(.42,.72,vn(vec2(p.x*.55+uT*1.15,p.y*1.5)+n1)*.65+n3*.35)*.85;
-       for(int i=0;i<4;i++){vec2 q=p-uBoat[i].xy,dr=uBoat[i].zw;float al=-dot(q,dr),ac=abs(q.x*dr.y-q.y*dr.x);if(abs(al)<34.&&ac<16.){float hull=length(vec2(ac/1.75,al/4.7));f+=smoothstep(1.3,1.,hull)*step(.8,hull)*(.5+.5*lace)*.9;float b=al-1.;if(b>0.){float fd=exp(-b*.085);f+=fd*(smoothstep(.5,.0,abs(ac-1.2-b*.3)-.1-b*.02)*.75+smoothstep(1.3,.2,ac)*.45)*lace;}}}
-       f+=smoothstep(.75+n1*.5,.0,hd)*(.2+.7*lace);f*=exp(-dist*.0075);c=mix(c,(mix(uHor,vec3(1.),.45)*.72+uSunC*.1*uPow)*(.2+.8*clamp(uPow,0.,1.)),clamp(f,0.,.92)); }
-     float f=1.-exp(-uDens*uDens*dist*dist*1.2);c=mix(c,uFog,f);c=mix(c,uHor,smoothstep(330.,690.,dist));
-     gl_FragColor=vec4(c,1.);
-     #include <tonemapping_fragment>
-     #include <colorspace_fragment>
-    }` };
-  let w;
-  if (mobile) w = new THREE.Mesh(geo, new THREE.ShaderMaterial({ ...shader, uniforms: { ...U, textureMatrix: { value: new THREE.Matrix4() }, tDiffuse: { value: null } } }));
-  else {
-    w = new Reflector(geo, { textureWidth: 960, textureHeight: 540, multisample: 0, clipBias: 0.02, shader });
-    Object.assign(w.material.uniforms, U); // share live values (Reflector clones its uniforms)
-    const base = w.onBeforeRender; w.mirror = true; w.onBeforeRender = (...a) => { if (w.mirror) base.apply(w, a); };
-  }
-  w.rotation.x = -Math.PI / 2; w.position.set(0, WATER, -150); w.frustumCulled = false; return w;
 }
 
 /* ---------- clouds: raymarched once into a panorama, then just looked up ---------- */

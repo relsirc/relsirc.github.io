@@ -40,7 +40,21 @@ function surface(S, metres, relief, cell) {
 }
 const roundedBox = (x, y, w, h, r) => { const a = abs(x) - w / 2 + r, b = abs(y) - h / 2 + r; return r - hypot(max(a, 0), max(b, 0)) - min(max(a, b), 0); }; // positive inside
 
-export function makeTextures(mobile) {
+// The scanned surfaces (see bake-scans.py): one file holding a JSON index and WebP
+// pictures. Resolves to null if it cannot be had, and the computed ones below are used.
+export async function loadScans(url) {
+  try {
+    const el = document.querySelector(`script[data-pack="${url.split('?')[0]}"]`); let buf; // the single-file export carries it in the page
+    if (el) { const s = atob(el.textContent), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); el.remove(); buf = b.buffer; } else { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); buf = await r.arrayBuffer(); }
+    const n = new DataView(buf).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), out = {}, jobs = [];
+    for (const [k, h] of Object.entries(head)) { const o = out[k] = {}; for (const [z, name] of [['c', 'map'], ['n', 'normalMap'], ['r', 'roughnessMap']]) if (h[z]) jobs.push(createImageBitmap(new Blob([new Uint8Array(buf, 4 + n + h[z][0], h[z][1])], { type: 'image/webp' }), { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).then((im) => { const t = new THREE.Texture(im); t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (z === 'c') t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(1 / h.m[0], 1 / h.m[1]); t.needsUpdate = true; o[name] = t; })); }
+    await Promise.all(jobs); return out;
+  } catch (e) { console.warn('scans', e); return null; }
+}
+const weathering = () => { const K = 256, a = field(K, 3, 5, 131), b = field(K, 6, 4, 137, 4, 0.5), c = field(K, 16, 4, 139), d = new Uint8Array(K * K * 4); for (let i = 0; i < K * K; i++) { d[i * 4] = a[i] * 255; d[i * 4 + 1] = b[i] * 255; d[i * 4 + 2] = c[i] * 255; d[i * 4 + 3] = 255; } return tex(d, K); }; // shared world-space noise: R broad, G streaky, B fine
+
+export function makeTextures(mobile, scans) {
+  if (scans) return { ...scans, noise: weathering() };
   const S = mobile ? 512 : 1024, A = field(S, 4, 5, 1), B = field(S, 18, 4, 9), G = field(S, 120, 2, 23), P = field(S, 46, 2, 31);
   const pal = ['#f6f1e8', '#ece5da', '#e2ddd6', '#f4ead9', '#dcd8d4', '#efe0d0', '#d8d2c8'].map(rgb), mortar = rgb('#c2b8a6');
 
@@ -101,22 +115,22 @@ export function makeTextures(mobile) {
   const Q = field(S, 64, 3, 107, 1, 1);
   const grass = surface(S, 6, 0.06, (x, y, o) => { const i = y * S + x, n = A[i], q = Q[i], g = G[i], l = 0.6 + q * 0.42 + (g - 0.5) * 0.24 + (n - 0.5) * 0.12; o[0] = q * 0.7 + g * 0.3; o[1] = l * 1.02; o[2] = l; o[3] = l * 0.84; o[4] = 1; });
 
-  // Shared world-space noise for weathering: R broad, G streaky, B fine.
-  const K = 256, a = field(K, 3, 5, 131), b = field(K, 6, 4, 137, 4, 0.5), c = field(K, 16, 4, 139), d = new Uint8Array(K * K * 4); for (let i = 0; i < K * K; i++) { d[i * 4] = a[i] * 255; d[i * 4 + 1] = b[i] * 255; d[i * 4 + 2] = c[i] * 255; d[i * 4 + 3] = 255; }
-  return { ashlar, setts, plaster, scales, wood, grass, noise: tex(d, K) };
+  return { ashlar, setts, plaster, scales, wood, grass, noise: weathering() };
 }
 
 // World-space ageing, so repeats disappear and every wall is dirty where it should be:
 // rain streaks, damp near the water, splash-back at the foot, moss on ledges.
 export const clock = { value: 0 };
-export function weather(m, noise, { moss = 0, streak = 0, foot = 0, broad = 0.2, cliff = false } = {}) {
+export function weather(m, noise, { moss = 0, streak = 0, foot = 0, broad = 0.2, far = 0, cliff = false, rock = null, bed = null } = {}) {
+  const land = cliff && rock && bed; // the terrain: turf, with scanned rock on the steeps and shingle by the water
   m.onBeforeCompile = (s) => {
-    s.uniforms.uNz = { value: noise }; s.uniforms.uT = clock;
+    s.uniforms.uNz = { value: noise }; s.uniforms.uT = clock; if (land) { s.uniforms.uRk = { value: rock.map }; s.uniforms.uRn = { value: rock.normalMap }; s.uniforms.uBd = { value: bed.map }; s.uniforms.uBn = { value: bed.normalMap }; }
     s.vertexShader = (cliff ? '' : 'attribute float aFoot;\n') + 'varying vec3 vWp,vWn;varying float vFt;\n' + s.vertexShader.replace('#include <worldpos_vertex>', `#include <worldpos_vertex>
       vWp=(modelMatrix*vec4(transformed,1.)).xyz;vWn=normalize(mat3(modelMatrix)*objectNormal);vFt=${cliff ? '-99.' : 'aFoot'};`);
-    s.fragmentShader = 'uniform float uT;uniform sampler2D uNz;varying vec3 vWp,vWn;varying float vFt;\n' + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    s.fragmentShader = 'uniform float uT;uniform sampler2D uNz;varying vec3 vWp,vWn;varying float vFt;\n' + (land ? 'uniform sampler2D uRk,uRn,uBd,uBn;float gRk,gBd;vec3 gW;\n' : '') + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       { vec3 wn=normalize(vWn);float n1=texture2D(uNz,vWp.xz*.013+vWp.y*.017).r,n2=texture2D(uNz,vec2(vWp.x+vWp.z,vWp.y)*.07).b,n3=texture2D(uNz,vWp.xz*.11).b;
         { float cs=texture2D(uNz,vWp.xz*.0021+uT*vec2(.0030,.0013)).r*.65+texture2D(uNz,vWp.zx*.0047+uT*vec2(.0021,-.0034)).r*.35;diffuseColor.rgb*=mix(.66,1.07,smoothstep(.4,.56,cs)); } /* clouds going over */
+        ${far ? `{ vec3 q=texture2D(map,vMapUv*.31+vec2(.37,.11)).rgb;diffuseColor.rgb*=mix(1.,dot(q,vec3(.3,.6,.1))/${far.toFixed(2)},.5*smoothstep(12.,60.,length(vViewPosition))); } /* far off, a larger copy laid over hides the repeat */` : ''}
         float side=1.-smoothstep(.25,.7,abs(wn.y));
         diffuseColor.rgb*=mix(1.-${broad.toFixed(2)},1.+${(broad * 0.7).toFixed(2)},n1);
         diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.02,.97,.91),smoothstep(.45,.8,n2)*.5);
@@ -127,12 +141,20 @@ export function weather(m, noise, { moss = 0, streak = 0, foot = 0, broad = 0.2,
         float wet=smoothstep(-6.2+n2*2.4,-8.4,vWp.y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.085,.1,.062)*(.6+n2),wet*.86);
         float ms=smoothstep(.56,.72,n3*.55+n1*.5)*smoothstep(.12,.75,wn.y)*${moss.toFixed(2)};
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.2,.065)*(.6+n2*.9),ms);
-        ${cliff ? `float rk=1.-smoothstep(.72,.86,wn.y);float bd=texture2D(uNz,vec2((vWp.x+vWp.z)*.012,vWp.y*.09+n1*.3)).g;
+        ${land ? `vec3 tw=pow(abs(wn),vec3(4.));gW=tw/(tw.x+tw.y+tw.z);
+        { vec3 far=texture2D(map,vMapUv*.23).rgb;diffuseColor.rgb*=mix(vec3(1.),far/vec3(.6,.6,.4),.55); } /* a second, larger weave, so the turf does not repeat */
+        gRk=1.-smoothstep(.7,.84,wn.y+(n2-.5)*.16);gBd=(1.-smoothstep(-8.,-6.1,vWp.y+(n2-.5)*1.6))*(1.-gRk*.6);
+        vec3 rc=texture2D(uRk,vWp.zy/4.2).rgb*gW.x+texture2D(uRk,vWp.xy/4.2).rgb*gW.z+texture2D(uRk,vWp.xz/4.2).rgb*gW.y;rc=mix(rc,texture2D(uRk,vec2(vWp.x*.83+vWp.z*.71,vWp.y*1.1+vWp.x*.2)/13.).rgb,.5);rc*=.62+.5*texture2D(uNz,vec2((vWp.x+vWp.z)*.012,vWp.y*.07+n1*.4)).g;
+        diffuseColor.rgb=mix(diffuseColor.rgb,rc*vec3(.86,.84,.8),gRk);diffuseColor.rgb=mix(diffuseColor.rgb,texture2D(uBd,vWp.xz/2.4).rgb*.8,gBd);diffuseColor.rgb*=mix(1.,.5,smoothstep(-8.1,-8.7,vWp.y+.12*sin(uT*.9+(vWp.x+vWp.z)*.5)));` : cliff ? `float rk=1.-smoothstep(.72,.86,wn.y);float bd=texture2D(uNz,vec2((vWp.x+vWp.z)*.012,vWp.y*.09+n1*.3)).g;
         diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.23,.17,.115),vec3(.5,.4,.28),bd)*(.65+n2*.6),rk);` : ''}
       }`);
     s.fragmentShader = s.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-      roughnessFactor*=mix(1.,.28,smoothstep(-7.9,-8.5,vWp.y+.16*sin(uT*.9+(vWp.x+vWp.z)*.5)));`);
+      roughnessFactor*=mix(1.,${land ? '.55' : '.28'},smoothstep(-7.9,-8.5,vWp.y+.16*sin(uT*.9+(vWp.x+vWp.z)*.5)));`);
   };
-  m.customProgramCacheKey = () => ['w', moss, streak, foot, broad, cliff].join();
+  if (land) { const base = m.onBeforeCompile; m.onBeforeCompile = (s) => { base(s); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      { vec3 wn=normalize(vWn),rx=texture2D(uRn,vWp.zy/4.2).xyz*2.-1.,ry=texture2D(uRn,vWp.xz/4.2).xyz*2.-1.,rz=texture2D(uRn,vWp.xy/4.2).xyz*2.-1.,bn=texture2D(uBn,vWp.xz/2.4).xyz*2.-1.;
+        vec3 rn=normalize(wn*1.1+vec3(0.,rx.y,rx.x)*gW.x+vec3(ry.x,0.,ry.y)*gW.y+vec3(rz.x,rz.y,0.)*gW.z),sn=normalize(wn+vec3(bn.x,0.,bn.y)*.9);
+        normal=normalize(mix(normal,(viewMatrix*vec4(rn,0.)).xyz,gRk));normal=normalize(mix(normal,(viewMatrix*vec4(sn,0.)).xyz,gBd)); }`); }; }
+  m.customProgramCacheKey = () => ['w', moss, streak, foot, broad, far, cliff, !!land].join();
   return m;
 }

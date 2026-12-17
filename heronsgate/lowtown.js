@@ -88,8 +88,8 @@ export function makeLowTown(scene, W, { mobile, sound, uH, gob, solids: worldSol
       float h=clamp((vW.y+20.)/11.,0.,1.),day=.18+.82*clamp(uPow,0.,1.);vec3 v=cameraPosition-vW;float dist=length(v);v/=dist;vec3 q=vec3(vW.x*.55,vW.y*.4,vW.z*.55);
       float a=n3(q+vec3(0.,uT*.55,0.)),b=n3(q*2.3+vec3(uT*.3,uT*1.1,0.)),e=.12;vec3 hc=uHole[int(vI+.5)];vec2 rn=normalize(hc.xy-vW.xz);vec3 tg=vec3(-rn.y,0.,rn.x);
       float gx=n3(q+tg*e+vec3(0.,uT*.55,0.))-a,gy=n3(q+vec3(0.,e+uT*.55,0.))-a;vec3 n=normalize(vec3(rn.x,0.,rn.y)+tg*gx*2.6+vec3(0.,gy*2.6,0.));n*=sign(dot(n,v));
-      vec3 c=mix(vec3(.004,.03,.042),vec3(.035,.24,.26),pow(h,1.7))*day;c+=vec3(.12,.5,.46)*pow(h,3.)*(.35+.65*a)*day*.55;
-      float ray=n3(vec3(vW.x*.5,vW.z*.5+uT*.12,vW.y*.04));c+=vec3(.06,.28,.27)*smoothstep(.52,.85,ray)*h*day*.8;
+      vec3 c=mix(vec3(.004,.03,.042),vec3(.032,.15,.165),pow(h,1.7))*day;c+=vec3(.12,.34,.32)*pow(h,3.)*(.35+.65*a)*day*.42;
+      float ray=n3(vec3(vW.x*.5,vW.z*.5+uT*.12,vW.y*.04));c+=vec3(.06,.2,.195)*smoothstep(.52,.85,ray)*h*day*.8;
       float ca=abs(a-.5)+abs(b-.5)*.7;c+=vec3(.1,.5,.5)*pow(1.-clamp(ca*2.2,0.,1.),5.)*(.15+.5*h)*day;
       { // fish, going about their business on the far side
         for(int k=0;k<2;k++){float s=k==0?1.:-1.,sc=k==0?1.05:.62;vec2 p=vec2(vA*sc+uT*s*(.35+.1*float(k)),(vW.y+20.)*sc*1.9+float(k)*.4);vec2 id=floor(p),f=fract(p)-.5;float r=h3(vec3(id,float(k)+3.));if(r>.8){f.y+=(r-.9)*2.4+.05*sin(uT*2.+r*40.);f.x*=s;float body=length(vec2(f.x*2.6,(f.y+.02*sin(f.x*14.-uT*7.))*8.5)),tail=max(abs(f.y)*5.-(-f.x-.3)*6.,max(-f.x-.5,f.x+.33)*9.);float m=1.-smoothstep(.85,1.05,min(body,.9+tail));c=mix(c,vec3(.002,.016,.022)*day+vec3(.02,.1,.11)*h,m*(k==0?.5:.36));}}

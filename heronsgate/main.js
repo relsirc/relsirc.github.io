@@ -15,11 +15,12 @@ import { makeUndercroft } from './undercroft.js';
 import { makeLight, GRADE } from './light.js';
 import { makeMirror, HERO } from './armour.js';
 import { makeLife } from './life.js';
-import { clock } from './textures.js';
+import { clock, loadScans } from './textures.js';
 import { fetchPack } from './pack.js';
 import { PLACES, STREETS, COURTS, QUAY, along } from './plan.js';
 import { makeChart } from './chart.js';
-import { MOODS, now, blend, snapshot, U, makeSky, makeWater, makeClouds } from './sky.js';
+import { MOODS, now, blend, snapshot, U, makeSky, makeClouds } from './sky.js';
+import { makeWater } from './water.js';
 
 const $ = (s) => document.querySelector(s), root = document.documentElement;
 const { sin, cos, PI, hypot, exp, abs, max, min } = Math;
@@ -118,9 +119,9 @@ const Snd = {
 /* ---------- boot ---------- */
 async function boot() {
   progress(0.08, 'Casting the bronzes'); await Promise.race([document.fonts?.load('40px Marcellus'), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
-  const [geo, kit, crit] = await Promise.all([loadSculpts('statues.pack?v=1', true), Promise.all([loadPeople('people.pack?v=1', ...(MOBILE ? [] : ['people-near.pack?v=1'])), loadPeople('knight.pack?v=1')]).then(([a, b]) => ({ ...a, ...b })), loadSculpts('critters.pack?v=1')]); progress(0.42, 'Laying the causeway'); await tick(); await tick();
-  const W = buildWorld(scene, { mobile: MOBILE }); progress(0.82, 'Filling the estuary'); await tick();
-  const dome = makeSky(), water = makeWater(MOBILE); dome.userData.noScan = water.userData.noScan = true; scene.add(dome, water); const clouds = makeClouds(renderer, MOBILE);
+  const [geo, kit, crit, scans] = await Promise.all([loadSculpts('statues.pack?v=1', true), Promise.all([loadPeople('people.pack?v=1', ...(MOBILE ? [] : ['people-near.pack?v=1'])), loadPeople('knight.pack?v=1')]).then(([a, b]) => ({ ...a, ...b })), loadSculpts('critters.pack?v=1'), loadScans(MOBILE ? 'scans-lo.pack?v=1' : 'scans.pack?v=1')]); progress(0.42, 'Laying the causeway'); await tick(); await tick();
+  const W = buildWorld(scene, { mobile: MOBILE, scans }); progress(0.82, 'Filling the estuary'); await tick();
+  const dome = makeSky(), water = makeWater(MOBILE, scans); dome.userData.noScan = water.userData.noScan = true; scene.add(dome, water); const clouds = makeClouds(renderer, MOBILE);
 
   const bronze = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.25 });
   const put = (g, x, y, z, ry, s) => { const m = new THREE.Mesh(g, bronze); m.position.set(x, y, z); m.rotation.y = ry; m.scale.setScalar(s); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };

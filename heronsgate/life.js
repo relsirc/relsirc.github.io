@@ -1,6 +1,7 @@
 // Moving street life: pigeons, cats, chimney smoke, washing, fountain streams.
 import * as THREE from 'three';
 import { U } from './sky.js';
+import { RIPPLES } from './water.js';
 import { SQUARE, groundY, settle, wind, rng, clamp, mix } from './world.js';
 const { sin, cos, PI, hypot, exp, abs, max, min, atan2 } = Math;
 const near = (a, b) => ((a - b + 9 * PI) % (2 * PI)) - PI; // shortest turn
@@ -56,9 +57,15 @@ function fountain() {
   for (let k = 0; k < 12; k++) { const a = (k / 12) * 2 * PI, o = P.length / 3; for (let i = 0; i <= S; i++) { const t = (i / S) * 1.16, r = 2.45 + t * 2.1, y = 2.1 + t * 1.6 - t * t * 2.35, w = 0.05 + t * 0.085; for (const s of [-1, 1]) { P.push(sin(a) * r + cos(a) * w * s, y, SQUARE.z + cos(a) * r - sin(a) * w * s); A.push(i / S, s, k); } if (i < S) { const b = o + i * 2; I.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); } } }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('aU', new THREE.Float32BufferAttribute(A, 3)); geo.setIndex(I);
   const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: 2, uniforms: { ...U }, vertexShader: 'attribute vec3 aU;varying vec3 u;void main(){u=aU;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 u;uniform float uT,uPow;uniform vec3 uHor,uZen,uSunC;float h(vec2 p){return fract(sin(dot(floor(p),vec2(12.9,78.2)))*43758.5);}float n(vec2 p){vec2 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(p),h(p+vec2(1.,0.)),f.x),mix(h(p+vec2(0.,1.)),h(p+vec2(1.,1.)),f.x),f.y);}void main(){float v=u.x*7.-uT*(3.1+u.x*1.4);float k=n(vec2(u.y*2.+u.z*9.,v))*.6+n(vec2(u.y*5.+u.z*4.,v*2.3))*.4;float e=1.-u.y*u.y;float a=e*mix(.75,smoothstep(.3,.75,k)*1.05,smoothstep(.1,.9,u.x));vec3 c=mix(uZen,uHor,.55)*.75+uSunC*uPow*.22*k+vec3(.1)*k;gl_FragColor=vec4(c,a*.7);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' });
-  const jets = new THREE.Mesh(geo, m), pool = new THREE.Mesh(new THREE.RingGeometry(1.2, 5.1, 64, 1).rotateX(-PI / 2), new THREE.ShaderMaterial({ uniforms: { ...U }, vertexShader: 'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}', fragmentShader: `varying vec3 w;uniform float uT,uPow;uniform vec3 uHor,uZen,uSunC,uSun,uDeep;
-    void main(){vec2 p=w.xz-vec2(0.,${SQUARE.z}.);vec2 g=vec2(0.);float f=0.;for(int i=0;i<12;i++){float a=float(i)*.5235988;vec2 d=p-vec2(sin(a),cos(a))*4.72;float l=length(d);g+=d/(l+.02)*cos(l*15.-uT*9.+float(i)*1.7)*exp(-l*2.1)*.5;f+=smoothstep(.3,.05,l)*(.65+.35*sin(uT*13.+float(i)*2.));}
-     g+=.05*vec2(sin(p.x*5.+uT*1.3),cos(p.y*5.-uT*1.1));vec3 v=normalize(cameraPosition-w),n=normalize(vec3(-g.x,1.,-g.y)),r=reflect(-v,n);float fr=.05+.8*pow(1.-max(dot(n,v),0.),4.);vec3 c=mix(mix(vec3(.16,.4,.38),uDeep*1.6,.4)*(.25+.75*uPow),mix(uHor,uZen,1.-exp(-max(r.y,0.)*2.5)),fr);c+=uSunC*pow(max(dot(r,uSun),0.),120.)*1.6*uPow;c=mix(c,mix(uHor,vec3(1.),.4)*(.25+.75*uPow),clamp(f,0.,1.)*.75);gl_FragColor=vec4(c,1.);
+  const jets = new THREE.Mesh(geo, m), pool = new THREE.Mesh(new THREE.RingGeometry(1.2, 5.1, 64, 1).rotateX(-PI / 2), new THREE.ShaderMaterial({ uniforms: { ...U }, vertexShader: 'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}', fragmentShader: `varying vec3 w;uniform float uT,uPow;uniform vec3 uHor,uZen,uSunC,uSun,uDeep;\n` + RIPPLES + (U.uBed.value ? '#define BED\nuniform sampler2D uBed;\n' : '') + `
+    void main(){vec2 p=w.xz-vec2(0.,${SQUARE.z}.);vec2 g=vec2(0.);float f=0.;for(int i=0;i<12;i++){float a=float(i)*.5235988;vec2 d=p-vec2(sin(a),cos(a))*4.72;float l=length(d);g+=d/(l+.02)*cos(l*15.-uT*9.+float(i)*1.7)*exp(-l*2.1)*.3;f+=smoothstep(.34,.03,l)*(.65+.35*sin(uT*13.+float(i)*2.));}
+     g+=wv(p/2.3+uT*vec2(.06,.04)).xy*.07+wv(p.yx/.9-uT*vec2(.09,.05)).xy*.045;vec3 v=normalize(cameraPosition-w),n=normalize(vec3(-g.x,1.,-g.y)),r=reflect(-v,n);float nv=max(dot(n,v),0.),fr=.03+.9*pow(1.-nv,5.);
+     vec3 lit=uSunC*uPow*.26+mix(uHor,uZen,.4)*.55,body=mix(vec3(.10,.24,.22),uDeep,.4)*lit;
+     #ifdef BED
+     {vec3 q=refract(-v,n,.75);vec2 b=p+q.xz*(.55/max(-q.y,.3));vec3 s=texture2D(uBed,b/2.4).rgb*1.15;s*=mix(1.,.45,smoothstep(1.9,1.1,length(b))+smoothstep(4.6,5.2,length(b)));body=mix(body,s*lit*(1.+caustic(b*2.2+9.)*1.7*uPow*.5)*vec3(.72,.95,.9),.78);}
+     #endif
+     vec3 c=mix(body,mix(uHor,uZen,1.-exp(-max(r.y,0.)*2.5)),fr);c+=uSunC*pow(max(dot(r,uSun),0.),420.)*3.*uPow;
+     float b=texture2D(uWave,p*.7+g*.4+uT*.03).a;f=clamp(f,0.,1.);f=smoothstep(1.-f,1.3-f,b+f*.15)*step(.01,f);c=mix(c,(mix(uHor,vec3(1.),.4)*.6+uSunC*.1*uPow)*(.3+.7*clamp(dot(uHor,vec3(.45)),0.,1.)),f*.85);gl_FragColor=vec4(c,1.);
      #include <tonemapping_fragment>
      #include <colorspace_fragment>
     }` })); pool.position.set(0, 0.92, SQUARE.z); g.add(pool, jets); return g;
