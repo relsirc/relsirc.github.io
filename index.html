@@ -949,6 +949,17 @@ html:not(.has-js) .demo-controls{display:none}
 @media (max-width:640px){.founder-note .fn-grid{grid-template-columns:1fr}.founder-note .fn-photo{max-width:220px}}
 
 .case-card--compact{align-self:start}
+.demos{margin-top:clamp(48px,6vw,76px)}
+.demos-head{margin-bottom:24px}
+.demos-head h3{font:400 clamp(30px,3.4vw,40px)/1.08 var(--serif);letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+.demos-head p{margin-top:10px;max-width:72ch;color:var(--body)}
+.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.demo-card h4{margin:0;font:400 28px/1.1 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.demo-card>p{font-size:15.5px;line-height:1.6;color:var(--body)}
+.demo-card .case-media{margin:0}
+.demo-card .case-media img{height:auto;aspect-ratio:16/9;object-position:center}
+.demo-card .text-link::after{content:"";position:absolute;inset:0;border-radius:24px}
+@media (max-width:720px){.demo-grid{grid-template-columns:1fr}}
 </style>
 <script src="/assets/appstore-ct.js" data-page="home" defer></script>
 </head>
@@ -1504,6 +1515,31 @@ html:not(.has-js) .demo-controls{display:none}
           <li><strong>Godfisk (2011)</strong> — solo native iOS recipe app for a Norwegian food brand, delivered via Incent, Singapore. <a class="text-link" href="/videos/godfisk.mp4">Watch a walkthrough (20 sec) <span class="arrow" aria-hidden="true">→</span></a></li>
         </ul>
       </article>
+    </div>
+
+    <div class="demos" id="demos">
+      <div class="demos-head reveal">
+        <h3>3D demos you can play</h3>
+        <p>Two interactive pages with a handmade paper look. They open in the browser, with nothing to install.</p>
+      </div>
+      <div class="demo-grid" data-stagger>
+        <article class="card lift case-card demo-card reveal">
+          <figure class="case-media"><img src="/assets/demo-nap-game.jpg" alt="Papercraft Yamanote Line train, cut open to show sleeping passengers, stopped at Shibuya Station" loading="lazy" width="1280" height="720"></figure>
+          <div class="case-status"><span class="dot"></span>Browser game · 60 seconds</div>
+          <h4>Don't Miss Your Stop</h4>
+          <p>Nap on a paper Yamanote Line train and wake up at your station. Miss it and you ride the whole loop again. I made it to promote my iPhone app, Train Nap.</p>
+          <div class="tag-row"><span class="tag">three.js</span><span class="tag">Game design</span><span class="tag">Sound</span></div>
+          <a class="text-link" href="/train-nap/game/">Play the game <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="card lift case-card demo-card reveal">
+          <figure class="case-media"><img src="/assets/demo-illumination-map.jpg" alt="Papercraft night map of Tokyo with nine Christmas landmarks lit up" loading="lazy" width="1280" height="720"></figure>
+          <div class="case-status"><span class="dot"></span>Interactive map · Christmas 2026</div>
+          <h4>Tokyo Christmas Illumination Map</h4>
+          <p>Nine Tokyo landmarks on a map drawn from real street data. Tap one to stamp it and switch on its lights.</p>
+          <div class="tag-row"><span class="tag">three.js</span><span class="tag">OpenStreetMap</span><span class="tag">English / Japanese</span></div>
+          <a class="text-link" href="/illumination-map/">Open the map <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+      </div>
     </div>
   </div>
 </section>

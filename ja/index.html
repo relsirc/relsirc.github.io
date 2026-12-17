@@ -958,6 +958,17 @@ body{line-break:strict;word-break:auto-phrase}
 @media (max-width:640px){.founder-note .fn-grid{grid-template-columns:1fr}.founder-note .fn-photo{max-width:220px}}
 
 .case-card--compact{align-self:start}
+.demos{margin-top:clamp(48px,6vw,76px)}
+.demos-head{margin-bottom:24px}
+.demos-head h3{font:400 clamp(30px,3.4vw,40px)/1.08 var(--serif);letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+.demos-head p{margin-top:10px;max-width:72ch;color:var(--body)}
+.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.demo-card h4{margin:0;font:400 28px/1.1 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.demo-card>p{font-size:15.5px;line-height:1.6;color:var(--body)}
+.demo-card .case-media{margin:0}
+.demo-card .case-media img{height:auto;aspect-ratio:16/9;object-position:center}
+.demo-card .text-link::after{content:"";position:absolute;inset:0;border-radius:24px}
+@media (max-width:720px){.demo-grid{grid-template-columns:1fr}}
 </style>
 <script src="/assets/appstore-ct.js" data-page="home-ja" defer></script>
 </head>
@@ -1513,6 +1524,31 @@ body{line-break:strict;word-break:auto-phrase}
           <li><strong>Godfisk（2011）</strong> — シンガポールのIncent経由で、ノルウェーの食品ブランド向けiOSレシピアプリを単独開発。 <a class="text-link" href="/videos/godfisk.mp4">紹介動画を見る（20秒） <span class="arrow" aria-hidden="true">→</span></a></li>
         </ul>
       </article>
+    </div>
+
+    <div class="demos" id="demos">
+      <div class="demos-head reveal">
+        <h3>実際に遊べる3Dデモ</h3>
+        <p>紙工作のような質感で作った、2つのインタラクティブなページです。ブラウザで開くだけで、インストールは不要です。</p>
+      </div>
+      <div class="demo-grid" data-stagger>
+        <article class="card lift case-card demo-card reveal">
+          <figure class="case-media"><img src="/assets/demo-nap-game.jpg" alt="渋谷駅に停車中の、紙工作の山手線。車内で乗客が眠っている" loading="lazy" width="1280" height="720"></figure>
+          <div class="case-status"><span class="dot"></span>ブラウザゲーム · 60秒</div>
+          <h4>寝過ごし注意。</h4>
+          <p>紙の山手線でうたた寝して、自分の駅で起きるゲームです。寝過ごすと、もう一周。自作のiPhoneアプリ「Train Nap」の紹介用に作りました。</p>
+          <div class="tag-row"><span class="tag">three.js</span><span class="tag">ゲームデザイン</span><span class="tag">サウンド</span></div>
+          <a class="text-link" href="/train-nap/game/?lang=ja">ゲームで遊ぶ <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="card lift case-card demo-card reveal">
+          <figure class="case-media"><img src="/assets/demo-illumination-map.jpg" alt="9つのクリスマススポットが点灯した、紙工作の東京の夜の地図" loading="lazy" width="1280" height="720"></figure>
+          <div class="case-status"><span class="dot"></span>インタラクティブマップ · 2026年クリスマス</div>
+          <h4>東京イルミネーション・スタンプマップ</h4>
+          <p>実際の道路データから描いた地図に、東京の9つのスポットを並べました。タップするとスタンプが押され、明かりがつきます。</p>
+          <div class="tag-row"><span class="tag">three.js</span><span class="tag">OpenStreetMap</span><span class="tag">日本語 / 英語</span></div>
+          <a class="text-link" href="/illumination-map/?lang=ja">地図を開く <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+      </div>
     </div>
   </div>
 </section>
