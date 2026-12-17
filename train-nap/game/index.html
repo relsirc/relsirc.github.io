@@ -59,6 +59,7 @@ h1,h2,.big{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;text-w
 .reel .top,.reel #ring,.reel .naps,.reel main>.wrap,.reel footer{display:none!important}
 .wrap{width:min(1040px,calc(100% - 40px));margin:0 auto;padding:84px 0 0}.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}h2{font-size:clamp(34px,4.6vw,52px);line-height:1.05;margin:0 0 16px}.wrap p{max-width:60ch;color:#d4d6ea}.wrap .btn{margin-top:12px}
 h1:lang(ja),h2:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
+.maker{font-family:var(--serif);font-size:clamp(24px,3vw,32px);line-height:1.25;text-wrap:balance;color:var(--cream)}.maker a{display:inline-block;padding:4px 0;color:var(--sodium2);text-decoration-thickness:1px;text-underline-offset:5px}
 details{border-top:1px solid rgba(251,243,226,.2);padding:4px 0}details:last-child{border-bottom:1px solid rgba(251,243,226,.2)}summary{cursor:pointer;padding:14px 0;font-weight:600}details p{margin:0 0 16px}
 footer{width:min(1040px,calc(100% - 40px));margin:0 auto;padding:56px 0 40px;font-size:14px;color:#aab0d6;display:flex;flex-wrap:wrap;gap:6px 22px}footer a{padding:8px 0}
 @media(max-width:760px){#title{left:50%;translate:-50% 0;padding:20px 22px 22px;bottom:max(16px,env(safe-area-inset-bottom))}#title p{margin-bottom:14px;font-size:16px;line-height:1.45}.playing .top{visibility:hidden}#ring{top:calc(max(14px,env(safe-area-inset-top)) + 56px);width:84px;height:92px}.naps{top:calc(max(14px,env(safe-area-inset-top)) + 64px)}.cols{grid-template-columns:1fr;gap:44px}.wrap{padding-top:60px}}
@@ -107,7 +108,9 @@ footer{width:min(1040px,calc(100% - 40px));margin:0 auto;padding:56px 0 40px;fon
     <details><summary data-ja="駅の順番は本物ですか？">Are the stations in the real order?</summary><p data-ja="はい。山手線の30駅を、JY番号つきで実際の順番に並べています。時間と距離はゲーム用に短くしています。">Yes. The game uses all 30 Yamanote Line stations in order, with their JY numbers. Times and distances are sped up for the game.</p></details>
     <details><summary data-ja="これは Train Nap アプリですか？">Is this the Train Nap app?</summary><p data-ja="いいえ、無料のブラウザゲームです。Train Nap は位置情報を使って、本当に降りる駅の手前で起こす iPhone アプリで、5回まで無料で使えます。">No. This is a free browser game. Train Nap is an iPhone app that uses your location to wake you before your real stop. It includes five free trips.</p></details>
   </section>
-</div></div>
+</div>
+<p class="maker" style="margin:64px 0 0;max-width:none" data-ja="このページは Crisler&amp;nbsp;Chee が作りました。&lt;a href=&quot;/ja/?from=nap-game#contact&quot;&gt;あなたの商品でも作りませんか？&lt;/a&gt;">I'm Crisler Chee, and I made this page. <a href="/?from=nap-game#contact">Want one for your product?</a></p>
+</div>
 </main>
 <footer><span data-ja="個人制作の非公式ゲームです。JR東日本とは関係ありません。">An independent fan-made game, not affiliated with JR East.</span><a href="/train-nap/">Train Nap</a><a href="/apps/" data-ja="ほかのアプリ">More apps</a><a href="https://github.com/xikhar/papercraft" rel="noopener" data-ja="紙の表現: papercraft (MIT)">Paper look: papercraft kit (MIT)</a></footer>
 <script src="/assets/appstore-ct.js" data-page="train-nap-game" defer></script>

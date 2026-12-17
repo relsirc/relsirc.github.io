@@ -747,6 +747,7 @@ html:not(.has-js) .demo-controls{display:none}
 .contact-copy h2{font:400 clamp(42px,5.4vw,70px)/1 var(--serif);letter-spacing:-.025em;color:#fff;text-wrap:balance}
 .contact-copy h2 em{font-style:italic}
 .contact-copy p{font-size:17px;line-height:1.65;color:var(--on-dark-soft);max-width:44ch}
+.contact-points[hidden]{display:none}
 .contact-points{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
 .contact-points li{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:14.5px;line-height:1.5;color:var(--on-dark-soft)}
 .contact-points .tick{background:rgba(95,225,234,.14);color:var(--aqua-on-dark)}
@@ -974,6 +975,11 @@ body{line-break:strict;word-break:auto-phrase}
 .demo-card .case-media{margin:0}
 .demo-card .case-media img{height:auto;aspect-ratio:16/9;object-position:center}
 .demo-card .text-link::after{content:"";position:absolute;inset:0;border-radius:24px}
+.demo-ask{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px 32px;margin-top:20px;padding:26px 28px}
+.demo-ask h4{margin:0;font:400 28px/1.1 var(--serif);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.demo-ask p{margin-top:8px;max-width:60ch;color:var(--body)}
+.demo-ask>div{flex:1 1 380px;min-width:0}
+@media (max-width:720px){.demo-ask>div{flex-basis:100%}.demo-ask .btn{width:100%}}
 @media (max-width:720px){.demo-grid{grid-template-columns:minmax(0,1fr)}.demo-card h4{font-size:26px;overflow-wrap:anywhere}}
 </style>
 <script src="/assets/appstore-ct.js" data-page="home-ja" defer></script>
@@ -1555,6 +1561,10 @@ body{line-break:strict;word-break:auto-phrase}
           <a class="text-link" href="/illumination-map/?lang=ja">地図を開く <span class="arrow" aria-hidden="true">→</span></a>
         </article>
       </div>
+      <div class="card demo-ask reveal">
+        <div><h4>あなたの商品でも、こんなページを。</h4><p>商品やサービスについて、1〜2文で送ってください。どんなページにできるか、お返事します。</p></div>
+        <a class="btn btn-primary" href="#contact">3Dページについて相談する <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -1765,11 +1775,36 @@ body{line-break:strict;word-break:auto-phrase}
 <script>
 (() => {
   const form = document.getElementById('contact-form');
+  // Visitors sent here by a 3D demo (?from=..., or the demos row above) get a form about that page instead of the
+  // consultation, and the e-mail subject says which demo they came from. Any other contact link puts the usual form back.
+  const demoLead = (() => {
+    const label = { 'nap-game': 'nap game', 'illumination-map': 'illumination map', 'map-2027': 'illumination map, 2027 sponsor', 'demos': 'homepage 3D demos' };
+    const copy = {
+      page: ['あなたの商品でも、<em class="grad-text">こんなページを</em>', '商品やサービスと、届けたい相手をお聞かせください。どんなページにできるか、数日以内にお返事します。', '3Dページについて相談する', 'どんな商品・サービスを、誰に届けたいですか？', '1〜2文で十分です。サイトのURLもあると助かります。', '送信する'],
+      sponsor: ['地図に、<em class="grad-text">あなたのブランドを</em>', 'ブランドのことと、2027年のスタンプラリーでやってみたいことをお聞かせください。数日以内にお返事します。', '2027年の地図について相談する', 'ブランド名と、やってみたいことを教えてください', '1〜2文で十分です。サイトのURLもあると助かります。', '送信する'],
+    };
+    const contact = document.getElementById('contact');
+    if (!form || !contact) return () => {};
+    const message = form.elements.message;
+    const slots = [[contact.querySelector('.contact-copy h2'), 'innerHTML'], [contact.querySelector('.contact-copy p'), 'textContent'], [form.querySelector('h3'), 'textContent'], [message.closest('.field').querySelector('span'), 'textContent'], [message, 'placeholder'], [form.querySelector('[type=submit]'), 'textContent']];
+    const usual = slots.map(([el, key]) => el[key]), usualSubject = form.elements.subject.value;
+    return (name) => {
+      const known = Object.hasOwn(label, name ?? '');
+      const text = known ? copy[name === 'map-2027' ? 'sponsor' : 'page'] : usual;
+      slots.forEach(([el, key], i) => { el[key] = text[i]; });
+      contact.querySelector('.contact-points').hidden = known;
+      form.elements.subject.value = known ? 'New inquiry from relsirc.github.io (' + label[name] + ')' : usualSubject;
+    };
+  })();
+  const cameFrom = new URLSearchParams(location.search).get('from');
+  if (cameFrom) demoLead(cameFrom);
+  document.querySelectorAll('a[href="#contact"]').forEach((a) => a.addEventListener('click', () => demoLead(a.closest('.demo-ask') ? 'demos' : null)));
   const body = form.querySelector('.form-body');
   const status = form.querySelector('.form-status');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = form.querySelector('button[type="submit"]');
+    const btnText = btn.textContent;
     btn.disabled = true;
     btn.textContent = '送信中…';
     status.hidden = true;
@@ -1790,7 +1825,7 @@ body{line-break:strict;word-break:auto-phrase}
       status.className = 'form-status error';
       status.hidden = false;
       btn.disabled = false;
-      btn.textContent = '相談を申し込む';
+      btn.textContent = btnText;
     }
   });
 })();
