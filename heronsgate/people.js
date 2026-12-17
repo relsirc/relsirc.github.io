@@ -3,15 +3,15 @@
 import * as THREE from 'three';
 import { metal } from './armour.js';
 import { fetchPack } from './pack.js';
-const { sin, cos, PI, max, min, abs, exp, hypot, asin } = Math;
-const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v), mix = (a, b, t) => a + (b - a) * t;
+import { manner, hipsAt, leg } from './gait.js';
+const { sin, cos, PI, max, min, exp } = Math, LEG = {}, Q0 = new THREE.Quaternion(), Q1 = new THREE.Quaternion(), E0 = new THREE.Euler();
+const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v), mix = (a, b, t) => a + (b - a) * t, smooth = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
 const J = { hips: [0, 0.95, 0], chest: [0, 1.15, 0], head: [0, 1.54, 0], sh: [0.18, 1.415, -0.005], el: [0.292, 1.165, -0.02], wr: [0.378, 0.935, 0.02], hip: [0.092, 0.91, 0], kn: [0.1, 0.5, 0.012], an: [0.106, 0.085, -0.012] };
 const R = (p) => [-p[0], p[1], p[2]];
 // name, parent, rest position in body space; order matches the weights baked in wardrobe.js
 const BONES = [[-1, J.hips], [0, J.chest], [1, J.head], [1, R(J.sh)], [3, R(J.el)], [1, J.sh], [5, J.el], [0, R(J.hip)], [7, R(J.kn)], [8, R(J.an)], [0, J.hip], [10, J.kn], [11, J.an], [1, [0, 1.4, -0.1]], [13, [0, 1.06, -0.2]], [2, [0, 1.84, -0.12]], [15, [0, 1.8, -0.28]]]; // last two: the helm's crest
 const KNIGHT_JOINTS = { hips: [0, 0.95, 0], chest: [0, 1.15, 0], head: [0, 1.525, 0.018], sh: [0.232, 1.42, -0.005], el: [0.372, 1.168, -0.02], wr: [0.468, 0.93, 0.025], hip: [0.114, 0.91, 0], kn: [0.136, 0.5, 0.014], an: [0.154, 0.085, -0.012] };
 const frameOf = (j) => [j.hips, j.chest, j.head, R(j.sh), R(j.el), j.sh, j.el, R(j.hip), R(j.kn), R(j.an), j.hip, j.kn, j.an];
-const THIGH = 0.41, SHIN = 0.415;
 
 // Give it one file or several; meshes of the same person are gathered by how close they are for.
 export async function loadPeople(...urls) {
@@ -80,31 +80,34 @@ export const lod = (g, d) => { const u = g.userData; if (u.hi) { const n = d < (
 
 // v: speed in m/s. look: {yaw, pitch} in body space for the head. talk: 0..1 gestures.
 export function animate(g, v, dt, { look = 0, nod = 0, talk = 0, air = 0 } = {}) {
-  const u = g.userData, b = u.b, k = 1 - exp(-dt * 9), slow = 1 - exp(-dt * 4), s = g.scale.y || 1; v /= s; u.t += dt; u.v = mix(u.v, v, k);
-  const go = clamp(u.v / 0.7), run = clamp((u.v - 3.5) / 2.4), sprint = clamp((u.v - 6) / 4), stride = 0.74 + 0.36 * u.v; if (u.v > 0.08) u.ph += (dt * 2 * PI * u.v) / stride;
-  const A = min(asin(min(stride / 3.4, 0.82)), 0.93) * go, ph = u.ph, idle = 1 - go, br = sin(u.t * 1.7), sh = sin(u.t * 0.43);
-  const thigh = [], knee = []; for (const i of [0, 1]) { const f = ph + i * PI, c = max(0, cos(f + 0.35)); thigh[i] = A * (sin(f) * 0.92 + 0.12 + run * 0.16); knee[i] = go * (0.09 + (0.95 + run * 0.85 + sprint * 0.2) * c ** 1.6 + 0.16 * (1 + run) * max(0, sin(f + 0.5)) * (1 - c)) + idle * 0.03; }
-  if (air) { thigh[0] = mix(thigh[0], 0.75, air); thigh[1] = mix(thigh[1], -0.1, air); knee[0] = mix(knee[0], 1.1, air); knee[1] = mix(knee[1], 0.55, air); }
-  const lean = run * 0.17 + sprint * 0.1 + go * 0.025; u.lean = mix(u.lean, lean, slow);
-  // plant the lower foot on the ground, then add flight for running
-  const reach = (i) => THIGH * cos(thigh[i]) + SHIN * cos(thigh[i] - knee[i]); const drop = THIGH + SHIN - max(reach(0), reach(1));
-  b[0].position.set(sin(ph) * 0.016 * go * (1 - run * 0.5) + idle * sh * 0.018, 0.95 - drop + run * 0.055 * (0.5 - 0.5 * cos(2 * ph + 0.5)) + idle * -0.004, 0);
-  b[0].rotation.set(u.lean * 0.45, -sin(ph) * 0.13 * go, (-cos(ph) * 0.05 * (1 - run * 0.4)) * go + idle * sh * 0.022);
-  [7, 10].forEach((i, q) => { b[i].rotation.set(-thigh[q] - u.lean * 0.45, sin(ph) * 0.13 * go, (cos(ph) * 0.05) * go - idle * sh * 0.022); b[i + 1].rotation.x = knee[q]; const f = ph + q * PI; b[i + 2].rotation.x = thigh[q] - knee[q] * 0.82 + go * (0.42 * max(0, -sin(f - 0.35)) ** 3 * 1.1 - 0.2 * max(0, sin(f)) ** 3); });
-  b[1].rotation.set(u.lean * 0.6 + br * 0.008 + go * 0.012 * cos(2 * ph), sin(ph) * 0.2 * go * (1 + run * 0.5), cos(ph) * 0.025 * go - idle * sh * 0.02); b[1].scale.setScalar(1 + br * 0.004);
-  if (u.heavy) { b[1].rotation.x += 0.07; b[0].position.y -= 0.012 * go * abs(cos(ph)); b[0].rotation.z *= 1.5; b[1].rotation.y *= 1.15; } // heavier roll, shoulders forward
-  // arms counter the legs; elbows fold up into a run
-  u.talk = mix(u.talk, talk, slow); const w = u.talk;
-  for (const [i, q, m] of [[3, 1, -1], [5, 0, 1]]) {
-    const f = ph + q * PI, sw = sin(f) * (0.42 + run * 0.42) * go, el = go * (0.2 + 0.16 * max(0, sin(f)) + run * 1.25) + 0.16, ge = w * (0.5 + 0.5 * sin(u.t * (1.6 + q * 0.5) + q * 2.1)) * (0.6 + 0.4 * sin(u.t * 0.37 + q));
-    b[i].rotation.set(-sw - 0.04 + run * 0.16 - ge * 0.5, m * (0.12 * go + ge * 0.25), m * (-0.2 + u.heavy * 0.13 + run * 0.08 + idle * 0.012 * br + ge * 0.1)); b[i + 1].rotation.set(-el - ge * 1.15, 0, m * (-0.05 - run * 0.28 - ge * 0.2));
+  const u = g.userData, b = u.b, k = 1 - exp(-dt * 10), slow = 1 - exp(-dt * 4), legs = b[7].scale.y, s = (g.scale.y || 1) * legs; v /= s; u.t += dt; u.v = mix(u.v, v, k);
+  const m = manner(u.v, u.m ||= {}), go = smooth(u.v / 0.55), run = clamp((u.v - 2) / 2.2), sprint = clamp((u.v - 6) / 4); if (u.v > 0.08) u.ph += (dt * 2 * PI * u.v) / m.stride;
+  const ph = u.ph, p = ph / (2 * PI), idle = 1 - go, br = sin(u.t * 1.7), sh = sin(u.t * 0.43), c1 = cos(ph), mid = cos(ph - PI * m.duty), c2 = cos(2 * ph - 0.75); // c1: 1 as the right foot lands, -1 as the left does; mid: the same for standing over each
+  // speeding up leans him in, slowing leans him back; a turn at speed tips him into it
+  const turn = ((g.rotation.y - u.yaw0 + 9 * PI) % (2 * PI)) - PI, rate = clamp(turn / max(dt, 0.004), -6, 6); u.yaw0 = g.rotation.y; u.slow = mix(u.slow ?? u.v, u.v, 1 - exp(-dt * 3.5)); u.bank = mix(u.bank || 0, clamp(rate * u.v * 0.012, -0.2, 0.2) * go, 1 - exp(-dt * 6));
+  u.lean = mix(u.lean, m.lean * go + clamp((u.v - u.slow) * 0.04, -0.13, 0.13), 1 - exp(-dt * 8)); const pelvis = u.lean * 0.4;
+  const heavy = u.heavy, yaw = m.hipTurn * c1 * go, tilt = -m.tilt * mid * go * (heavy ? 1.15 : 1) + idle * sh * 0.022 - u.bank * 0.4, shift = -m.shift * mid * go + idle * sh * 0.018, drop = mix(0.004, 0.917 - hipsAt(m, p), go) * (1 - air);
+  b[0].position.set(shift, 0.95 - drop * legs, 0); b[0].rotation.set(pelvis, yaw, tilt); Q0.copy(b[0].quaternion).invert();
+  for (const q of [0, 1]) {
+    const i = q ? 10 : 7, side = q ? 1 : -1, L = leg(m, p + q * 0.5, LEG); let th = L.thigh * go, kn = L.knee * go + idle * 0.03, ft = L.foot * go;
+    if (air) { th = mix(th, q ? -0.12 : 0.8, air); kn = mix(kn, q ? 0.6 : 1.15, air); ft = mix(ft, -0.45, air); }
+    const out = (-side * m.narrow * (heavy ? 0.5 : 1) * go - shift) / 0.8; // feet fall near one line, and stay put while the hips turn and sway over them
+    b[i].quaternion.copy(Q0).multiply(Q1.setFromEuler(E0.set(-th, 0, out))); b[i + 1].rotation.x = kn; b[i + 2].rotation.set(th - kn - ft, 0, -out);
   }
+  const chest = m.chestTurn * c1 * go; b[1].rotation.set(u.lean * 0.6 + br * 0.008 + go * (0.012 + 0.022 * run) * c2 + heavy * 0.07, -yaw - chest, -tilt * 0.75 - u.bank * 0.6 - idle * sh * 0.02); b[1].scale.setScalar(1 + br * 0.004);
+  // arms: each goes with the opposite leg, a little behind it; the forearm follows the upper arm
+  u.talk = mix(u.talk, talk, slow); const w = u.talk;
+  for (const [i, q, n] of [[3, 1, -1], [5, 0, 1]]) {
+    const f = ph + q * PI - 0.2, sw = cos(f), late = cos(f - 0.45 - 0.2 * run), ge = w * (0.5 + 0.5 * sin(u.t * (1.6 + q * 0.5) + q * 2.1)) * (0.6 + 0.4 * sin(u.t * 0.37 + q)), el = mix(0.16, m.elbow + m.elbowSwing * late, go);
+    b[i].rotation.set(-(m.armMid + m.arm * sw * (heavy ? 0.85 : 1)) * go - 0.04 * idle - u.lean * 0.5 - ge * 0.5, n * (0.1 * go * (1 - run) - run * (0.2 + 0.14 * sw) + ge * 0.25) /* running, the hands come in across the body */, n * (-0.2 + heavy * (0.13 - run * 0.08) + run * 0.04 + idle * 0.012 * br + ge * 0.1)); b[i + 1].rotation.set(-el - ge * 1.15, 0, n * (-0.05 - run * (0.2 + 0.12 * late) - ge * 0.2));
+  }
+  // the head stays level and looks where he is going, whatever the rest is doing
   u.look = mix(u.look, look, slow); u.nod = mix(u.nod, nod, slow);
-  b[2].rotation.set(-u.lean * 0.95 - b[1].rotation.x * 0.3 + u.nod + w * 0.04 * sin(u.t * 2.3) + idle * 0.02 * sin(u.t * 0.6), u.look - (b[0].rotation.y + b[1].rotation.y) * 0.85 + idle * 0.1 * sin(u.t * 0.31) * (look ? 0 : 1), -cos(ph) * 0.02 * go + w * 0.03 * sin(u.t * 1.1));
+  b[2].rotation.set(-(pelvis + b[1].rotation.x) * 0.85 + u.nod + w * 0.04 * sin(u.t * 2.3) + idle * 0.02 * sin(u.t * 0.6), u.look - (b[0].rotation.y + b[1].rotation.y) * 0.9 + idle * 0.1 * sin(u.t * 0.31) * (look ? 0 : 1), -(b[0].rotation.z + b[1].rotation.z) * 0.7 + w * 0.03 * sin(u.t * 1.1));
   // cape: trails with speed, swings against turns, never quite still
-  const turn = ((g.rotation.y - u.yaw0 + 9 * PI) % (2 * PI)) - PI; u.yaw0 = g.rotation.y; u.sway = mix(u.sway, clamp(turn / max(dt, 0.004), -5, 5) * 0.05, 1 - exp(-dt * 5)); const fl = 0.12 * go + run * 0.34 + sprint * 0.2, wv = sin(ph * 2 - 0.9) * 0.05 * go * (1 + run) + sin(u.t * 1.25) * 0.014;
+  u.sway = mix(u.sway, clamp(rate, -5, 5) * 0.05, 1 - exp(-dt * 5)); const fl = 0.12 * go + run * 0.34 + sprint * 0.2, wv = sin(ph * 2 - 0.9) * 0.05 * go * (1 + run * 0.6) + sin(u.t * 1.25) * 0.014;
   b[13].rotation.set(fl * 0.5 - u.lean * 0.9 + wv, 0, u.sway); b[15].rotation.set(-fl * 0.42 + sin(ph * 2 - 0.6) * 0.07 * go * (1 + run) + sin(u.t * 1.4) * 0.025, u.sway * -1.1, u.sway * 0.5); b[16].rotation.set(-fl * 0.5 + sin(ph * 2 - 1.5) * 0.12 * go * (1 + run) + sin(u.t * 1.4 - 0.9) * 0.04, u.sway * -1.5, 0); // crest streams and bobs
-  b[14].rotation.set(fl * 0.75 + sin(ph * 2 - 1.9) * 0.08 * go * (1 + run) + sin(u.t * 1.25 - 0.8) * 0.02, 0, u.sway * 1.3);
+  b[14].rotation.set(fl * 0.75 + sin(ph * 2 - 1.9) * 0.08 * go * (1 + run) + sin(u.t * 1.25 - 0.8) * 0.02, sin(ph - 0.8) * 0.06 * go, u.sway * 1.3 + sin(ph - 1.2) * 0.05 * go);
 }
 
 // Astride a mount: knees out over the saddle, hands low on the reins, cape in the wind.
